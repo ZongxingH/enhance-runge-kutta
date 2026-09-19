@@ -1,0 +1,42 @@
+# ---- 忽略规则 ----
+# 原则：纳入"代码 + 文档 + 可核对的实验结果摘要"，排除训练日志、模型权重、
+#       checkpoint 等体积大且可再生成的中间产物。
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# --- 虚拟环境 ---
+.venv/
+venv/
+env/
+
+# --- IDE / 系统 ---
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# --- 训练中间产物（体积大、可再生成）---
+*.jsonl
+*.weights.h5
+checkpoints/
+*.log
+*_lbfgs_status.json
+
+# --- 大体积训练日志（保留 eval_metrics.json 等结果摘要）---
+train_history.json
+train_history_latest.json
+
+# --- 绘图产物（可由 prediction/reference 重新生成）---
+*.png
+
+# --- 冒烟测试产物（非正式实验）---
+*_smoke/

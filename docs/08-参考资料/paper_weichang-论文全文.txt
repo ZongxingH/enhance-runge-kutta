@@ -1,0 +1,843 @@
+第 56 卷 第 8 期                                            力       学        学       报                                          Vol. 56, No. 8
+2024 年 8 月                                 Chinese Journal of Theoretical and Applied Mechanics                                Aug., 2024
+
+ 生物、工程及交叉力学
+
+
+
+
+  基于 Runge-Kutta 的自回归物理信息神经网络求解
+                                                        偏微分方程
+                     韦 昌 * 樊昱晨 * 周永清 * 张超群 † 刘 欣 *, † 王赫阳 *, 1)
+                                                   * (天津大学机械工程学院, 天津 300072)
+
+                                             † (烟台龙源电力技术股份有限公司, 山东烟台 264006)
+
+
+
+       摘要      物理信息神经网络离散时间模型 (PINN-RK) 是深度学习技术与龙格库塔方法相结合的产物, 在求解偏
+       微分方程时具有非常出色的稳定性和较高的求解精度. 但是, 受到龙格库塔算法本身的限制, PINN-RK 模型仅
+       能实现单步时间预测, 且计算效率较低. 因此, 为了实现多时间步长预测和提高模型的计算效率, 提出了一种基
+       于龙格库塔法的自回归物理信息神经网络模型 (SR-PINN-RK). 该模型基于自回归时间步进机制, 改进了神经
+       网络的训练流程和网络结构, 相比 PINN-RK 模型, 大幅减少了神经网络的训练参数, 提高了模型的计算效率.
+       此外, 在自回归机制的作用下, 该模型通过对标签数据的动态更新, 成功实现了对偏微分方程解的多时间步长
+       预测. 为了验证文中模型的求解精度和计算效率, 分别求解了 Allen-Cahn 方程和 Burgers 方程, 并与文献中的基
+       准解进行了对比. 结果表明, 模型预测解与基准解之间具有很高的一致性, 求解 Allen-Cahn 方程和 Burgers 方程
+       的最大相对误差均低于 0.009.
+
+       关键词        物理信息神经网络, 自回归时间步进机制, 偏微分方程, Allen-Cahn 方程, Burgers 方程
+
+        中图分类号: TP183                 文献标识码: A             doi: 10.6052/0459-1879-24-106
+
+
+ SELF-REGRESSIVE PHYSICS-INFORMED NEURAL NETWORK BASED ON RUNGE-
+          KUTTA METHOD FOR SOLVING PARTIAL DIFFERENTIAL EQUATIONS
+
+          Wei Chang * Fan Yuchen * Zhou Yongqing * Zhang Chaoqun † Liu Xin *, † Wang Heyang *, 1)
+                             *
+                                  (School of Mechanical Engineering, Tianjin University, Tianjin 300072, China)
+                             †
+                                 (Yantai Longyuan Power Technology Co., Ltd., Yantai 264006, Shandong, China)
+
+Abstract Physics-informed neural networks discrete-time model (PINN-RK) is a product of combining deep learning
+techniques with Runge-Kutta method, which has excellent stability and high accuracy in solving partial differential
+equations. As an emerging computational tool, PINN-RK has been widely applied in solving various complex problems
+in scientific and engineering fields. However, due to the limitations of the Runge-Kutta algorithm itself, the PINN-RK
+model can only achieve single-step time prediction and has low computational efficiency. To achieve multi-step time
+prediction and improve the computational efficiency of the model, this paper proposes a novel self-regressive physics-
+informed neural networks model based on the Runge-Kutta method (SR-PINN-RK). The SR-PINN-RK model builds
+
+ 2024–03–04 收稿, 2024–04–18 录用, 2024–04–19 网络版发表.
+1) 通讯作者: 王赫阳, 教授, 主要研究方向为智能燃烧算法和工程应用数值模拟. E-mail: heyang.wang@tju.edu.cn
+引用格式: 韦昌, 樊昱晨, 周永清, 张超群, 刘欣, 王赫阳. 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程. 力学学报, 2024,
+      56(8): 2482-2493
+      Wei Chang, Fan Yuchen, Zhou Yongqing, Zhang Chaoqun, Liu Xin, Wang Heyang. Self-regressive physics-informed neural network
+      based on Runge-Kutta method for solving partial differential equations. Chinese Journal of Theoretical and Applied Mechanics, 2024,
+      56(8): 2482-2493
+第 8 期                          韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                  2483
+
+upon the PINN-RK model by incorporating a self-regressive time-advancing mechanism which allows the SR-PINN-RK
+model to learn the temporal dynamics of the partial differential equation more effectively, resulting in improved training
+performance and accuracy. In SR-PINN-RK model, except for the label data at the initial time given by the user, all other
+training labels are provided by the neural network model itself. The new PINN-RK model is a significant improvement
+over the PINN-RK model, with a much smaller number of training parameters and a significant boost in computational
+efficiency. This makes SR-PINN-RK model much faster and easier to train, while still maintaining the same level of
+accuracy. The SR-PINN-RK model uses a self-regressive mechanism to dynamically update the label data, which allows
+it to successfully achieve multi-step time prediction of partial differential equation solutions. This represents a remarkable
+improvement compared to the PINN-RK model, which is limited to single-step predictions. In order to verify the
+accuracy and computational efficiency of the SR-PINN-RK model, the Allen-Cahn equation and Burgers equation are
+solved using the SR-PINN-RK model and the predicted results are compared with the benchmark solutions in the
+literature. It is shown that the predicted solution of the SR-PINN-RK model is highly consistent with the benchmark
+solution qualitatively without significant differences. When it comes to the quantitative analysis, it can be observed that
+the maximum relative error in solving the Allen-Cahn and Burgers equations are both below 0.009, thereby exhibiting a
+remarkable level of precision in solving partial differential equations.
+
+Key words physics-informed neural network, self-regressive time-advancing mechanism, partial differential equations,
+Allen-Cahn equation, Burgers equation
+
+
+
+引言                                                               的偏微分方程求解方法. 一些学者[12-13] 基于高斯过
+                                                                 程回归的方法建立了线性算子之间的函数映射, 并
+     近 10 年来, 随着大数据的海量积累和 GPU 算
+                                                                 在经典的基准问题中进行了有效验证. 在后续的研
+力的革命性提升, 人工智能领域迎来了蓬勃的发展.
+                                                                 究工作中, Raissi 等 [14] 通过对先前工作 [13] 的改进,
+在诸多人工智能技术中, 深度学习技术更是在自动
+                                                                 进一步实现了高斯过程对非线性算子的映射. 但是,
+驾驶[1]、图像识别[2] 和自然语言处理[3] 等方面取得
+                                                                 对于强非线性问题, 高斯过程模型的预测精度较低
+了显著的成果. 此外, 深度学习技术作为一种新兴的
+                                                                 且鲁棒性较差. Khoo 等 [15] 基于深度卷积神经网络
+计算手段, 其理论和方法已被广泛应用于解决科学
+                                                                 构造了一种新型的参数偏微分方程求解器, 该求解
+领域[4] 和工程应用[5] 中的各种复杂问题. 深度学习
+                                                                 器可以有效地避免维度灾难的发生. Zhu 等[16] 通过
+技术提供了一个强大的信息处理框架 [6] , 不仅可以
+                                                                 将偏微分方程嵌入到卷积神经网络的损失函数中,
+通过算法解析数据, 而且还能够挖掘数据中潜在的
+                                                                 提出了一个求解偏微分方程的代理模型和量化不确
+隐藏信息, 建立相应的代理模型, 实现对特定科学或
+                                                                 定性的方法. 该方法最大的特点是无监督学习, 在神
+工程问题的推理预测.
+                                                                 经网络训练之前不需要预先获得偏微分方程解的信
+     由神经网络的函数通用近似定理[7-8] 可知, 经过
+充分训练的深度神经网络模型可以作为非线性偏微                                           息. 虽然卷积神经网络在图像识别等领域[9] 表现出
+
+分方程的一种求解器. 与有限元、有限差分和有限                                          色, 但是它们针对结构化数据的特点也限制了其在
+体积等传统数值求解方法不同, 基于深度学习的偏                                          非结构化数据中的应用. 受到前人工作 [17] 的启发,
+微分方程求解器是一种无网格化方法, 在求解物理                                          Raissi 等 [18] 利用神经网络强大的非线性近似能力
+和工程问题时无需网格[9], 略去了离散化过程. 偏微                                      和 AD, 正式提出了物理信息神经网络 (physics-
+分方程中的导数项可以通过基于链式求导法则的自                                           informed neural networks, PINN). PINN 的基本原理
+动微分技术 (automatic differentiation, AD) 获得, 省时                     是神经网络的函数通用近似定理, 核心思想是将偏
+省力. 值得一提的是, 在智能科学计算领域中, AD[10-11]                                微分方程的残差形式嵌入到神经网络的损失函数
+扮演着不可或缺的重要角色. AD 可以高效地计算神                                        中, 进而约束模型训练参数的求解空间, 指导神经网
+经网络输出关于输入的导数, 为损失函数的构建和                                          络的输出近似偏微分方程的解. 与传统的深度学习
+反向传播过程提供了关键的技术支撑 .                         [5]
+                                                                 方法不同, PINN 嵌入了物理机理等先验知识, 可以
+     目前已经提出并发展了多种基于深度学习技术                                        实现数据与物理机理的深度融合, 因此能够更迅速
+2484                                力       学         学          报                                               2024 年 第 56 卷
+
+准确地去解决实际遇到的科学和工程问题.                                                ut (t, x) + N[u(t, x)] = 0,         x ∈ Ω , t ∈ [0, T ]         (1)
+       根据损失函数不同的构造方式, PINN 可以被分
+                                                          其中, u(t, x) 表示非线性偏微分方程的潜在解, 下标 t
+为连续时间模型和离散时间模型, 离散时间模型也
+                                                          表示函数 u 对时间的偏导数, N[·] 表示非线性微分
+被称为基于龙格库塔法的物理信息神经网络模型[18]
+                                                          算子, Ω 为 RD 的子集.
+(physics-informed neural networks based on Runge-
+                                                                龙格库塔法是科学计算中常用的数值方法之
+Kutta method, PINN-RK). 然而, 在智能科学计算领域
+                                                          一, 也是在工程应用中广泛使用的一种高精度单步
+中, 学者们目前主要关注于 PINN 的连续时间模型[19-25].
+                                                          算法. 龙格库塔法能够通过迭代的方式计算出微分
+相比于连续时间模型, PINN-RK 的实施步骤较为繁
+                                                          方程的数值解, 具有很高的准确性和稳定性. 通过将
+琐, 因此导致对 PINN-RK 的研究较少. PINN-RK 是
+                                                          q 阶龙格库塔公式 [26] 应用到非线性偏微分方程 (1)
+深度学习技术与龙格库塔方法相结合的产物, 具有
+                                                          可以得到
+非常出色的稳定性和较高的求解精度. 但是, 对于时
+变偏微分方程而言, 由于受到龙格库塔算法本身的                                                      ∑
+                                                                             q+1
+                                                                                           [      ]
+                                                           un+ci = un − ∆t           ai j N un+c j ,     i = 1, 2, · · · , q, q + 1 (2)
+限制     [26]
+              , PINN-RK 模型仅能实现单步时间预测, 且                                        j=1
+计算效率较差. 因此, 为了提高 PINN-RK 的计算效
+率以及实现偏微分方程解的多时间步长预测, 本文                                   其中, q 为龙格库塔阶数, ai j 为龙格库塔公式中的系
+
+在 PINN-RK 框架的基础上提出了一种基于龙格库                                数, ∆t 为时间步长, ci 和 c j 分别表示龙格库塔节点,
+
+塔法的自回归物理信息神经网络模型 (self-regressive                         un+ci 和 un+c j 为龙格库塔采样值
+
+physics-informed neural network models based on the              un+c j (x) = u(tn + c j ∆t, x),       j = 1, 2, · · · q, q + 1    (3)
+Runge-Kutta method, SR-PINN-RK). SR-PINN-RK 模
+型旨在解决多时间步长预测问题, 并通过简化神经                                         龙格库塔公式有两种常见的形式, 分别为显式
+
+网络结构和减少神经网络复杂度来提高模型的计算                                    格式和隐式格式. 由于隐式格式具有更好的稳定性,
+
+效率. 因此, 与 PINN-RK 相比, SR-PINN-RK 大幅度                      因此在本文后续的计算中, 神经网络的损失函数均
+
+缩减了可训练参数数量, 减轻了神经网络在前向传                                   采用隐式龙格库塔公式构造. 为了方便书写表达, 式 (2)
+
+播和反向传播过程中的计算负担, 提高了整个模型                                   可以被转化为以下形式
+
+的计算效率, 节约了训练的时间成本. 在 SR-PINN-                                              un = uni ,      i = 1, 2, · · · , q, q + 1              (4)
+RK 模型的优化过程中, 本文引入了自回归机制, 将
+神经网络自身的输出值传递到训练集中, 以实现不                                   其中
+
+断动态更新标签数据的目的. 通过这种方式, 偏微分                                                      ∑
+                                                                               q+1
+                                                                                           [      ]
+                                                           uni := un+ci + ∆t         ai j N un+c j ,     i = 1, 2, · · · , q, q + 1 (5)
+方程的时间步长也随之向前推进, 直至达到所预设                                                        j=1
+的时间节点. 在时间步长的推进更新下, 经过充分训
+                                                                在 PINN-RK 中, 神经网络输出层的神经元数量
+练后的 SR-PINN-RK 模型可以实现偏微分方程解的
+                                                          等于龙格库塔阶数 q + 1, 具体形式如下式所示
+多时间步长预测. 最后, 为了验证 SR-PINN-RK 的求
+                                                                   [                                                  ]
+解精度和计算效率, 本文使用 SR-PINN-RK 模型分                               un+ci = un+c1 (x), un+c2 (x), · · · , un+cq (x), un+1 (x)              (6)
+别求解了 Allen-Cahn 方程和 Burgers 方程, 并将模
+                                                          其中, un (x) 表示非线性偏微分方程在当前时刻的解,
+型的预测值与文献 [18] 中提供的基准解进行了对比.
+                                                          un+1 (x) 表示非线性偏微分方程下一时刻的解.
+1      物理信息神经网络模型                                               PINN-RK 模型通过将式 (5) 作用于待求解的非
+                                                          线性偏微分方程, 可以构造出特定的神经网络损失
+1.1 基于龙格库塔法的物理信息神经网络模型                                    函数. PINN-RK 以最小化损失函数为目标, 不断更
+       本小节将简要介绍如何使用 PINN-RK 方法求                           新神经网络的权重和偏差, 最终形成非线性偏微分
+解常见的非线性偏微分方程. 一般情况下, 非线性偏                                 方程的代理模型. 与连续时间模型不同, PINN-RK
+微分方程的通用形式为                                                的输入量仅为空间坐标 x , 不包含任何时间量 t . 另
+第 8 期                                 韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                             2485
+
+外, PINN-RK 的输出值为向量形式, 由 q 阶龙格库                                                   续的变量. 而在 SR-PINN-RK 模型中, 时间被划分为
+塔采样值和下一时刻偏微分方程的解组成, 如式 (7)                                                       离散的间隔, 模型通过在这些离散的时间点上进行
+所示                                                                               计算来描述系统的演化过程. 这种离散时间的处理
+                 [                                            ]T
+           unqi = un1 (x), u2n (x), · · · , unq (x), unq+1 (x)         (7)       方式更符合实际应用中的情况.
+                                                                                       SR-PINN-RK 模型的训练流程如图 2 所示. 在
+1.2 基于龙格库塔法的自回归物理信息神经网络模型                                                        SR-PINN-RK 模型训练过程中, 神经网络首先使用
+   PINN-RK 是一种用于求解非线性偏微分方程                                                       初始训练数据集进行训练, 这些数据集主要由非线
+的神经网络模型, 该模型可以通过当前时刻偏微分                                                          性偏微分方程的初始条件和边界条件组成. 为了尽
+方程的解准确地推测出一定时间步长后的解. 尽管                                                          可能地减小 SR-PINN-RK 的优化误差, 本文采用了
+这种方法具有高度的灵活性和适应性, 但需要较大                                                          Adam 算法 [27] 和 L-BFGS 算法 [28] 相结合的训练方
+的神经网络架构, 包括较深的隐藏层数和较多的神                                                          式. 神经网络经过不同算法的双重优化后, 当迭代次
+经元个数, 因此需要占用大量的计算资源和显存空                                                          数达到所设定的最大迭代次数或损失函数低于所设
+间. 另外, 受到龙格库塔法是单步算法的限制, PINN-                                                    定的阈值时, SR-PINN-RK 模型将进入自回归阶段.
+RK 也仅能输出单个时间步长的解, 无法直接对未来
+                                                                                 在 SR-PINN-RK 模型中, 神经网络通过对初始训练
+多个时间步长的解进行预测. 为此, 本文利用自回归
+                                                                                 集的学习, 已经初步完成了对数据集的特征提取工
+的思想, 优化了 PINN-RK 的训练流程和网络结构,
+                                                                                 作. 使用这些特征作为后续时间步长训练任务的起
+提高了模型的计算效率, 缩短了训练时间, 并实现了
+                                                                                 点, 神经网络能够更好地进行优化训练, 实现更快的
+多时间步长预测的目的.
+                                                                                 收敛速度, 降低所需的标签数据数量和训练时间, 提
+   图 1 展示了 SR-PINN-RK 模型的结构示意图.
+                                                                                 高模型计算效率.
+在该模型中, 除了初始时刻的标签数据由用户给定
+                                                                                       在自回归训练阶段, SR-PINN-RK 模型展现出
+外, 其余训练标签均由神经网络模型自身提供, 因此
+该模型被称为自回归模型. SR-PINN-RK 改进了                                                      了独特的能力. 神经网络的当前输出被用作下一个
+
+PINN-RK 的训练流程, 通过将神经网络当前时刻的                                                      时间步长的输入, 形成了一个自回归的时间序列训
+输出值作为下一时刻的初始条件加入到训练集中,                                                           练过程. 对于 SR-PINN-RK 模型来说, 这种自回归机
+不断动态更新训练集, 实现了自回归地向前推进时                                                          制尤为关键, 因为它允许模型在一系列的时间步长
+间步长, 最终达到预测多时间步长解的目的. 与                                                          中逐步学习和预测. 每一个时间步长的输出不仅是
+PINN-RK 相比, SR-PINN-RK 仅需较浅的网络层数                                                 对当前输入的处理结果, 还是下一个时间步长的训
+和少量的神经元个数就能够实现对非线性偏微分方                                                           练集. 随着 SR-PINN-RK 模型不断地更新训练集, 偏
+程的近似, 避免了神经网络深度增加所带来的问题,                                                         微分方程的时间步长也相应地向前推进. 每一次训
+如梯度消失和梯度爆炸等, 提高了模型的鲁棒性. 与                                                        练集的更新都意味着模型在时间序列上向前迈进了
+PINN 连续时间模型相比, SR-PINN-RK 模型在处理                                                  一步, 从而掌握了更多关于系统动态的信息. 在达到
+时间变量时采用了不同的策略. PINN 连续时间模型                                                       预设的时间节点之前, SR-PINN-RK 模型会不断地
+未设定明确的时间间隔或时间步长, 将时间视为连                                                          重新加载训练集, 并重复之前的训练过程. 这种迭代
+
+   u (tn−2, x)                                        u (tn−1, x)                             u (tn, x)                      u (tn+1, x)
+
+                          σ     σ         σ                            σ     σ     σ                          σ   σ   σ
+                                                   u1                                     u1                               u1
+                                                    2                                      2
+                          σ     σ         σ       u                    σ     σ     σ      u                   σ   σ   σ    u2
+           training                                         training                               training
+             data                                             data                                   data
+                                                  uq                                      uq                               uq
+                                                  uq+1                                   uq+1                              uq+1
+                         σ      σ         σ    output                  σ     σ     σ    output                σ   σ   σ   output
+                                                layer                                    layer                             layer
+
+                                                             图 1 SR-PINN-RK 模型结构示意图
+                                         Fig. 1 Schematic diagram of the structure of the SR-PINN-RK model
+2486                                             力          学           学        报                                                    2024 年 第 56 卷
+
+                                               yes       L-BFGS algorithm
+
+         neural network                the maximum                                 parameter
+                                                             no
+          initialization                 number of                               initialization
+                                         iterations?
+                                                                              calculate the search
+                                                                                   step size
+          load training                update weight
+              data                                                              update current
+                                      calculation                                   value
+            forward               deviation correction
+          propagation                                                          calculate gradient                                  end
+                                    update RMSProp
+                                                                                 update search
+         neural network                                                            direction                                          no
+             output                update momentum
+
+                                                                                                                               self-regressive   yes
+                                    calculate gradient                                                    no                       or not?
+          loss function                                                          convergence
+                                         parameter                                 or not?
+                                       initialization                                      yes
+                      Adam algorithm
+                                                         new training              neural network
+                                                           data set                    output                                 self-regressive
+
+                                                        图 2 SR-PINN-RK 训练流程图
+                             Fig. 2 The flowchart illustrating the training procedure of the SR-PINN-RK model
+                                                                                                                                     
+                                                                             ut − 0.000 1u xx + 5u3 − 5u = 0, x ∈ [−1, 1], t ∈ [0, 1]
+                                                                                                                                     
+                                                                                                                                     
+式的训练方式有助于模型逐步积累经验和知识, 从                                                                                                              
+                                                                                                                                     
+                                                                                                                                     
+                                                                             u(0, x) = x cos(πx)
+                                                                                          2                                          
+                                                                                                                                     
+                                                                                                                                     
+而不断提高其预测能力.                                                                                                                          
+                                                                                                                                     
+                                                                                                                                     
+                                                                             u(t, −1) = u(t, 1)                                      
+                                                                                                                                     
+                                                                                                                                     
+       经过充分训练后, SR-PINN-RK 模型可以同时                                                                                                    
+                                                                                                                                     
+                                                                                                                                     
+                                                                             u x (t, −1) = u x (t, 1)
+输出不同时间步长的解. 与 PINN-RK 模型相比, SR-                                                                                                      (8)
+PINN-RK 模型通过嵌入自回归机制, 不仅可以最大                                                 其中, 下标 t 表示函数 u 对时间的偏导数, 下标 x 和
+化地利用神经网络训练初期所积累的知识, 缩短在                                                     xx 分别表示函数 u 对空间坐标的 1 阶和 2 阶偏导数.
+后续时间步长上的训练时间, 提高模型的训练效率,                                                        通过将式 (5) 应用于 Allen-Cahn 方程, 可以得
+而且还能具备多时间步长预测的能力.                                                           到下列损失函数. SR-PINN-RK 模型损失函数形式
+                                                                            与 PINN-RK 相同, 如式 (9) ~ 式 (11) 所示. 损失函数采
+2      数值实验
+                                                                            用误差平方和 (sum of squared errors, SSE) 形式, 由
+                                                                            周期性边界条件 S S Eb 和物理约束 S S En 两部分组成
+2.1 Allen-Cahn 方程
+                                                                                S S E = S S En + S S Eb                                                 (9)
+2.1.1 问题描述
+                                                                                                                                                   2
+       Allen-Cahn 方程[29] 是描述相场模型的一个经典                                                         ∑  ∑
+                                                                                              q+1 Nn                         ∑
+                                                                                                                             q+1      
+                                                                                                                                      
+                                                                                                                                      
+                                                                                                                                      
+                                                                                 S S En =                        ai j [PDE] − ûn,i 
+                                                                                                            un+c j ,i + ∆t            
+                                                                                                                                      
+                                                                                                                                      
+偏微分方程, 该方程在材料科学和生物学等领域被                                                                                                               
+                                                                                                                                      
+                                                                                        j=1 i=1              j=1                      
+                                                                                                                                      
+                                                                                                                                      
+广泛应用. 通过对 Allen-Cahn 方程的分析和求解, 可                                                                           (          )               
+                                                                                                                                      
+                                                                                 PDE = −0.000 1u
+                                                                                                n+c j ,i
+                                                                                                         +5 u n+c j ,i 3
+                                                                                                                         − 5un+c j ,i 
+                                                                                                               xx
+以研究相变的动力学和热力学特性, 预测材料的形                                                                                                                                (10)
+态和微观结构. Allen-Cahn 方程的研究对于深入理
+                                                                                            ∑
+                                                                                            q+1
+                                                                                                                               2
+解其中的物理现象和开展相关领域的科研工作具有                                                          S S Eb =            un+c j (−1) − un+c j +
+                                                                                              j=1
+重要意义. 本文将使用 SR-PINN-RK 方法对 Allen-
+                                                                                        ∑
+                                                                                        q+1
+                                                                                                  n+c j             n+c j 2
+Cahn 方程进行求解, 并与文献 [18] 中提供的基准解                                                                ux          (−1) − u x                                   (11)
+                                                                                        j=1
+进行对比.
+       Allen-Cahn 方程及其初边界条件如下所示                                             其中, ûn,i 表示训练集中的标签数据, un+c j ,i 表示 SR-
+第 8 期              韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                2487
+
+PINN-RK 的输出值, i 表示不同的空间采样点, 其取            线性激活函数. SR-PINN-RK 权重初始化采用 Glorot
+值范围由采样点数量决定, j 表示龙格库塔阶数.                  正态分布初始化[33], 网络结构为全连接神经网络.
+                                              在 SR-PINN-RK 的训练初期阶段, 神经网络损
+2.1.2 神经网络参数配置
+                                          失值通常较高, 为了保证后续训练集的精度, 设置
+   SR-PINN-RK 模型中的训练数据并非固定不变
+                                          Adam 算法首次迭代次数为 5000 代, 学习率为
+的, 自回归机制的嵌入可以实现标签数据的动态更
+                                          0.001, L-BFGS 算法最大迭代次数为 5000 代. 在 SR-
+新. 在保持训练数据量相同的情况下, 在单个训练周
+                                          PINN-RK 的后续训练区间内, 设置 Adam 迭代次数
+期内, 与 PINN-RK 模型需要一次性接受全部数据量
+                                          为 1000 代, 学习率保持不变, L-BFGS 算法最大迭代
+不同, SR-PINN-RK 模型只需少量数据即可进行训
+                                          次数为 1700 代. L-BFGS 算法[28] 的优点是可以在较
+练, 并能够在后续训练过程中通过动态更新数据集
+                                          少的迭代次数内收敛, 且无需手动设置学习率. 但是,
+的方式实现标签数据的分批式投入, 减少单次训练
+                                          L-BFGS 算法在非凸优化问题中容易陷入局部极小
+数据的大小. 对于较小的训练数据集, 采用较小的神
+                                          值. 相比之下, Adam 算法是一种自适应学习率算法[27],
+经网络结构不仅可以避免过拟合, 提高泛化性能, 而                 自适应学习率可以帮助算法在参数空间内跳出局部
+且还可以减少训练时间, 提高训练效率. 因此, 与                 极小值, 而动量可以使算法在梯度方向上保持一定
+PINN-RK 相比, SR-PINN-RK 模型中的神经网络结          的惯性, 从而更容易找到全局最优解. 因此, 本文采
+构更加简洁.                                    用 Adam 算法和 L-BFGS 算法相结合的训练方式,
+   在实际的训练过程中, 标签数据对于模型的预                  旨在先借助 Adam 算法逼近全局最优点, 再利用 L-
+测性能具有显著影响. 首先, 标签数据对于任何监督                 BFGS 算法加快神经网络的收敛速度, 减少 SR-
+学习模型来说都是至关重要的, 因为它们为模型提                   PINN-RK 的优化误差, 提高模型预测精度.
+供了学习和预测的依据. 因此, 随着标签数据数量的                 2.2 Burgers 方程
+增加, 两个模型的预测精度均有所提高. 相反, 随着
+标签数据量的减少, 两个模型的预测性能均有不同                   2.2.1 问题描述
+程度的下降. 相较于 PINN-RK 模型, SR-PINN-RK             Burgers 方程[34] 是一种经典的非线性偏微分方
+模型凭借其独特的优化算法, 可以从少量数据中提                   程, 可以将其视为 N-S 方程的一种简化模型, 常被用
+取出有效的特征信息, 并给出相对准确的预测结果.                  于模拟激波传播和反射现象. 虽然 Burgers 方程不
+因此当标签数据数量有限时, SR-PINN-RK 模型表              存在解析解, 但是通过数值方法可以获得 Burgers 方
+现出更强的鲁棒性和适应性.                             程 的 数 值 解 . 本 文 将 使 用 S R -P I N N -R K 方 法 对
+                                          Burgers 方程进行求解, 并与文献 [18] 中提供的基准
+   在对 Allen-Cahn 方程求解时, SR-PINN-RK 模
+                                          解进行对比.
+型中神经网络隐藏层数量设置为 3, 每个隐藏层设
+                                              Burgers 方程及其初边界条件为
+置 50 个神经元, 龙格库塔阶数为 50, 总训练参数为
+                                                                                                            
+7750 个. 而在 PINN-RK 模型[18] 中, 神经网络为 4 个      ut + uu x − (0.01/π)u xx = 0,         x ∈ [−1, 1],    t ∈ [0, 1]
+                                                                                                            
+                                                                                                            
+                                                                                                            
+                                                                                                            
+                                            u(0, x) = − sin(πx)                                             
+                                                                                                            
+隐藏层, 每个隐藏层则有 200 个神经元, 龙格库塔阶                                                                                
+                                                                                                            
+                                                                                                            
+                                            u(t, −1) = u(t, 1) = 0
+数为 100, 总训练参数高达 121 400 个. 可以看到, 由                                                                         (12)
+于 SR-PINN-RK 模型的网络结构更加简洁, 因此可
+                                              将式 (5) 应用于 Burgers 方程, 可以得到下列
+训练参数仅为 PINN-RK 的 6%, 在保证性能的同时
+                                          SSE 损失函数. SSE 损失函数由狄利克雷边界条件
+大幅度缩减了神经网络的计算量, 显著提升了模型
+                                          SSEb 和物理约束 SSEn 两部分组成
+的训练效率.
+   神经网络强大的非线性拟合能力主要得益于神                       S S E = S S En + S S Eb                                      (13)
+
+经元中的非线性激活函数. 常见的激活函数主要有                                                                                   2
+                                                                                                           
+                                                          ∑
+                                                          q+1 ∑
+                                                              Nn                       ∑
+                                                                                       q+1              
+                                                                                                        
+                                                                                                        
+ReLU 激活函数[30]、Tanh 激活函数[31] 和 Sigmoid 激        S S En =               un+c j ,i + ∆t ai j [PDE] − ûn,i 
+                                                                                                        
+                                                                                                        
+                                                                                                        
+                                                       j=1 i=1                   j=1                    
+                                                                                                        
+                                                                                                        
+活函数 [32] 等. 由于 Tanh 激活函数具有无限可微的                                                                         
+                                                                                                        
+                                                                                                        
+                                                       n+c j ,i  n+c   ,i             n+c    ,i         
+                                                                                                        
+特点, 因此文中所有隐藏层均采用 Tanh 激活函数. 此                  PDE = u          u x
+                                                                     j
+                                                                          − (0.01/π)u      j
+                                                                                             xx
+                                                                                                           (14)
+外, 为了不约束神经网络输出值的范围, 输出层采用
+2488                                                      力                 学          学         报                                            2024 年 第 56 卷
+
+                          ∑[
+                          q+1
+                                                 2             2
+                                                                   ]                       3    结果与讨论
+          S S Eb =              un+ci (−1) + un+ci (1)                          (15)
+                          i=1
+                                                                                           3.1 Allen-Cahn 方程
+其中, ûn,i 表示训练集中的标签数据, un+c j ,i 表示 SR-                                                         本 小 节 将 应 用 S R -P I N N -R K 模 型 对 A l l e n -
+PINN-RK 模型的输出值, i 表示不同的空间采样点,                                                              Cahn 方程进行求解, 并对损失函数变化曲线和模型
+取值范围由采样点数量决定, j 表示龙格库塔阶数.                                                                  预 测 结 果 展 开 深 入 讨 论 . 在 S R -P I N N -R K 学 习
+2.2.2 神经网络参数配置                                                                             Allen-Cahn 方程的过程中, 其损失函数变化曲线如
+       在求解 Burgers 方程时, SR-PINN-RK 模型的参                                                    图 3 所示. 从整体趋势看, 随着迭代次数的不断增加,
+数设置与求解 Allen-Cahn 方程时的设置相同. 而在                                                             损失函数值持续减小并逐渐逼近于 0. 图中红色方框
+
+PINN-RK 模型[18] 中, 神经网络拥有 4 个隐藏层, 每                                                         表示自回归位置, 即训练集更新的时刻. 在 SR-
+                                                                                           PINN-RK 训练期间, 共经历了 7 次自回归过程. 从初
+个隐藏层有 50 个神经元, 龙格库塔阶数为 500, 总训
+                                                                                           始时刻起, 时间步长共推进 8∆t , 整个训练流程被划
+练参数为 32 800 个. 可以看到, SR-PINN-RK 模型的
+                                                                                           分为 8 个训练区间. 每个训练区间又可分为两个阶段,
+可训练参数仅为 PINN-RK 的 20%, 减少了优化学习
+                                                                                           第 1 阶段采用 Adam 训练算法, 如图中绿色星号所
+所需的计算量, 提高了计算效率.
+                                                                                           示, Adam 训练算法起始位置与自回归位置相同. 第
+       在 SR-PINN-RK 训练的早期阶段, 设置 Adam
+                                                                                           2 阶段采用 L-BFGS 算法, 如图中橘色圆形所示.
+首次迭代次数为 1000 代, 学习率为 0.001, L-BFGS
+                                                                                                从图 3 中可以观察到, 神经网络损失函数在训
+算法的最大迭代次数为 1700 代. 在 SR-PINN-RK 的
+                                                                                           练的初始阶段出现了小幅度的振荡, 这主要是由于
+后续训练区间内, Adam 迭代次数和学习率保持不
+                                                                                           Adam 算法自身的特性所导致的. 为了更好地适应不
+变, L-BFGS 算法的最大迭代次数降为 350 代. 文中
+                                                                                           同参数的更新情况, Adam 算法会在训练过程中根据
+所有的计算代码均基于 TensorFlow2.6 版本的 Python                                                        历史梯度信息自动调整学习率. 但当学习率过大时,
+库开发, 并在 GeForce 730 显卡上完成运算. 本文的                                                           更新的步长可能会过大, 从而导致算法在神经网络
+主要目的是证明所提出模型的可行性, 而非追求最                                                                    的训练参数空间中跳过最优解, 引起损失函数值的
+佳的神经网络结构和训练参数. 因此, 文中所采用的                                                                  突然增加. 另外, 从图 3 中损失函数的局部放大图可
+神经网络结构与训练参数配置均根据过往经验进行                                                                     以看到, 每当神经网络经历自回归位置时, 损失函数
+设定.                                                                                        值都会出现阶跃现象. 造成这种现象的原因主要是
+                     50
+                                                                                                                            loss
+                                   3.0                                                                                      self-regressive
+                                   2.5                                                                                      Adam
+                     40
+                                                                                                                            L-BFGS
+                                   2.0
+
+                                loss
+                                   1.5
+                     30
+                                   1.0
+              loss
+                                   0.5
+                     20
+                                       0
+                                           20        25   30           35     40         45     50   55    60   ×103
+                                                                            epochs
+                     10
+
+
+
+                      0
+                          0                     10             20                       30           40                50                 60    ×103
+                                                                                       epochs
+
+                                                 图 3 SR-PINN-RK 求解 Allen-Cahn 方程的损失函数变化曲线
+                          Fig. 3 The change in loss function for solving the Allen-Cahn equation using the SR-PINN-RK model
+第 8 期                                                      韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                                                                               2489
+
+由于训练集的突然更新和预测目标的改变所导致                                                                                                  高模型的预测准确性和加快收敛速度. 相较于 PINN-
+的. 在 SR-PINN-RK 的训练过程中, 除了第 1 个训练                                                                                      RK 模型, SR-PINN-RK 模型可以更高效地利用模型
+区间中的训练集使用初始条件外, 后续训练阶段所                                                                                                训练初期所学习到的特征来解决新的问题和任务,
+采用的训练数据集均由神经网络自身产生, 即自回                                                                                                具有更好的训练效率.
+归过程. 由于 SR-PINN-RK 的预测结果与真实结果                                                                                                    图 4 中展示了 SR-PINN-RK 模型对 Allen-Cahn
+之间存在微小误差, 使后续的训练数据标签也会存                                                                                                方程的预测解与基准解在不同时刻的对比结果. 云
+在误差. 所以, 随着自回归次数的不断增加, 损失函                                                                                             图展示了 Allen-Cahn 方程在时空域内解的分布情
+数的增加幅度也在不断升高. 但是, 从损失函数的局                                                                                              况. 其中, 绿色实线表示 Allen-Cahn 方程的初始条
+部放大图中可以看到, 在 Adam 算法和 L-BFGS                                                                                           件, 即初始训练集; 红色虚线表示 SR-PINN-RK 对当
+算法的不断优化下, 在每个训练区间末尾, 损失值最                                                                                              前时刻的预测解; 黄色实线表示上一个时刻 SR-PINN-
+终都会趋向于 0. 另外, 虽然训练数据的更新造成了                                                                                             RK 的预测解, 也即当前时刻神经网络的训练集. 线
+损失函数的升高, 但是从全局看并未对整个训练过                                                                                                图展示了模型预测解与基准解在不同时刻的相符程
+程产生较大影响. 这是因为不同训练集背后所隐藏                                                                                                度, 其中红色虚线表示模型的预测解, 蓝色实线表示
+的物理规律相同, 全部由 Allen-Cahn 方程控制. 面对                                                                                       由数值方法得出的基准解[18].
+后续时间的推测任务, SR-PINN-RK 模型会在相似                                                                                                     由图 4 可以看到, 经过训练后, SR-PINN-RK 模
+但不同的数据集上对神经网络参数进行微调, 以提                                                                                                型可以同时输出多个时间步长的解. 相比之下, PINN-
+                                        u (t, x)                                                                  u (t, x)                                                          u (t, x)
+
+        x          0                                                      0      x           0                                                0    x           0                                              0
+                  −1                                                      −1                −1                                                −1              −1                                              −1
+                       0      0.2      0.4           0.6    0.8     1.0                          0      0.2      0.4       0.6    0.8   1.0                        0      0.2     0.4       0.6   0.8   1.0
+                                                 t                                                                     t                                                                t
+                                        t = 0.20                                                                  t = 0.30                                                         t = 0.40
+                   0                                                                        0                                                                  0
+  u (t, x)   −0.5                                                             u (t, x)   −0.5                                                      u (t, x)
+             −1.0                                                                        −1.0                                                         −1.0
+                       −1.0     −0.5             0         0.5      1.0                          −1.0     −0.5         0         0.5    1.0                        −1.0     −0.5        0         0.5   1.0
+                                                 x                                                                     x                                                                x
+                                        u (t, x)                                                                  u (t, x)                                                          u (t, x)
+
+       x           0                                                      0      x           0                                                0    x           0                                              0
+                  −1                                                      −1                −1                                                −1              −1                                              −1
+                       0      0.2   0.4              0.6   0.8     1.0                           0      0.2   0.4          0.6   0.8    1.0                        0      0.2     0.4       0.6   0.8   1.0
+                                                 t                                                                     t                                                                t
+                                        t = 0.50                                                                  t = 0.60                                                         t = 0.70
+
+       u (t, x)                                                                  u (t, x)                                                          u (t, x)
+                   0                                                                         0                                                                 0
+                  −1                                                                        −1                                                                −1
+                       −1.0     −0.5             0         0.5      1.0                          −1.0     −0.5         0         0.5    1.0                        −1.0     −0.5        0         0.5   1.0
+                                                 x                                                                     x                                                                x
+                                        u (t, x)                                                                  u (t, x)
+
+       x           0                                                      0      x           0                                                0
+                                                                                                                                                                                initial condition
+                  −1                                                      −1                −1                                                −1
+                       0      0.2   0.4              0.6   0.8     1.0                           0      0.2   0.4          0.6   0.8    1.0                                     self-regressive input
+                                                 t                                                                     t                                                        exact solution
+                                        t = 0.80                                                                  t = 0.90                                                      predicted solution
+                   1                                                                         1
+
+       u (t, x)                                                                  u (t, x)
+                   0                                                                         0
+                  −1                                                                        −1
+                       −1.0     −0.5             0         0.5      1.0                          −1.0     −0.5         0         0.5    1.0
+                                             x                                                                         x
+
+                                                                  图 4 Allen-Cahn 方程 SR-PINN-RK 模型预测解与基准解对比
+                               Fig. 4 Comparison between the SR-PINN-RK solution and the benchmark solution of the Allen-Cahn equation
+2490                                                    力         学              学              报                                                          2024 年 第 56 卷
+
+RK 模型 [18] 仅能预测单步时间解, 无法随着训练的                                                                                    0.010
+
+迭代更新向前推进时间步长. 另外, 尽管 SR-PINN-                                                                                    0.008
+RK 模型在结构上更为简洁, 但它的预测精度并未受
+
+                                                                                                relative error
+                                                                                                                 0.006
+到明显影响. SR-PINN-RK 模型所获得的预测解与
+                                                                                                                 0.004
+精确解之间具有很好的一致性, 可以很好地捕获
+Allen-Cahn 方程在求解域中心位置不同时刻的变化                                                                                     0.002
+
+情况. 并且, 随着时间步长的不断推进, SR-PINN-                                                                                        0
+                                                                                                                         0          2           4           6
+RK 的预测解并未发生偏移, 仍然可以根据神经网络                                                                                                       number of the self-regressive
+上一时刻的输出值推测当前时刻的解, 这证明了文                                                                      图 5 SR-PINN-RK 求解 Allen-Cahn 方程的相对误差图
+中所提出模型的有效性. 同时, 与 PINN-RK 模型相                                                          Fig. 5 The relative error plot for solving the Allen-Cahn equation using
+比, 在不牺牲模型预测精度的前提下, SR-PINN-                                                                                   the SR-PINN-RK model
+
+RK 模型具有更少的隐藏层数、更少的神经元个数
+                                                                                       相对误差在不断增加, 但最大误差仍保持在低于
+以及更低的龙格库塔阶数, 节省了大量计算资源和
+                                                                                       0.01 的水平. 值得注意的是, 自回归训练过程会导致
+训练时间, 具有更高的计算效率.
+                                                                                       误差的累积和传递. 由于每个时间步长的输出都作
+       为 了 更 好 地 评 估 S R -P I N N -R K 模 型 在 求 解
+                                                                                       为下一个时间步长的输入, 任何小的预测误差都可
+Allen-Cahn 方程时的预测精度, 使用下式计算了模
+                                                                                       能被放大并传递到后续的时间步长中. 当误差累计
+型在不同自回归次数下的 L2 相对误差
+                                                                                       较大时, 可以通过正则化方法或优化算法等措施来
+                                         1  ∑
+                                            N
+                                              ∥ûi − ui ∥2                             减轻这种误差累积的影响.
+             relative error =                                         (16)
+                                         N i=1 ∥ui ∥2
+                                                                                       3.2 Burgers 方程
+
+其中, ûi 表示 SR-PINN-RK 模型的预测值, ui 表示精                                                         本小节将使用 SR-PINN-RK 模型对 Burgers 方
+确值. 在深度学习领域, L2 相对误差是衡量模型预测                                                            程进行求解, 并对损失函数变化曲线和神经网络预
+解与基准解差异的一种通用指标, 对 L2 相对误差的                                                             测结果展开深入讨论. 在 SR-PINN-RK 学习 Burgers
+可视化, 可直观地展现神经网络相对误差的变化趋                                                                方程的过程中, 其损失函数变化曲线如图 6 所示. 图
+势, 如图 5 所示.                                                                            中红色方框表示自回归位置, 绿色星号表示 Adam
+       可以看出, 尽管随着自回归次数的增加和时间                                                           训练算法起始位置, 橘色圆形表示 L-BFGS 算法起
+步长的推进, SR-PINN-RK 预测解与基准解之间的                                                           始位置. 从图 6 中可以发现, 神经网络的损失函数整
+                     100
+                                                                                                                                         loss
+                                                                                                                                         self-regressive
+                                                                                                                                         Adam
+                      80
+                                                                                                                                         L-BFGS
+
+                                                                                 0.4
+                      60
+                                                                                 0.3
+              loss                                                        loss   0.2
+                      40
+                                                                                 0.1
+
+                                                                                  0
+                                                                                       12 000                     14 000        16 000     18 000
+                      20                                                                                                     epochs
+
+
+
+                       0
+                           0             2500         5000         7500            10 000                         12 500        15 000       17 500
+                                                                                  epochs
+
+                                                图 6 SR-PINN-RK 求解 Burgers 方程的损失函数变化曲线
+                               Fig. 6 The change in loss function for solving the Burgers equation using the SR-PINN-RK model
+第 8 期                                                    韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                                                                                   2491
+
+体上呈现出不断降低的趋势, 但是在自回归初期却                                                                                                  函数随着回归次数的增加呈现出不断减小的趋势.
+出现了大幅度的振荡. 此外, 进一步观察可以看到,                                                                                                       SR-PINN-RK 对 Burgers 方程在不同时刻的预
+SR-PINN-RK 进入自回归阶段时, 损失函数呈现出                                                                                             测解与基准解之间的对比如图 7 所示. 其中, 绿色实
+先增大后减小的变化趋势.                                                                                                             线表示 Burgers 方程的初始条件, 即初始训练集; 红
+      上一小节已经分析过, 损失函数的突然增大主                                                                                              色虚线表示 SR-PINN-RK 对当前时刻的预测解; 黄
+要是由于训练数据的更新和标签数据中存在误差.                                                                                                   色实线表示上一个时刻 SR-PINN-RK 的预测解, 也
+另外, Burgers 方程的自身特性也是造成损失函数幅                                                                                             即当前时刻神经网络的训练集. 线图展示了模型预
+值增大的原因之一. 在自回归初始阶段, Burgers 方                                                                                            测解与基准解在不同时刻的相符程度, 其中红色虚
+程的解变化剧烈, 且由连续分布向不连续分布过渡,                                                                                                 线表示模型的预测解, 蓝色实线表示由数值方法得
+导致 SR-PINN-RK 模型的训练难度增加, 损失函数                                                                                            出的基准解[18].
+值变大. 但是, 在 Adam 算法和 L-BFGS 算法的双重                                                                                                PINN-RK 模型仅能预测单个时间步长的解, 无
+优化下, 损失函数仍可收敛于 0. 虽然 Burgers 方程                                                                                          法处理连续解和非连续解共存的情形. 在自回归机
+的解存在不连续性, 但是随着时间步长的不断推进,                                                                                                 制的作用下, SR-PINN-RK 模型实现了连续解与不
+Burgers 方程的解不再发生变化. 因此, 在 SR-PINN-                                                                                       连续解的同时预测. 具体说来, 通过观察图 7 可看到,
+RK 模型训练的后期阶段, 不同训练数据集之间只发                                                                                                即使 Burgers 方程中存在连续解与不连续解, SR-
+生了微小的改变, 神经网络训练难度下降, 导致损失                                                                                                PINN-RK 模型仍然可以同时输出多个时间步长的
+                                          u (t, x)                                                               u (t, x)                                                             u (t, x)
+                    1                                                                      1                                                                    1
+                                                                      0.5                                                                   0.5                                                                  0.5
+        x           0                                                 0         x          0                                                0        x          0                                                0
+                                                                      −0.5                                                                  −0.5                                                                 −0.5
+              −1                                                                     −1                                                                    −1
+                0              0.2    0.4         0.6    0.8   1.0                     0              0.2   0.4          0.6   0.8    1.0                    0             0.2   0.4          0.6   0.8    1.0
+                                              t                                                                      t                                                                    t
+                                          t = 0.20                                                              t = 0.30                                                             t = 0.40
+                    1                                                                      1                                                                    1
+
+        u (t, x)    0                                                           u (t, x)   0                                                         u (t, x)   0
+              −1                                                                      −1                                                                   −1
+                        −1.0     −0.5         0         0.5    1.0                             −1.0     −0.5         0         0.5    1.0                           −1.0     −0.5         0         0.5    1.0
+                                              x                                                                      x                                                                    x
+                                          u (t, x)                                                               u (t, x)                                                             u (t, x)
+                    1                                                                      1                                                                    1
+                                                                      0.5                                                                   0.5                                                                  0.5
+        x           0                                                 0         x          0                                                0            x      0                                                0
+                                                                      −0.5                                                                  −0.5                                                                 −0.5
+               −1                                                                     −1                                                                     −1
+                        0      0.2      0.4       0.6    0.8   1.0                             0      0.2   0.4          0.6   0.8    1.0                      0           0.2      0.4       0.6    0.8   1.0
+                                              t                                                                      t                                                                    t
+                                          t = 0.50                                                              t = 0.60                                                             t = 0.70
+                    1                                                                      1
+                                                                                                                                                          0.5
+         u (t, x)   0                                                           u (t, x)   0                                                  u (t, x)      0
+                                                                                                                                                         −0.5
+               −1                                                                     −1
+                        −1.0     −0.5         0         0.5    1.0                             −1.0     −0.5         0         0.5    1.0                           −1.0     −0.5         0         0.5    1.0
+                                              x                                                                      x                                                                    x
+                                          u (t, x)                                                               u (t, x)
+                    1                                                                      1
+                                                                      0.5                                                                   0.5
+             x      0                                                 0             x      0                                                0                                initial condition
+                                                                      −0.5                                                                  −0.5
+                   −1                                                                   −1                                                                                   self-regressive input
+                     0         0.2      0.4       0.6    0.8   1.0                        0           0.2      0.4       0.6    0.8   1.0
+                                              t                                                                      t                                                       exact solution
+                                                                                                                                                                             predicted solution
+                                          t = 0.80                                                              t = 0.90
+              0.5                                                                    0.5
+  u (t, x)      0                                                        u (t, x)      0
+             −0.5                                                                   −0.5
+                        −1.0     −0.5         0         0.5     1.0                            −1.0     −0.5         0         0.5    1.0
+                                              x                                                                      x
+
+                                                                     图 7 Burgers 方程 SR-PINN-RK 预测解与基准解对比
+                                     Fig. 7 Comparison between the SR-PINN-RK solution and the benchmark solution of the Burgers equation
+2492                                                               力    学   学       报                  2024 年 第 56 卷
+
+预测结果, 且预测解与精确解高度契合, 两者之间没                                                       升所带来的影响, 将其与迁移学习进行比较. 迁移学
+有明显的差异. 此外, 在连续解到不连续解的过渡中,                                                      习 [35] 是指将神经网络在一个任务中学到的知识转
+SR-PINN-RK 模型仍能准确捕获解的动态特性, 模                                                    移到不同但相关的任务中. 通过这种学习方式, 可以
+型性能并未受到影响. 这些结果进一步证明了 SR-                                                       有效地减少神经网络在新任务中所需的标签数据和
+PINN-RK 模型的高效性和稳定性, 可以在解决复杂                                                     训练时间, 提高模型训练效率. 迁移学习首先采用预
+问题时发挥出良好的效果. 值得一提的是, 在 SR-                                                      训练模型从数据集提取有用的特征表示, 使后续任
+PINN-RK 模型中, 自回归机制的嵌入极大地扩宽了                                                     务可更好地利用这些特征进行训练. 在 SR-PINN-
+模型的应用范围, 对于处理更加复杂的偏微分方程                                                         RK 模型中, 经过首个训练阶段后, 此时的神经网络
+具有非常重要的意义. 另外, 由图 7 可得, 在 t = 0.5                                               如同迁移学习的预训练模型, 自回归机制的嵌入可
+之后, Burgers 方程的解并未发生显著的变化, 这也                                                   以使 SR-PINN-RK 模型在面对后续任务时能够直接
+再次解释了图 6 中神经网络损失函数逐渐减小的现象.                                                      利用预训练模型的网络参数作为训练起点. 相比从
+       SR-PINN-RK 求解 Burgers 方程的预测解与精                                           头开始训练学习, 不仅可以更快地获得理想结果, 并
+确解之间的相对误差变化曲线如图 8 所示. 总体而                                                       且还可以减少对数据和计算资源的占用. 在后续时
+言, 相对误差随着自回归次数的增加呈现出先增大                                                         间的推测任务中, SR-PINN-RK 模型会在相似但不
+
+后减小的趋势, 与图 6 损失函数变化趋势相同. 此外,                                                    同的数据集上对神经网络参数进行微调, 提高了模
+
+神经网络预测解与精确解之间的最大相对误差约                                                           型的预测准确性, 降低了过拟合的风险, 并且能够以
+                                                                                更快的速度收敛到最优解. 在自回归机制的作用下,
+为 0.008, 这表明该模型具有很高的预测精度. 尽管
+                                                                                SR-PINN-RK 模型与迁移学习相同, 可以更加高效
+SR-PINN-RK 的可训练参数更少, 网络结构更简洁,
+                                                                                地利用先前的训练模型去解决新问题和新任务.
+但其预测精度并未降低. 与 PINN-RK[18] 相比, 两模
+型产生的相对误差具有相同数量级.                                                                4   结论
+       从图 5 和图 8 中可以看到, 自回归训练过程存
+在误差累计现象, 但是否存在临界值或收敛值则与                                                             针对 PINN-RK 模型仅能预测单个时间步长的
+
+所要求解的偏微分方程相关. 求解 Allen-Cahn 方程                                                  问题, 受到自回归思想的启发, 本文提出了一种 SR-
+                                                                                PINN-RK 模型. 在 SR-PINN-RK 模型的优化过程中,
+时, 随着自回归次数的增加, L2 相对误差一直呈现上
+                                                                                本文引入了自回归机制, 将神经网络自身的输出值
+升趋势, 并不存在临界值; 但在求解 Burgers 方程时,
+                                                                                传递到训练集中, 以实现不断动态更新标签数据的
+随着自回归次数的增加, L2 相对误差则呈现出先上
+                                                                                目的. 通过这种方式, 偏微分方程的时间步长也随之
+升后下降的趋势, 存在一个最大临界值.
+                                                                                向前推进, 直至达到所预设的时间节点. 与 PINN-RK
+       至此, 已经利用 SR-PINN-RK 模型成功地求解
+                                                                                模型相比, SR-PINN-RK 模型具有以下优势:
+了 Allen-Cahn 方程和 Burgers 方程, 验证了模型的
+                                                                                    (1) 克服了龙格库塔单步算法所带来的局限性,
+有效性. 为了更好地理解自回归机制对模型性能提
+                                                                                可以实现对偏微分方程解的多时间步长预测;
+                                ×10−3
+                       10                                                           (2) 简化了神经网络结构, 大幅度缩减了可训练
+                                                                                参数数量, 提高了神经网络的计算效率, 降低了优化
+                            8
+                                                                                训练的时间成本;
+
+           relative error
+                            6
+                                                                                    (3) 减少了对训练数据量的依赖性, 提高了模型
+                            4                                                   的泛化性能.
+                            2                                                       为验证 SR-PINN-RK 模型的有效性, 本文选择
+                                                                                Allen-Cahn 方程和 Burgers 方程两个经典的基准问
+                            0
+                                 0          2           4           6           题作为测试案例. 测试结果表明, 定性上, SR-PINN-
+                                        number of the self-regressive
+                                                                                RK 模型预测解与基准解完全吻合, 并无明显差异;
+        图 8 SR-PINN-RK 求解 Burgers 方程的相对误差图
+Fig. 8 The relative error plot for solving the Burgers equation using the
+                                                                                定量上, SR-PINN-RK 预测解与基准解之间的最大
+                         SR-PINN-RK model                                       相对误差仅为 0.009, 具有很高的求解精度. 因此, 本
+第 8 期                               韦 昌等: 基于 Runge-Kutta 的自回归物理信息神经网络求解偏微分方程                                                                2493
+
+文所提出的 SR-PINN-RK 模型作为一种新型的偏微                                                 networks: A deep learning framework for solving forward and in-
+                                                                             verse problems involving nonlinear partial differential equations.
+分方程求解器, 具有很大的发展潜力.                                                           Journal of Computational Physics, 2019, 378: 686-707
+                                                                          19 宋家豪, 曹文博, 张伟伟. FD-PINN: 频域物理信息神经网络. 力学
+                        参 考 文 献                                              学 报 , 2023, 55(5): 1195-1205 (Song Jiahao, Cao Wenbo, Zhang
+                                                                             Weiwei. FD-PINN: Frequency domain physics-informed neural net-
+ 1 Yurtsever E, Lambert J, Carballo A, et al. A survey of autonomous         work. Chinese Journal of Theoretical and Applied Mechanics, 2023,
+   driving: Common practices and emerging technologies. IEEE Ac-             55(5): 1195-1205 (in Chinese))
+   cess, 2020, 8: 58443-58469                                             20 Jagtap AD, Kawaguchi K, Karniadakis GE. Adaptive activation
+ 2 He K, Zhang X, Ren S, et al. Spatial pyramid pooling in deep convo-       functions accelerate convergence in deep and physics-informed
+   lutional networks for visual recognition. IEEE Transactions on Pat-       neural networks. Journal of Computational Physics, 2020, 404:
+   tern Analysis and Machine Intelligence, 2015, 37(9): 1904-1916            109136
+ 3 Afkanpour A, Adeel S, Bassani H, et al. BERT for long documents:       21 Jin X, Cai S, Li H, et al. NSFnets (Navier-Stokes flow nets): Phys-
+   A case study of automated ICD coding. arXiv Preprint, arXiv: 2022,        ics-informed neural networks for the incompressible Navier-Stokes
+   221102519                                                                 equations. Journal of Computational Physics, 2021, 426: 109951
+ 4 Baker N, Alexander F, Bremer T, et al. Workshop report on basic re-    22 查文舒, 李道伦, 沈路航等. 基于神经网络的偏微分方程求解方法
+   search needs for scientific machine learning: Core technologies for       研 究 综 述 . 力 学 学 报 , 2022, 54(3): 543-556 (Zha Wenshu, Li
+   artificial intelligence. USDOE Office of Science (SC), Washington         Daolun, Shen Luhang, et al. Review of neural network-based meth-
+   DC, United States, 2019                                                   ods for solving partial differential equations. Chinese Journal of
+ 5 Karniadakis GE, Kevrekidis IG, Lu L, et al. Physics-informed ma-          Theoretical and Applied Mechanics, 2022, 54(3): 543-556 (in
+   chine learning. Nature Reviews Physics, 2021, 3(6): 422-440               Chinese))
+ 6 Brunton SL, Noack BR, Koumoutsakos P. Machine learning for flu-        23 Raissi M, Karniadakis GE. Hidden physics models: Machine learn-
+   id mechanics. Annual Review of Fluid Mechanics, 2020, 52(1): 477-         ing of nonlinear partial differential equations. Journal of Computa-
+   508                                                                       tional Physics, 2018, 357: 125-141
+ 7 Lu L, Jin P, Pang G, et al. Learning nonlinear operators via Dee-      24 蒋子超, 江俊扬, 姚清河等. 基于神经网络的差分方程快速求解方
+   pONet based on the universal approximation theorem of operators.          法. 力学学报, 2021, 53(7): 1912-1921 (Jiang Zichao, Jiang Junyang,
+   Nature Machine Intelligence, 2021, 3(3): 218-229                          Yao Qinghe, et al. A fast solver based on deep neural network for
+ 8 Hornik K, Stinchcombe M, White H. Multilayer feedforward net-             difference equation. Chinese Journal of Theoretical and Applied
+   works are universal approximators. Neural Networks, 1989, 2(5):           Mechanics, 2021, 53(7): 1912-1921 (in Chinese))
+   359-366                                                                25 Yuan L, Ni YQ, Deng XY, et al. A-PINN: Auxiliary physics in-
+ 9 Lu L, Meng X, Mao Z, et al. DeepXDE: A deep learning library for          formed neural networks for forward and inverse problems of nonlin-
+   solving differential equations. SIAM Review, 2021, 63(1): 208-228         ear integro-differential equations. Journal of Computational Physics,
+10 Margossian CC. A review of automatic differentiation and its effi-        2022, 462: 111260
+   cient implementation. Wiley Interdisciplinary Reviews: Data Mining     26 Iserles A. A First Course in the Numerical Analysis of Differential
+   and Knowledge Discovery, 2019, 9(4): e1305                                Equations. Cambridge University Press, 2009
+11 Baydin AG, Pearlmutter BA, Radul AA, et al. Automatic differenti-      27 Kingma DP, Ba J. Adam: A method for stochastic optimization. arX-
+   ation in machine learning: A survey. Journal of Marchine Learning         iv Preprint, arXiv, 2014, 14126980
+   Research, 2018, 18: 1-43                                               28 Byrd RH, Lu P, Nocedal J, et al. A limited memory algorithm for
+12 Rasmussen CE, Williams CK. Gaussian Processes for Machine                 bound constrained optimization. SIAM Journal on Scientific Com-
+   Learning. MIT Press Cambridge MA, 2006                                    puting, 1995, 16(5): 1190-1208
+13 Raissi M, Perdikaris P, Karniadakis GE. Machine learning of linear     29 Hussain S, Shah A, Ayub S, et al. An approximate analytical solu-
+   differential equations using Gaussian processes. Journal of Compu-        tion of the Allen-Cahn equation using homotopy perturbation meth-
+   tational Physics, 2017, 348: 683-693                                      od and homotopy analysis method. Heliyon, 2019, 5(12): e03060
+14 Raissi M, Perdikaris P, Karniadakis GE. Numerical Gaussian pro-        30 Agarap AF. Deep learning using rectified linear units (relu). arXiv
+   cesses for time-dependent and nonlinear partial differential equa-        Preprint, arXiv, 2018, 180308375
+   tions. SIAM Journal on Scientific Computing, 2018, 40(1): A98-         31 Fan E. Extended tanh-function method and its applications to nonlin-
+   A172                                                                      ear equations. Physics Letters A, 2000, 277(4-5): 212-218
+15 Khoo Y, Lu J, Ying L. Solving parametric PDE problems with artifi-     32 Yin X, Goudriaan J, Lantinga EA, et al. A flexible sigmoid function
+   cial neural networks. European Journal of Applied Mathematics,            of determinate growth. Annals of Botany, 2003, 91(3): 361-371
+   2021, 32(3): 421-435                                                   33 Glorot X, Bengio Y. Understanding the difficulty of training deep
+16 Zhu Y, Zabaras N, Koutsourelakis PS, et al. Physics-constrained           feedforward neural networks//Proceedings of the Thirteenth Interna-
+   deep learning for high-dimensional surrogate modeling and uncer-          tional Conference on Artificial Intelligence and Statistics, 2010
+   tainty quantification without labeled data. Journal of Computational   34 Bakodah H, Al-zaid N, Mirzazadeh M, et al. Decomposition method
+   Physics, 2019, 394: 56-81                                                 for solving Burgers’ equation with Dirichlet and Neumann bound-
+17 Dissanayake M, Phan-Thien N. Neural-network-based approxima-              ary conditions. Optik, 2017, 130: 1339-1346
+   tions for solving partial differential equations. Communications in    35 Torrey L, Shavlik J. Transfer learning//Handbook of Research on
+   Numerical Methods in Engineering, 1994, 10(3): 195-201                    Machine Learning Applications and Trends: Algorithms, Methods,
+18 Raissi M, Perdikaris P, Karniadakis GE. Physics-informed neural           and Techniques. IGI Global, 2010: 242-264
+

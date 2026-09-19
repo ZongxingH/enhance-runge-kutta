@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Architecture</title>
+  <style>
+    body {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 32px;
+      color: #172033;
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    h1 {
+      padding-bottom: 12px;
+      border-bottom: 2px solid #d8dee9;
+    }
+    h2 {
+      margin-top: 42px;
+      padding-left: 10px;
+      border-left: 4px solid #2563eb;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #eef2f7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .diagram {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fbfdff;
+      margin: 18px 0;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    svg {
+      display: block;
+      min-width: 1120px;
+      height: auto;
+      margin: 0 auto;
+      font-family: "Times New Roman", "Noto Serif SC", serif;
+    }
+    .caption {
+      color: #475569;
+      margin: 10px 0 0;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .legend div {
+      border: 1px solid #d8dee9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Architecture</h1>
+
+  <section>
+    <h2>技术栈</h2>
+    <div class="legend">
+      <div><strong>模型</strong><br><code>TensorFlow 2.16.2</code>、<code>tf.keras.Model</code></div>
+      <div><strong>自动微分</strong><br><code>tf.GradientTape</code></div>
+      <div><strong>优化</strong><br>按阶段切换：<code>L-BFGS-B</code> 或 Adam + <code>L-BFGS-B</code></div>
+      <div><strong>数据与工具</strong><br><code>NumPy</code>、<code>SciPy</code>、<code>PyYAML</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>阶段一：连续时间 PINN 架构图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 520" aria-label="continuous PINN architecture">
+        <defs>
+          <marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#1f2937"></path>
+          </marker>
+          <linearGradient id="yellow1" x1="0" x2="1"><stop offset="0%" stop-color="#fff7c2"></stop><stop offset="100%" stop-color="#fde68a"></stop></linearGradient>
+          <linearGradient id="gray1" x1="0" x2="1"><stop offset="0%" stop-color="#f3f4f6"></stop><stop offset="100%" stop-color="#d1d5db"></stop></linearGradient>
+          <linearGradient id="orange1" x1="0" x2="1"><stop offset="0%" stop-color="#fed7aa"></stop><stop offset="100%" stop-color="#fb923c"></stop></linearGradient>
+          <linearGradient id="blue1" x1="0" x2="1"><stop offset="0%" stop-color="#bfdbfe"></stop><stop offset="100%" stop-color="#60a5fa"></stop></linearGradient>
+          <linearGradient id="green1" x1="0" x2="1"><stop offset="0%" stop-color="#dcfce7"></stop><stop offset="100%" stop-color="#bef264"></stop></linearGradient>
+        </defs>
+
+        <rect x="40" y="58" width="180" height="66" rx="12" fill="url(#yellow1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="130" y="86" text-anchor="middle" font-size="18">problem and</text>
+        <text x="130" y="108" text-anchor="middle" font-size="18">sampling setup</text>
+
+        <rect x="40" y="180" width="180" height="66" fill="url(#gray1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="130" y="208" text-anchor="middle" font-size="18">sample IC / BC /</text>
+        <text x="130" y="230" text-anchor="middle" font-size="18">collocation data</text>
+
+        <rect x="290" y="180" width="180" height="66" fill="url(#gray1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="380" y="208" text-anchor="middle" font-size="18">assemble input</text>
+        <text x="380" y="230" text-anchor="middle" font-size="18">[x, t]</text>
+
+        <rect x="540" y="180" width="180" height="66" fill="url(#gray1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="630" y="208" text-anchor="middle" font-size="18">TensorFlow</text>
+        <text x="630" y="230" text-anchor="middle" font-size="18">MLP</text>
+
+        <rect x="790" y="180" width="180" height="66" fill="url(#gray1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="880" y="208" text-anchor="middle" font-size="18">uθ(x,t)</text>
+        <text x="880" y="230" text-anchor="middle" font-size="18">prediction</text>
+
+        <rect x="270" y="330" width="170" height="58" fill="url(#green1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="355" y="365" text-anchor="middle" font-size="18">IC loss</text>
+
+        <rect x="475" y="330" width="170" height="58" fill="url(#green1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="560" y="365" text-anchor="middle" font-size="18">BC loss</text>
+
+        <rect x="680" y="330" width="170" height="58" fill="url(#green1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="765" y="353" text-anchor="middle" font-size="18">PDE residual</text>
+        <text x="765" y="375" text-anchor="middle" font-size="18">loss</text>
+
+        <rect x="910" y="330" width="170" height="58" fill="url(#orange1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="995" y="365" text-anchor="middle" font-size="18">total loss</text>
+
+        <rect x="370" y="438" width="170" height="58" fill="url(#orange1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="455" y="461" text-anchor="middle" font-size="18">optional</text>
+        <text x="455" y="483" text-anchor="middle" font-size="18">Adam</text>
+
+        <rect x="610" y="438" width="170" height="58" fill="url(#blue1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="695" y="473" text-anchor="middle" font-size="18">L-BFGS-B</text>
+
+        <rect x="850" y="438" width="170" height="58" fill="url(#yellow1)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="935" y="461" text-anchor="middle" font-size="18">evaluate and</text>
+        <text x="935" y="483" text-anchor="middle" font-size="18">save results</text>
+
+        <path d="M130 124 L130 180" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+        <path d="M220 213 L290 213" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+        <path d="M470 213 L540 213" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+        <path d="M720 213 L790 213" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+
+        <path d="M880 246 L355 330" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M880 246 L560 330" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M880 246 L765 330" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M440 359 L910 359" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M645 359 L910 359" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M850 359 L910 359" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M995 388 L995 420 L455 420 L455 438" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)" fill="none"></path>
+        <path d="M540 467 L610 467" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+        <path d="M780 467 L850 467" stroke="#1f2937" stroke-width="2" marker-end="url(#a1)"></path>
+      </svg>
+    </div>
+    <p class="caption">阶段一没有 RK stage，也没有自回归回路。预测解同时流入初值、边界和 PDE 残差三个损失分支，三路损失汇总后进入优化器；当前保留基线直接使用 <code>L-BFGS-B</code>，图中的 Adam 仅表示可选预热分支。</p>
+  </section>
+
+  <section>
+    <h2>阶段二：离散时间 PINN-RK 架构图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 560" aria-label="PINN-RK architecture">
+        <defs>
+          <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"></path></marker>
+          <linearGradient id="yellow2" x1="0" x2="1"><stop offset="0%" stop-color="#fff7c2"></stop><stop offset="100%" stop-color="#fde68a"></stop></linearGradient>
+          <linearGradient id="gray2" x1="0" x2="1"><stop offset="0%" stop-color="#f3f4f6"></stop><stop offset="100%" stop-color="#d1d5db"></stop></linearGradient>
+          <linearGradient id="orange2" x1="0" x2="1"><stop offset="0%" stop-color="#fed7aa"></stop><stop offset="100%" stop-color="#fb923c"></stop></linearGradient>
+          <linearGradient id="blue2" x1="0" x2="1"><stop offset="0%" stop-color="#bfdbfe"></stop><stop offset="100%" stop-color="#60a5fa"></stop></linearGradient>
+          <linearGradient id="green2" x1="0" x2="1"><stop offset="0%" stop-color="#dcfce7"></stop><stop offset="100%" stop-color="#bef264"></stop></linearGradient>
+        </defs>
+
+        <rect x="40" y="80" width="180" height="66" rx="10" fill="url(#yellow2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="130" y="107" text-anchor="middle" font-size="18">snapshot pair</text>
+        <text x="130" y="129" text-anchor="middle" font-size="18">uⁿ → uⁿ⁺¹</text>
+
+        <rect x="290" y="80" width="180" height="66" fill="url(#gray2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="380" y="107" text-anchor="middle" font-size="18">spatial input</text>
+        <text x="380" y="129" text-anchor="middle" font-size="18">x</text>
+
+        <rect x="540" y="80" width="180" height="66" fill="url(#gray2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="630" y="107" text-anchor="middle" font-size="18">RK neural</text>
+        <text x="630" y="129" text-anchor="middle" font-size="18">network</text>
+
+        <rect x="790" y="80" width="230" height="66" fill="url(#gray2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="905" y="107" text-anchor="middle" font-size="18">q+1 outputs</text>
+        <text x="905" y="129" text-anchor="middle" font-size="18">U₁ ... Uq, Uq+1</text>
+
+        <rect x="300" y="230" width="220" height="70" fill="url(#green2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="410" y="255" text-anchor="middle" font-size="18">spatial derivatives</text>
+        <text x="410" y="277" text-anchor="middle" font-size="18">and PDE operator</text>
+
+        <rect x="590" y="230" width="220" height="70" fill="url(#green2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="700" y="255" text-anchor="middle" font-size="18">implicit RK</text>
+        <text x="700" y="277" text-anchor="middle" font-size="18">algebra</text>
+
+        <rect x="250" y="380" width="190" height="58" fill="url(#green2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="345" y="415" text-anchor="middle" font-size="18">SSEₙ</text>
+
+        <rect x="500" y="380" width="190" height="58" fill="url(#green2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="595" y="415" text-anchor="middle" font-size="18">SSEᵦ</text>
+
+        <rect x="750" y="380" width="190" height="58" fill="url(#orange2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="845" y="415" text-anchor="middle" font-size="18">total loss</text>
+
+        <rect x="330" y="488" width="170" height="50" fill="url(#orange2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="415" y="519" text-anchor="middle" font-size="18">Adam</text>
+
+        <rect x="570" y="488" width="170" height="50" fill="url(#blue2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="655" y="519" text-anchor="middle" font-size="18">L-BFGS-B</text>
+
+        <rect x="810" y="488" width="190" height="50" fill="url(#yellow2)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="905" y="519" text-anchor="middle" font-size="18">single-step result</text>
+
+        <path d="M220 113 L290 113" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M470 113 L540 113" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M720 113 L790 113" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M905 146 L410 230" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)" fill="none"></path>
+        <path d="M520 265 L590 265" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M700 300 L345 380" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)" fill="none"></path>
+        <path d="M905 146 L595 380" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)" fill="none"></path>
+        <path d="M440 409 L750 409" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M690 409 L750 409" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M845 438 L845 466 L415 466 L415 488" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)" fill="none"></path>
+        <path d="M500 513 L570 513" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+        <path d="M740 513 L810 513" stroke="#1f2937" stroke-width="2" marker-end="url(#a2)"></path>
+      </svg>
+    </div>
+    <p class="caption">阶段二的核心区别是：网络只输入 <code>x</code>，输出 <code>q+1</code> 个 RK 分量；RK 代数约束与边界约束共同形成损失，训练后只输出一个单步预测。</p>
+  </section>
+
+  <section>
+    <h2>阶段三：SR-PINN-RK 架构图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 620" aria-label="SR-PINN-RK architecture">
+        <defs>
+          <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"></path></marker>
+          <marker id="oa3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"></path></marker>
+          <linearGradient id="yellow3" x1="0" x2="1"><stop offset="0%" stop-color="#fff7c2"></stop><stop offset="100%" stop-color="#fde68a"></stop></linearGradient>
+          <linearGradient id="gray3" x1="0" x2="1"><stop offset="0%" stop-color="#f3f4f6"></stop><stop offset="100%" stop-color="#d1d5db"></stop></linearGradient>
+          <linearGradient id="orange3" x1="0" x2="1"><stop offset="0%" stop-color="#fed7aa"></stop><stop offset="100%" stop-color="#fb923c"></stop></linearGradient>
+          <linearGradient id="blue3" x1="0" x2="1"><stop offset="0%" stop-color="#bfdbfe"></stop><stop offset="100%" stop-color="#60a5fa"></stop></linearGradient>
+          <linearGradient id="green3" x1="0" x2="1"><stop offset="0%" stop-color="#dcfce7"></stop><stop offset="100%" stop-color="#bef264"></stop></linearGradient>
+          <linearGradient id="gold3" x1="0" x2="1"><stop offset="0%" stop-color="#fde68a"></stop><stop offset="100%" stop-color="#f59e0b"></stop></linearGradient>
+        </defs>
+
+        <rect x="42" y="42" width="178" height="64" rx="10" fill="url(#yellow3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="131" y="68" text-anchor="middle" font-size="18">initial label</text>
+        <text x="131" y="90" text-anchor="middle" font-size="18">û⁰(x)</text>
+
+        <rect x="42" y="160" width="178" height="64" fill="url(#gray3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="131" y="186" text-anchor="middle" font-size="18">load interval k</text>
+        <text x="131" y="208" text-anchor="middle" font-size="18">training data</text>
+
+        <rect x="300" y="160" width="178" height="64" fill="url(#gray3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="389" y="186" text-anchor="middle" font-size="18">RK neural</text>
+        <text x="389" y="208" text-anchor="middle" font-size="18">network</text>
+
+        <rect x="558" y="160" width="178" height="64" fill="url(#green3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="647" y="186" text-anchor="middle" font-size="18">SSEᵦ + SSEₙ</text>
+        <text x="647" y="208" text-anchor="middle" font-size="18">loss</text>
+
+        <rect x="816" y="160" width="178" height="64" fill="url(#orange3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="905" y="186" text-anchor="middle" font-size="18">Adam</text>
+        <text x="905" y="208" text-anchor="middle" font-size="18">training</text>
+
+        <rect x="816" y="300" width="178" height="64" fill="url(#blue3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="905" y="326" text-anchor="middle" font-size="18">L-BFGS-B</text>
+        <text x="905" y="348" text-anchor="middle" font-size="18">training</text>
+
+        <rect x="558" y="300" width="178" height="64" fill="url(#gold3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="647" y="326" text-anchor="middle" font-size="18">predict</text>
+        <text x="647" y="348" text-anchor="middle" font-size="18">u_pred^(k+1)</text>
+
+        <rect x="300" y="300" width="178" height="64" fill="url(#gold3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="389" y="326" text-anchor="middle" font-size="18">new training</text>
+        <text x="389" y="348" text-anchor="middle" font-size="18">data set</text>
+
+        <polygon points="131,418 240,480 131,542 22,480" fill="url(#green3)" stroke="#1f2937" stroke-width="2"></polygon>
+        <text x="131" y="471" text-anchor="middle" font-size="18">finished 8</text>
+        <text x="131" y="493" text-anchor="middle" font-size="18">intervals?</text>
+
+        <rect x="300" y="448" width="178" height="64" rx="10" fill="url(#yellow3)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="389" y="474" text-anchor="middle" font-size="18">multi-step</text>
+        <text x="389" y="496" text-anchor="middle" font-size="18">evaluation</text>
+
+        <path d="M131 106 L131 160" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M220 192 L300 192" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M478 192 L558 192" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M736 192 L816 192" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M905 224 L905 300" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M816 332 L736 332" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <path d="M558 332 L478 332" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa3)"></path>
+        <path d="M389 364 L131 418" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa3)" fill="none"></path>
+        <path d="M22 480 L0 480 L0 192 L42 192" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa3)" fill="none"></path>
+        <text x="18" y="462" font-size="17" fill="#b45309">no</text>
+        <path d="M240 480 L300 480" stroke="#1f2937" stroke-width="2" marker-end="url(#a3)"></path>
+        <text x="250" y="468" font-size="17">yes</text>
+      </svg>
+    </div>
+    <p class="caption">阶段三与阶段二不同：每个区间训练结束后，预测值会生成新的训练集并回流到下一训练区间，直到完成全部自回归区间。</p>
+  </section>
+
+  <section>
+    <h2>阶段四：增强 SR-PINN-RK 架构图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 600" aria-label="enhanced SR-PINN-RK architecture">
+        <defs>
+          <marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"></path></marker>
+          <marker id="oa4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"></path></marker>
+          <linearGradient id="yellow4" x1="0" x2="1"><stop offset="0%" stop-color="#fff7c2"></stop><stop offset="100%" stop-color="#fde68a"></stop></linearGradient>
+          <linearGradient id="gray4" x1="0" x2="1"><stop offset="0%" stop-color="#f3f4f6"></stop><stop offset="100%" stop-color="#d1d5db"></stop></linearGradient>
+          <linearGradient id="orange4" x1="0" x2="1"><stop offset="0%" stop-color="#fed7aa"></stop><stop offset="100%" stop-color="#fb923c"></stop></linearGradient>
+          <linearGradient id="blue4" x1="0" x2="1"><stop offset="0%" stop-color="#bfdbfe"></stop><stop offset="100%" stop-color="#60a5fa"></stop></linearGradient>
+          <linearGradient id="green4" x1="0" x2="1"><stop offset="0%" stop-color="#dcfce7"></stop><stop offset="100%" stop-color="#bef264"></stop></linearGradient>
+          <linearGradient id="gold4" x1="0" x2="1"><stop offset="0%" stop-color="#fde68a"></stop><stop offset="100%" stop-color="#f59e0b"></stop></linearGradient>
+          <linearGradient id="purple4" x1="0" x2="1"><stop offset="0%" stop-color="#ddd6fe"></stop><stop offset="100%" stop-color="#a78bfa"></stop></linearGradient>
+        </defs>
+
+        <rect x="40" y="80" width="180" height="64" fill="url(#gray4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="130" y="106" text-anchor="middle" font-size="18">interval k</text>
+        <text x="130" y="128" text-anchor="middle" font-size="18">training data</text>
+
+        <rect x="300" y="80" width="180" height="64" fill="url(#gray4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="390" y="106" text-anchor="middle" font-size="18">RK neural</text>
+        <text x="390" y="128" text-anchor="middle" font-size="18">network</text>
+
+        <rect x="560" y="80" width="180" height="64" fill="url(#green4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="650" y="106" text-anchor="middle" font-size="18">base loss</text>
+        <text x="650" y="128" text-anchor="middle" font-size="18">SSEᵦ + SSEₙ</text>
+
+        <rect x="300" y="230" width="180" height="64" fill="url(#purple4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="390" y="256" text-anchor="middle" font-size="18">gradient</text>
+        <text x="390" y="278" text-anchor="middle" font-size="18">enhancement</text>
+
+        <rect x="560" y="230" width="180" height="64" fill="url(#purple4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="650" y="256" text-anchor="middle" font-size="18">RAR residual</text>
+        <text x="650" y="278" text-anchor="middle" font-size="18">sampling</text>
+
+        <rect x="820" y="155" width="190" height="70" fill="url(#orange4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="915" y="181" text-anchor="middle" font-size="18">enhanced</text>
+        <text x="915" y="203" text-anchor="middle" font-size="18">total loss</text>
+
+        <rect x="820" y="300" width="190" height="64" fill="url(#blue4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="915" y="326" text-anchor="middle" font-size="18">Adam +</text>
+        <text x="915" y="348" text-anchor="middle" font-size="18">L-BFGS-B</text>
+
+        <rect x="560" y="430" width="180" height="64" fill="url(#gold4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="650" y="456" text-anchor="middle" font-size="18">predict next</text>
+        <text x="650" y="478" text-anchor="middle" font-size="18">state</text>
+
+        <rect x="300" y="430" width="180" height="64" fill="url(#gold4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="390" y="456" text-anchor="middle" font-size="18">new training</text>
+        <text x="390" y="478" text-anchor="middle" font-size="18">data set</text>
+
+        <rect x="40" y="430" width="180" height="64" rx="10" fill="url(#yellow4)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="130" y="456" text-anchor="middle" font-size="18">next interval</text>
+        <text x="130" y="478" text-anchor="middle" font-size="18">or evaluation</text>
+
+        <path d="M220 112 L300 112" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)"></path>
+        <path d="M480 112 L560 112" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)"></path>
+        <path d="M390 144 L390 230" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)"></path>
+        <path d="M650 144 L650 230" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)"></path>
+        <path d="M740 112 L820 180" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)" fill="none"></path>
+        <path d="M480 262 L820 190" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)" fill="none"></path>
+        <path d="M740 262 L820 200" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)" fill="none"></path>
+        <path d="M915 225 L915 300" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)"></path>
+        <path d="M820 332 L650 430" stroke="#1f2937" stroke-width="2" marker-end="url(#a4)" fill="none"></path>
+        <path d="M560 462 L480 462" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa4)"></path>
+        <path d="M300 462 L220 462" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa4)"></path>
+        <path d="M130 430 L130 340 L24 340 L24 112 L40 112" stroke="#f59e0b" stroke-width="3" marker-end="url(#oa4)" fill="none"></path>
+      </svg>
+    </div>
+    <p class="caption">阶段四不是简单复用阶段三：它在基础 RK 损失旁新增梯度增强损失，并通过 RAR 分支把高残差点加入新训练集，再进入下一自回归区间。</p>
+  </section>
+
+  <section>
+    <h2>阶段五：结果整理架构图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 300" aria-label="result organization architecture">
+        <defs>
+          <marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f2937"></path></marker>
+          <linearGradient id="yellow5" x1="0" x2="1"><stop offset="0%" stop-color="#fff7c2"></stop><stop offset="100%" stop-color="#fde68a"></stop></linearGradient>
+          <linearGradient id="gray5" x1="0" x2="1"><stop offset="0%" stop-color="#f3f4f6"></stop><stop offset="100%" stop-color="#d1d5db"></stop></linearGradient>
+          <linearGradient id="green5" x1="0" x2="1"><stop offset="0%" stop-color="#dcfce7"></stop><stop offset="100%" stop-color="#bef264"></stop></linearGradient>
+          <linearGradient id="blue5" x1="0" x2="1"><stop offset="0%" stop-color="#bfdbfe"></stop><stop offset="100%" stop-color="#60a5fa"></stop></linearGradient>
+        </defs>
+        <rect x="40" y="110" width="190" height="66" fill="url(#gray5)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="135" y="137" text-anchor="middle" font-size="18">experiment</text>
+        <text x="135" y="159" text-anchor="middle" font-size="18">outputs</text>
+        <rect x="310" y="110" width="190" height="66" fill="url(#green5)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="405" y="137" text-anchor="middle" font-size="18">metric</text>
+        <text x="405" y="159" text-anchor="middle" font-size="18">aggregation</text>
+        <rect x="580" y="110" width="190" height="66" fill="url(#blue5)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="675" y="137" text-anchor="middle" font-size="18">plot</text>
+        <text x="675" y="159" text-anchor="middle" font-size="18">generation</text>
+        <rect x="850" y="110" width="190" height="66" rx="10" fill="url(#yellow5)" stroke="#1f2937" stroke-width="2"></rect>
+        <text x="945" y="137" text-anchor="middle" font-size="18">experiment</text>
+        <text x="945" y="159" text-anchor="middle" font-size="18">conclusion</text>
+        <path d="M230 143 L310 143" stroke="#1f2937" stroke-width="2" marker-end="url(#a5)"></path>
+        <path d="M500 143 L580 143" stroke="#1f2937" stroke-width="2" marker-end="url(#a5)"></path>
+        <path d="M770 143 L850 143" stroke="#1f2937" stroke-width="2" marker-end="url(#a5)"></path>
+      </svg>
+    </div>
+    <p class="caption">阶段五只消费实验输出，不参与训练闭环。</p>
+  </section>
+</body>
+</html>

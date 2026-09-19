@@ -1,0 +1,60 @@
+# A250 同配置同 seed 重复实验（可复现性验证）
+# 目的：代码未设 tf.config.experimental.enable_op_determinism()，需验证完整训练是否可复现。
+#       seed / 网络 / 优化预算 / 数据与 burgers_q50_seed42_n250.yaml 完全一致，仅输出目录不同。
+# 判定：结果与 A250 一致（Eq.16 平均 3.4608e-3 / 最大 4.7716e-3）
+#       -> seed 方差是真实方法敏感性，可继续补 seed；
+#       结果明显不同 -> 存在 GPU 非确定性，必须先加确定性开关，否则方差度量不干净。
+# 注意：本组不进入正式统计，仅用于验证可复现性。
+experiment:
+  name: burgers_q50_seed42_n250_repeat
+  output_dir: code/sr_pinn_rk/outputs/burgers_q50_seed42_n250_repeat
+  seed: 42
+equation:
+  name: viscous_burgers_1d
+train:
+  start_time: 0.1
+  delta_t: 0.1
+  interval_count: 8
+  n_spatial_points: 250
+  reference:
+    path: code/common_tf/data/references/burgers_shock.mat
+    x_key: x
+    t_key: t
+    u_key: usol
+model:
+  in_dim: 1
+  out_dim: 51
+  hidden_dim: 50
+  hidden_layers: 3
+  activation: tanh
+  output_bias: false
+  dtype: float32
+  seed: 42
+  rk_stages: 50
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 1700
+      max_eval: 5000
+      ftol: 1.0e-12
+      gtol: 1.0e-08
+      loss_threshold: null
+  later_intervals:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 350
+      max_eval: 2000
+      ftol: 1.0e-12
+      gtol: 1.0e-08
+      loss_threshold: null
+logging:
+  adam_log_every: 100
+  lbfgs_log_every: 50

@@ -1,0 +1,41 @@
+experiment:
+  name: burgers_continuous_pinn
+  output_dir: code/pinn/outputs/burgers_continuous
+  seed: 1234
+
+equation:
+  name: viscous_burgers_1d
+
+train:
+  n_observed: 100
+  n_collocation: 10000
+  reference:
+    path: code/common_tf/data/references/burgers_shock.mat
+    x_key: x
+    t_key: t
+    u_key: usol
+
+test:
+  nx: 256
+  nt: 100
+
+model:
+  in_dim: 2
+  out_dim: 1
+  hidden_dim: 20
+  hidden_layers: 8
+  activation: tanh
+  output_bias: true
+  dtype: float32
+
+optimizer:
+  lr: 0.001
+  adam_epochs: 0
+  log_every: 500
+  lbfgs:
+    enabled: true
+    max_iter: 50000
+    max_eval: 50000
+    ftol: 2.220446049250313e-16
+    gtol: 1.0e-6
+    log_every: 500

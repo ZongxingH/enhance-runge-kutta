@@ -1,0 +1,64 @@
+# n250 基线的多 seed 副本（seed=3407）
+# 目的：量化 n250 基线的 seed 方差，判断论文报告的 8e-3~9e-3 是否落在正常波动区间内。
+# 除 experiment.seed 外，全部字段与 burgers_q50_seed42_n250.yaml 完全一致。
+# 使用基线训练器 code/sr_pinn_rk/src/experiments/run_train.py（不得改用 enhanced 训练器，
+# 两者残差实现不同，混用会引入不可归因的差异）。
+# 对照：seed42 (A250) Eq.16 平均 3.4608e-3 / 最大 4.7716e-3。
+experiment:
+  name: burgers_sr_q50_seed3407_n250
+  output_dir: code/sr_pinn_rk/outputs/burgers_q50_seed3407_n250
+  seed: 3407
+
+equation:
+  name: viscous_burgers_1d
+
+train:
+  start_time: 0.1
+  delta_t: 0.1
+  interval_count: 8
+  n_spatial_points: 250
+  reference:
+    path: code/common_tf/data/references/burgers_shock.mat
+    x_key: x
+    t_key: t
+    u_key: usol
+
+model:
+  in_dim: 1
+  out_dim: 51
+  hidden_dim: 50
+  hidden_layers: 3
+  activation: tanh
+  output_bias: false
+  dtype: float32
+  seed: 3407
+  rk_stages: 50
+
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 1700
+      max_eval: 5000
+      ftol: 1.0e-12
+      gtol: 1.0e-8
+      loss_threshold: null
+  later_intervals:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 350
+      max_eval: 2000
+      ftol: 1.0e-12
+      gtol: 1.0e-8
+      loss_threshold: null
+
+logging:
+  adam_log_every: 100
+  lbfgs_log_every: 50

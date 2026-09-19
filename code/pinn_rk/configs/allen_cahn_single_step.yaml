@@ -1,0 +1,43 @@
+experiment:
+  name: allen_cahn_pinn_rk_single_step
+  output_dir: code/pinn_rk/outputs/allen_cahn_single_step
+  seed: 1234
+
+equation:
+  name: allen_cahn_1d
+
+train:
+  start_time: 0.1
+  delta_t: 0.8
+  n_initial: 200
+  noise_u0: 0.0
+  lb: -1.0
+  ub: 1.0
+  reference:
+    path: code/common_tf/data/references/AC.mat
+    x_key: x
+    t_key: tt
+    u_key: uu
+
+model:
+  in_dim: 1
+  out_dim: 101
+  hidden_dim: 200
+  hidden_layers: 4
+  activation: tanh
+  output_bias: true
+  dtype: float32
+  rk_stages: 100
+  irk_weights_path: code/common_tf/data/references/Butcher_IRK100.txt
+
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 10000
+    log_every: 5
+    lbfgs:
+      enabled: true
+      max_iter: 50000
+      max_eval: 50000
+      ftol: 2.220446049250313e-16
+      log_every: 1000

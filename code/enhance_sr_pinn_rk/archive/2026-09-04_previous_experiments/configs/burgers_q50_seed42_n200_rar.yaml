@@ -1,0 +1,75 @@
+experiment:
+  name: burgers_enhanced_q50_seed42_n200_rar
+  output_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n200_rar
+  seed: 42
+
+equation:
+  name: viscous_burgers_1d
+
+train:
+  start_time: 0.1
+  delta_t: 0.1
+  interval_count: 8
+  n_spatial_points: 200
+  reference:
+    path: code/common_tf/data/references/burgers_shock.mat
+    x_key: x
+    t_key: t
+    u_key: usol
+
+model:
+  in_dim: 1
+  out_dim: 51
+  hidden_dim: 50
+  hidden_layers: 3
+  activation: tanh
+  output_bias: false
+  dtype: float32
+  seed: 42
+  rk_stages: 50
+
+enhancement:
+  gradient:
+    enabled: false
+  rar:
+    enabled: true
+    candidate_source: continuous
+    reset_each_interval: true
+    at_interval_start: false
+    update_every_adam: 200
+    before_lbfgs: false
+    add_points: 10
+    max_points: 250
+    candidate_points: 12500
+    mean_residual_score_threshold: null
+    auto_mean_residual_score_threshold_ratio: null
+    min_distance: 0.0
+
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 1700
+      max_eval: 5000
+      ftol: 1.0e-12
+      gtol: 1.0e-8
+      loss_threshold: null
+  later_intervals:
+    adam_epochs: 1000
+    adam:
+      loss_threshold: null
+    lbfgs:
+      enabled: true
+      max_iter: 350
+      max_eval: 2000
+      ftol: 1.0e-12
+      gtol: 1.0e-8
+      loss_threshold: null
+
+logging:
+  adam_log_every: 100
+  lbfgs_log_every: 50

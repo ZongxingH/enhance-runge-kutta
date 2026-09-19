@@ -1,0 +1,16 @@
+[
+  {
+    "run": "C-final-R20",
+    "through_time": 0.9,
+    "propagated_relative_l2_error": 0.0034799240215870647,
+    "max_step_relative_l2_error": 0.00525579253637883,
+    "endpoint_relative_l2_error": 0.00525579253637883,
+    "step_error_auc": 0.0025170737363615463,
+    "max_absolute_error": 0.018976621726835508,
+    "vs_a250_propagated_relative_l2_error_pct": -1.0321515312927687,
+    "vs_a250_max_step_relative_l2_error_pct": 10.14719608495136,
+    "vs_a250_endpoint_relative_l2_error_pct": 31.2127739303377,
+    "vs_a250_step_error_auc_pct": 1.4056939400884927,
+    "vs_a250_max_absolute_error_pct": 36.12814493557306
+  }
+]
