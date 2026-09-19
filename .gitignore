@@ -40,3 +40,6 @@ train_history_latest.json
 
 # --- 冒烟测试产物（非正式实验）---
 *_smoke/
+
+# --- DSH 会话状态（工具运行时产物）---
+.dsh/

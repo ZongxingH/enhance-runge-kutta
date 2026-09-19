@@ -337,7 +337,7 @@ t=0.3: 0.005342
 
 ## 10. 2026-09-03 完成的 n200 Gradient+RAR 复核
 
-最新完整日志对应配置 `code/enhance_sr_pinn_rk/archive/2026-09-04_previous_experiments/configs/burgers_q50_seed42_n200_gradient_rar.yaml`，不是固定 250 的新实验。运行覆盖 8 个自回归区间并正常到达 `t=0.90`，没有出现 OOM、NaN 或中途终止。
+最新完整日志对应配置 `burgers_q50_seed42_n200_gradient_rar.yaml`（原存于 `archive/2026-09-04_previous_experiments/configs/`，该归档已于 2026-09-19 删除），不是固定 250 的新实验。运行覆盖 8 个自回归区间并正常到达 `t=0.90`，没有出现 OOM、NaN 或中途终止。
 
 最终指标：
 

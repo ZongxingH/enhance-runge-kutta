@@ -1,15 +1,31 @@
 # Enhanced SR-PINN-RK：固定 250 点实验
 
-本目录只保存增强实验。论文基线 A250 已经完成，位于：
+> ⚠️ **数据状态（2026-09-19）**
+>
+> 本目录下 seed 42 的 7 组增强实验产物中，**6 组已按清理清单删除**
+> （`gradient_final`、`random_replace`、`rar_replace50`、`rar_replace_500_800`、
+> `gfinal_rar_replace`、`rar_final_replace`），**仅保留 `rar_replace`**——它的 RAR 选点
+> 空间分布是当前唯一不受种子方差影响的正面证据。
+>
+> **本文件描述的对照组矩阵及其结论已作废**：它们全部基于单 seed（seed 42），
+> 而实测种子间变异系数为 0.66，该量级的差异无法与抽样噪声区分。
+> 配置 `*.yaml` 全部保留，可用于重新运行。
+>
+> 当前有效方案见 `docs/02-实验方案/2026-09-19-next-experiment-plan-revised.md`；
+> 清理明细见 `docs/07-项目状态/2026-09-19-cleanup-list-final.md`。
+
+本目录保存增强实验。论文基线 A250 位于：
 
 ```text
 code/sr_pinn_rk/outputs/burgers_q50_seed42_n250
 ```
 
-该目录及对应配置保持只读，不复制、不重跑、不修改。此前增强实验已归档到
-`archive/2026-09-04_previous_experiments/`。
+该目录及对应配置保持只读，不复制、不重跑、不修改。
 
-## 正式对照组
+（历史归档 `archive/2026-09-04_previous_experiments/` 已于 2026-09-19 删除，
+其方法学问题见 `docs/05-方法学核查/2026-09-03-gradient-rar-sr-pinn-rk-implementation-audit.md`。）
+
+## 正式对照组（⚠️ 已作废，见上方数据状态说明）
 
 | 组别 | 配置 | Gradient | 采样 |
 |---|---|---|---|
