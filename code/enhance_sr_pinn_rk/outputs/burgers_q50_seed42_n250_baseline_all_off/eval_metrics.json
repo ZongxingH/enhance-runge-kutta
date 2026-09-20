@@ -1,0 +1,19 @@
+{
+  "relative_l2_error": 0.0012341637344269,
+  "propagated_relative_l2_error": 0.0017487155315087223,
+  "max_step_relative_l2_error": 0.0017487155315087223,
+  "endpoint_relative_l2_error": 0.0017487155315087223,
+  "step_error_auc": 0.0,
+  "max_absolute_error": 0.0027127199982452943,
+  "step_relative_errors": [
+    0.0,
+    0.0017487155315087223
+  ],
+  "time_grid": [
+    0.1,
+    0.2
+  ],
+  "rar_elapsed_seconds": 0.0,
+  "wall_clock_seconds": 5678.572806166005,
+  "peak_memory_mb": 6708.515625
+}
