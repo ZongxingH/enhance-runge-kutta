@@ -118,8 +118,12 @@ C250-R50 vs A250: 1.86e-4   → 噪声/信号 = 207 倍
 
 审计已完成，决策已定（见 1.0）。实际执行顺序：
 
-1. **阶段 A**：单区间对齐验证，配置文件 `code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml`（约 20–30 分钟）。
-   判定：与 A250 的 `t=0.2` 误差 `1.722948163303e-03` 相比，相对差超过 `1e-2` 则停止并回查实现。
+1. **阶段 A**：单区间对齐验证（✅ **已于 2026-09-20 完成并通过**）。
+   配置：`code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml`
+   结论：首步 loss 相对差 `1.55e-07`，训练器等价性成立。
+   **判据修正**：原定"`t=0.2` 误差相对差 < 1e-2"设错——误差是被放大 `10⁵` 倍的量，
+   不适合做等价性判据。后续同类验证**一律用首步 loss**。
+   详见 `docs/04-实验结论/2026-09-20-stage1a-alignment-verification.md`。
 2. **阶段 B**：统一训练器基线 5 seed（`*_unified_baseline.yaml`，约 15 小时）。
 3. **阶段 C**：C250 配对 5 seed（`*_unified_c250.yaml`，约 15 小时）。
 4. 原 `code/sr_pinn_rk` 的 5 组基线结果退出正式统计，保留为历史记录与交叉验证参考。
