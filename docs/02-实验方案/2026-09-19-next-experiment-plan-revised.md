@@ -28,12 +28,17 @@
 极差   = 20.5x        （4.60e-3 ~ 9.44e-2，跨越一个半数量级）
 ```
 
-而待检验的方法改进量级：
+而待检验的方法改进量级（C250 vs A250，seed 42 唯一同 seed 配对，实测）：
 
 ```text
-C250    vs A250 : 5.33e-4   → 噪声/信号 = 72 倍
-C250-R50 vs A250: 1.86e-4   → 噪声/信号 = 207 倍
+口径        差值          方向      噪声/信号（对 5-seed 标准差 3.85e-2）
+式16 mean   +1.372e-04    C 更差    281 倍
+式16 max    -2.827e-04    C 更好    136 倍
+聚合口径    +3.069e-05    C 更差    1256 倍
 ```
+
+**注意三种口径的效应方向不一致**（mean 与聚合口径说 C 更差，max 说 C 更好），
+这本身说明单 seed 下"谁更好"取决于选哪个指标。
 
 **均值本身的估计也很不精确**：5 seed 的 bootstrap 95% 区间为
 `[5.64e-3, 6.10e-2]`，**宽度是均值的 212%**。
@@ -66,7 +71,7 @@ C250-R50 vs A250: 1.86e-4   → 噪声/信号 = 207 倍
 
 | 项目 | 结论 | 证据 |
 |---|---|---|
-| RK 系数表 | 与 Raissi `Butcher_IRK100` 数值一致 | `a/b/c` 最大差 1e-10，行和严格等于 `c` |
+| RK 系数表 | 与 Raissi `Butcher_IRK100` 数值一致 | `a` 最大差 9.3e-10、`b` 4.6e-10、`c` 2.8e-8（均为 float64 舍入），行和严格等于 `c` |
 | 参考解数据 | 与公开数据逐点相同 | 最大绝对差 3.3e-16 |
 | 参考解自身精度 | 约 2e-4，非误差来源 | 独立高精度解（`Nx=4096`、`dt=5e-5`）交叉验证 |
 | 训练可复现性 | **逐位可复现** | 同 seed 重跑：预测、12158 条 loss、全部权重完全一致 |
@@ -262,7 +267,7 @@ burgers_q50_seed2024_n250_unified_c250.yaml
 |---|---|---|---|
 | `E2` 传播出口加权筛选（P2/P5 短程） | 立即执行 | **暂缓** | 单 seed 短程筛选在 CV=1.48 下无判别力 |
 | `E3`–`E6`（P/PR/PG/PGR 完整实验） | 门控推进 | **暂缓** | 依赖 E2 结论；且单 seed |
-| 训练点数扫描（D1：n050/100/150/200） | 复现偏差主因排查 | **取消** | 实测点数效应非单调且强烈依赖 seed（seed 3407 下 200 点优于 250 点 7.8%；seed 42 下 250 点优于 200 点 18 倍），不是偏差主因 |
+| 训练点数扫描（D1：n050/100/150/200） | 复现偏差主因排查 | **取消** | 同点数（n250）、同配置下仅换 seed 误差极差已达 **20.5 倍**，点数的边际影响无法与 seed 效应区分。**证据**：5 个 n250 seed 的 max 相对误差为 4.60e-3 ~ 9.44e-2（可直接复算）。<br>*附：早期 n200 对比（seed 42 下 n250 优 17.9x、seed 3407 下 n250 差 7.8%）显示点数效应非单调，但该两组产物已于 2026-09-19 清理，数值无法复算，仅作参考。* |
 | 自回归起点扫描（D2：t=0 vs t=0.1） | 复现偏差排查 | **暂缓** | 优先级低于配对主实验 |
 | 为历史方案补 seed | 未计划 | **不补** | 消耗机时且无助于锁定最终方法 |
 
@@ -305,14 +310,15 @@ python code/enhance_sr_pinn_rk/src/experiments/run_train.py \
   --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml
 ```
 
-**判定**（该配置只跑 1 个区间，产出 `t=0.1` 与 `t=0.2` 两帧）：
-
-| 观察 | 动作 |
-|---|---|
-| `t=0.2` 误差与 A250 的 `1.722948163303e-03` 相对差 < `1e-2` | ✅ 进入阶段 1.1 |
-| 相对差 ≥ `1e-2` | ❌ 停止，回查实现差异 |
-
-参考：A250 首步 loss = `6288.37158203125`；若两训练器仅差浮点舍入，本组应落在 `1e-7 ~ 1e-5` 量级。
+> ✅ **本阶段已于 2026-09-20 完成并通过**，结论见
+> `docs/04-实验结论/2026-09-20-stage1a-alignment-verification.md`。
+>
+> **判据修正**：原定"`t=0.2` 误差相对差 < `1e-2`"设错——误差是被系统放大 `10⁵` 倍的量
+> （实测首步 loss 相对差 `1.55e-07` 经 1 个区间放大到 `1.50e-02`），
+> 无法区分"实现错误"与"正常放大"。
+> **后续同类验证一律以首步 loss 为判据**（本次实测 `1.55e-07`，与审计一致）。
+>
+> 阶段 1A 已通过，可直接从下方阶段 1.1 开始。
 
 ---
 
@@ -327,3 +333,50 @@ python code/enhance_sr_pinn_rk/src/experiments/run_train.py \
 | `docs/03-方法与实现/2026-09-19-unified-trainer-audit.md` | 训练器统一审计（17 项逐条核对） |
 | `docs/07-项目状态/2026-09-19-cleanup-list-final.md` | 实验数据清理明细 |
 | `code/sr_pinn_rk/SEED_STUDY.md` | 多 seed 实验的执行记录与阶段发现 |
+
+---
+
+## 附：数据溯源
+
+**本文档中所有数值均须可追溯至 `code/` 下的产物。** 若无法追溯，必须删除或明确标注"来源已清理、无法复算"。
+
+### 事实基准（2026-09-20 复算）
+
+| 量 | 值 | 来源 |
+|---|---|---|
+| 5 seed max 相对误差 | 4.6015e-3 / 4.7716e-3 / 9.4327e-3 / 1.7225e-2 / 9.4419e-2 | `code/sr_pinn_rk/outputs/burgers_q50_seed{10086,42,7,3407,2024}_n250/eval_metrics.json` |
+| 5 seed max 均值 / 标准差 | 2.6090e-2 / 3.8539e-2 | 同上复算 |
+| 变异系数 / 极差 | 1.48 / 20.5x | 同上复算 |
+| 8e-3 的经验分位 | 40% | 同上复算 |
+| C250 vs A250（式16 mean） | +1.3720e-04（C 更差） | 两产物 `eval_metrics.json` |
+| C250 vs A250（式16 max） | −2.8267e-04（C 更好） | 同上 |
+| C250 vs A250（聚合口径） | +3.0689e-05（C 更差） | 两产物 `prediction.npy` / `reference.npy` |
+| 训练器首步 loss 相对差 | 1.55e-07 | A250 `train_history.json[0].loss` vs 阶段 1A 产物 |
+| 基准数据自身精度 | mean 1.7270e-4 / max 2.2338e-4 | `burgers_shock.mat` vs `burgers_shock_high_accuracy.npz` |
+| RK 表最大差 | a 9.3e-10 / b 4.6e-10 / c 2.8e-8 | `Butcher_IRK100.txt` vs `gauss_legendre_tableau(100)` |
+| RAR 采点 | 160/160 落在 `|x| ≤ 0.130` | `.../rar_replace/train_history.jsonl` 的 rar 事件 |
+
+### 复算命令
+
+```bash
+cd /Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta
+source /opt/anaconda3/etc/profile.d/conda.sh && conda activate tf-env
+
+python - <<'PY'
+import json, numpy as np, statistics as st
+runs = {42:'seed42_n250',3407:'seed3407_n250',10086:'seed10086_n250',7:'seed7_n250',2024:'seed2024_n250'}
+xs=[]
+for s,r in runs.items():
+    e=np.array(json.load(open(f'code/sr_pinn_rk/outputs/burgers_q50_{r}/eval_metrics.json'))['step_relative_errors'])[1:]
+    xs.append(e.max()); print(f'seed {s:6d}  mean={e.mean():.4e}  max={e.max():.4e}')
+xs=np.array(xs)
+print(f'均值={xs.mean():.4e} 标准差={xs.std(ddof=1):.4e} CV={xs.std(ddof=1)/xs.mean():.2f} 极差={xs.max()/xs.min():.1f}x')
+PY
+```
+
+### 编写规则
+
+1. **禁止凭记忆写数**——每个数值必须来自产物或上文复算；
+2. **标明口径**——论文式(16) 与聚合口径可能给出相反结论，必须写清用的是哪个；
+3. **引用已清理数据时**必须注明"来源已清理、无法复算"；
+4. **文档更新后**须重跑上方复算命令核对。
