@@ -171,11 +171,26 @@
 
 **设置**：
 
-| 组别 | 说明 |
-|---|---|
-| Baseline | 固定 250 点，无 RAR |
-| RAR-Add | 250→300，残差选点 |
-| **Random-Add** | 250→300，随机选点（**必加对照**） |
+| 组别 | 配置 | 说明 |
+|---|---|---|
+| Baseline | `*_unified_baseline.yaml`（已有） | 固定 250 点，无 RAR |
+| RAR-Add | `*_unified_rar_add.yaml`（已备） | 250→300，残差选点 |
+| **Random-Add** | `*_unified_random_add.yaml`（已备） | 250→300，随机选点（**必加对照**） |
+
+**已备配置**（seed 42）：
+
+```text
+burgers_q50_seed42_n250_unified_rar_add.yaml       strategy=add, max_points=300, update_every_adam=250
+burgers_q50_seed42_n250_unified_random_add.yaml    同上，selection/removal=random
+```
+
+**冒烟测试结论（2026-09-23）**：`strategy=add` 分支此前从未被执行过，
+已用 1 区间 / 40 Adam 步 / 无 L-BFGS 的冒烟配置验证通过——
+点数按 250→260→270→280→290 正确递增，无异常。
+
+> **冒烟测试抓到的 bug**：PyYAML 按 YAML 1.1 解析，裸 `None` 被当作**字符串**而非 `null`。
+> 生成配置时误写 `None` 会导致 `float('None')` 崩溃（在第一个 RAR 触发点才暴露）。
+> **新增配置必须用 `null`，且改配置后必须跑冒烟测试。**
 
 - 只跑到 `t=0.5`（`interval_count=4`），因为主指标窗口是 `t≤0.3`，且短程足以判定方向；
 - 单 seed（42），同训练器、同初始权重、同优化预算；
