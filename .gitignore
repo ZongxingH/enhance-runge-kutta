@@ -43,3 +43,6 @@ train_history_latest.json
 
 # --- DSH 会话状态（工具运行时产物）---
 .dsh/
+
+# --- 单区间续训测试的临时产物（不纳入版本库）---
+continue_lbfgs_interval*.json
