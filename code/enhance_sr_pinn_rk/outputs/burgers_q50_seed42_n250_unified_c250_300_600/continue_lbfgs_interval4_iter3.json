@@ -1,0 +1,18 @@
+{
+  "run_dir": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_c250_300_600",
+  "interval": 4,
+  "output_time": 0.6000000000000001,
+  "n_points": 250,
+  "start_loss": 0.019800661131739616,
+  "recorded_start_loss": 0.019800661131739616,
+  "max_iter": 3,
+  "nit": 3,
+  "nfev": 6,
+  "success": false,
+  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+  "end_loss": 0.019786078482866287,
+  "grad_inf_norm": 0.05362723022699356,
+  "before_relative_l2": 0.0034020362374521944,
+  "after_relative_l2": 0.003399906580773068,
+  "elapsed_seconds": 11.537360834015999
+}
