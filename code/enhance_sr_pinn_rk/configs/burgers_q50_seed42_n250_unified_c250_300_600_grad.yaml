@@ -1,0 +1,52 @@
+# 改进版 + 梯度增强：与 unified_c250_300_600 逐字段相同，唯一差别是打开 gradient 段
+# 对照臂 = 已跑完的 burgers_q50_seed42_n250_unified_c250_300_600
+#   （第 300 步换 15 点、第 600 步换 10 点，恒 250 点；全程平均 −3.63% vs 基线）
+# C250-300/600：残差换点，触发点改为第 300、600 步，点数 15 / 10，恒 250 点
+#
+# 与 burgers_q50_seed42_n250_unified_c250.yaml 的唯一差别在 RAR 段的两行：
+#   update_every_adam: 500        ->  update_adam_steps: [300, 600]
+#   add_points: 10                ->  add_points: 10 + add_points_by_trigger: {adam_step_300: 15}
+#
+# 目的：现在第 1000 步那次换点后面剩 0 步 Adam，跳升（1.2~1.5 倍）全甩给 L-BFGS，
+#       后段区间 L-BFGS 要耗掉约 200/350 次迭代才追平换点前的水平。
+#       把两次换点都挪到 Adam 中段（第 300、600 步），两次后面分别还剩 700、400 步，
+#       代价在 Adam 里就还清，L-BFGS 的 350 次迭代全部用于真正降误差。
+# 点数：第 300 步时模型更不成熟、loss 更大，补回代价所需的步数更少，故给 15 点；
+#       第 600 步后只剩 400 步，保持 10 点以免补不回来。
+# 其余逐字段与 C250 相同（strategy=replace、selection=residual、恒 250 点）。
+experiment:
+  name: burgers_q50_seed42_n250_unified_c250_300_600_grad
+  output_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_c250_300_600_grad
+  seed: 42
+equation: {name: viscous_burgers_1d}
+train:
+  start_time: 0.1
+  delta_t: 0.1
+  interval_count: 8
+  n_spatial_points: 250
+  reference: {path: code/common_tf/data/references/burgers_shock.mat, x_key: x, t_key: t, u_key: usol}
+model: {in_dim: 1, out_dim: 51, hidden_dim: 50, hidden_layers: 3, activation: tanh, output_bias: false, dtype: float32, seed: 42, rk_stages: 50}
+enhancement:
+  gradient: {enabled: true, method: finite_difference, epsilon: 1.0e-3, target: all_residuals,
+             weighting: none, normalize: ratio_to_sse_n, alpha: 0.1, weight: 1.0,
+             microbatch_size: 0, apply_to_lbfgs: true}
+  rar:
+    {enabled: true, strategy: replace, selection: residual, removal: low_residual, score_mode: all_rms,
+     candidate_source: continuous, reset_each_interval: true, at_interval_start: false,
+     update_adam_steps: [300, 600], before_lbfgs: false,
+     add_points: 10, add_points_by_trigger: {adam_step_300: 15}, max_points: 250,
+     candidate_points: 5000, candidate_chunk_size: 128, active_chunk_size: 128,
+     mean_residual_score_threshold: null, min_distance: 1.0e-4,
+     selection_min_distance: 1.0e-2, max_gap_factor: 3.0}
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1000
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: true, max_iter: 1700, max_eval: 5000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}
+  later_intervals:
+    adam_epochs: 1000
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: true, max_iter: 350, max_eval: 2000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}
+logging: {adam_log_every: 100, lbfgs_log_every: 50}
+resources: {memory_soft_limit_mb: 11000, checkpoint_every_adam: 100, checkpoint_every_lbfgs: 50, resume: true}

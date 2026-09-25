@@ -282,13 +282,18 @@ def compute_loss_terms(
             raise ValueError(f"Unsupported gradient.target: {gradient_target}")
         gradient_weighting = str(gradient_cfg.get("weighting", "none"))
         residual_risk = tf.reduce_mean(tf.square(residual_values))
+        # 归一化口径（2026-09-23 修正）：基础损失 sse_n 是 reduce_sum，
+        # 因此梯度风险也必须用 reduce_sum，这样 total = sse_n + sse_b + weight*sse_g
+        # 等价于 N*C*[mean(r^2) + weight*mean((dr/dx)^2)]，即 weight 直接对应 gPINN 的 wgi。
+        # 修正前此处是 reduce_mean，使 weight 与 wgi 相差 N*C 倍（250*51=12750），
+        # 该超参失去可解释量纲（见 docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md 第三节）。
         if gradient_weighting == "none":
-            sse_g = tf.reduce_mean(tf.square(gradient_values))
+            sse_g = tf.reduce_sum(tf.square(gradient_values))
         elif gradient_weighting == "residual_magnitude":
             scores = tf.stop_gradient(tf.abs(residual_values))
             mean_score = tf.reduce_mean(scores) + tf.cast(1.0e-12, model.dtype)
             weights = tf.stop_gradient(scores / mean_score)
-            sse_g = tf.reduce_mean(weights * tf.square(gradient_values))
+            sse_g = tf.reduce_sum(weights * tf.square(gradient_values))
             residual_risk = tf.reduce_mean(weights * tf.square(residual_values))
         else:
             raise ValueError(f"Unsupported gradient.weighting: {gradient_weighting}")
@@ -323,7 +328,10 @@ def compute_loss_terms(
         normalize_epsilon = tf.cast(float(gradient_cfg.get("normalize_epsilon", 1.0e-12)), model.dtype)
         spatial_scale = tf.reduce_mean(tf.abs(batch["x_right"] - batch["x_left"]))
         spatial_scale = tf.maximum(spatial_scale, normalize_epsilon)
-        scaled_gradient_risk = tf.square(spatial_scale) * sse_g
+        # 该分支的 roughness_ratio 是「梯度风险 / 残差风险」的比值，必须与 residual_risk（均值）
+        # 同口径，故此处显式用均值，不受上面 sse_g 改为求和的影响。
+        mean_gradient_risk = tf.reduce_mean(tf.square(gradient_values))
+        scaled_gradient_risk = tf.square(spatial_scale) * mean_gradient_risk
         roughness_ratio = scaled_gradient_risk / tf.stop_gradient(residual_risk + scaled_gradient_risk + normalize_epsilon)
         gradient_loss = alpha * tf.stop_gradient(sse_n) * roughness_ratio
         sse_g = scaled_gradient_risk
@@ -397,7 +405,8 @@ def compute_plain_gradient_penalty(
         raise ValueError("gradient microbatch currently requires gradient.weighting=none")
     if str(gradient_cfg.get("normalize", "none")) != "none":
         raise ValueError("gradient microbatch currently requires gradient.normalize=none")
-    return tf.reduce_mean(tf.square(residual_x))
+    # 与 compute_loss_terms 保持一致：返回**求和**而非均值（见该函数内的归一化口径说明）。
+    return tf.reduce_sum(tf.square(residual_x))
 
 
 def adam_gradients_with_microbatch(
@@ -419,17 +428,18 @@ def adam_gradients_with_microbatch(
     gradient_weight = tf.cast(float(gradient_cfg.get("weight", 1.0)), model.dtype)
     for start in range(0, n_points, microbatch_size):
         stop = min(start + microbatch_size, n_points)
-        weight = tf.cast((stop - start) / n_points, model.dtype)
+        # micro_risk 现在是该 microbatch 上的**求和**（见 compute_plain_gradient_penalty），
+        # 所以直接相加即得全批次的求和，不需要再乘 (n_mb/N) 的均值权重。
         microbatch = slice_training_batch(batch, start, stop)
         with tf.GradientTape() as gradient_tape:
             micro_risk = compute_plain_gradient_penalty(model, microbatch, gradient_cfg)
-            weighted_loss = weight * gradient_weight * micro_risk
+            weighted_loss = gradient_weight * micro_risk
         micro_grads = gradient_tape.gradient(weighted_loss, model.trainable_variables)
         accumulated = [
             current + (tf.zeros_like(variable) if grad is None else grad)
             for current, grad, variable in zip(accumulated, micro_grads, model.trainable_variables)
         ]
-        gradient_risk = gradient_risk + weight * micro_risk
+        gradient_risk = gradient_risk + micro_risk
         gradient_loss = gradient_loss + weighted_loss
         del microbatch, micro_grads
     grads = [
@@ -746,6 +756,11 @@ def refine_training_points(
     candidate_rng: np.random.RandomState | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict | None]:
     add_points = int(rar_cfg.get("add_points", 0))
+    # 允许按触发点覆盖单次点数（例如第 300 步换 15 点、第 600 步换 10 点）。
+    # 未列在表中的触发点沿用 add_points。
+    add_points_by_trigger = rar_cfg.get("add_points_by_trigger") or {}
+    if trigger in add_points_by_trigger:
+        add_points = int(add_points_by_trigger[trigger])
     max_points = int(rar_cfg.get("max_points", active_x.shape[0]))
     strategy = str(rar_cfg.get("strategy", "add"))
     if add_points <= 0 or (strategy != "replace" and active_x.shape[0] >= max_points):

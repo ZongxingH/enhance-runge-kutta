@@ -1,0 +1,39 @@
+# 臂 A（对照）：RAR 换点，梯度增强关闭
+#
+# 单区间对照：只跑 t=0.4 -> 0.5 一个区间（激波此时 1.7 -> 1.4 个网格，问题出现的区间）
+# 两臂的初值都是参考解在 t=0.4（完全相同），因此消掉了 teacher 误差的干扰，是干净的 A/B。
+# RAR 段逐字段等于 C250（replace，第 500/1000 步各换 10 点，恒 250 点）。
+# 优化预算：Adam 1000 + L-BFGS 350（按"后续区间"的预算，不按初始区间的 1700）
+experiment:
+  name: burgers_q50_seed42_n250_t04_rar_only
+  output_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_t04_rar_only
+  seed: 42
+equation: {name: viscous_burgers_1d}
+train:
+  start_time: 0.4
+  delta_t: 0.1
+  interval_count: 1
+  n_spatial_points: 250
+  reference: {path: code/common_tf/data/references/burgers_shock.mat, x_key: x, t_key: t, u_key: usol}
+model: {in_dim: 1, out_dim: 51, hidden_dim: 50, hidden_layers: 3, activation: tanh, output_bias: false, dtype: float32, seed: 42, rk_stages: 50}
+enhancement:
+  gradient: {enabled: false}
+  rar:
+    {enabled: true, strategy: replace, selection: residual, removal: low_residual, score_mode: all_rms,
+     candidate_source: continuous, reset_each_interval: true, at_interval_start: false,
+     update_every_adam: 500, before_lbfgs: false, add_points: 10, max_points: 250,
+     candidate_points: 5000, candidate_chunk_size: 128, active_chunk_size: 128,
+     mean_residual_score_threshold: null, min_distance: 1.0e-4,
+     selection_min_distance: 1.0e-2, max_gap_factor: 3.0}
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1000
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: true, max_iter: 350, max_eval: 2000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}
+  later_intervals:
+    adam_epochs: 1000
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: true, max_iter: 350, max_eval: 2000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}
+logging: {adam_log_every: 100, lbfgs_log_every: 50}
+resources: {memory_soft_limit_mb: 12000, checkpoint_every_adam: 100, checkpoint_every_lbfgs: 50, resume: true}

@@ -1,11 +1,16 @@
-# RAR-Add：残差自适应「加点」（250 -> 300）
-# 决策依据：docs/02-实验方案/2026-09-23-决策记录-RAR指标与动作方式.md
-# 与 Replace 的区别：只加不删，不破坏 Adam 动量历史；单次扰动占比更低。
-# 触发时机 250/500（比原 500/1000 提前，给新点更多适应步数）。
-# 对照：burgers_q50_seed42_n250_unified_random_add.yaml（必加）
-# 统一训练器 C250（残差换点，完整 8 区间）
-# 用途：与 unified_baseline 同 seed 配对，检验残差采点是否跨 seed 稳定有效。
-# RAR 配置逐字段等于 burgers_q50_seed42_n250_rar_replace.yaml。
+# RAR-Add（**备选臂，从未正式运行**）：残差自适应「加点」，250 -> 270 / 区间
+# 现行正式主线是 Replace + 触发点 300/600（"改进RAR"），见
+#   configs/burgers_q50_seed42_n250_unified_c250_300_600.yaml
+#   code/enhance_sr_pinn_rk/loss_function.md 第 3.3 节
+# 现状与待办：docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md
+#
+# 与 C250（Replace）逐字段对照，**唯一差异是 strategy: replace -> add**：
+#   * reset_each_interval: true  -> 每个区间开始时 x_train 重置回 250 基点，
+#     加点不跨区间累积，故 max_points 是「每区间」上限（250 + 2 次事件 x 10 = 270，取 280 余量）
+#   * update_every_adam: 500     -> 每区间 2 次事件（Adam step 500 / 1000），与 C250 完全一致
+#   * add_points: 10             -> 与 C250 每次换掉 10 点等剂量；绝对剂量与 gPINN 的 +10 相同
+#   * mean_residual_score_threshold: null -> 诊断 C 表明全局阈值会跳过后半段 8/14 次事件，故不设阈值
+# 对照：burgers_q50_seed42_n250_unified_random_add.yaml（同预算、随机位置，必跑）
 experiment:
   name: burgers_q50_seed42_n250_unified_rar_add
   output_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_rar_add
@@ -23,7 +28,7 @@ enhancement:
   rar:
     {enabled: true, strategy: add, selection: residual, removal: low_residual, score_mode: all_rms,
      candidate_source: continuous, reset_each_interval: true, at_interval_start: false,
-     update_every_adam: 250, before_lbfgs: false, add_points: 10, max_points: 300,
+     update_every_adam: 500, before_lbfgs: false, add_points: 10, max_points: 280,
      candidate_points: 5000, candidate_chunk_size: 128, active_chunk_size: 128,
      mean_residual_score_threshold: null, min_distance: 1.0e-4,
      selection_min_distance: 1.0e-2, max_gap_factor: 3.0}
