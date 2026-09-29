@@ -12,8 +12,8 @@ import numpy as np
 OUTPUT_ROOT = Path("code/enhance_sr_pinn_rk/outputs")
 RUNS = {
     "C-final-R20": OUTPUT_ROOT / "burgers_q50_seed42_n250_rar_final_replace",
-    "P2-screen": OUTPUT_ROOT / "burgers_q50_seed42_n250_p2_screen_t06",
-    "P5-screen": OUTPUT_ROOT / "burgers_q50_seed42_n250_p5_screen_t06",
+    "P2-screen": OUTPUT_ROOT / "validation" / "screen_runs" / "burgers_q50_seed42_n250_p2_screen_t06",
+    "P5-screen": OUTPUT_ROOT / "validation" / "screen_runs" / "burgers_q50_seed42_n250_p5_screen_t06",
     "P2": OUTPUT_ROOT / "burgers_q50_seed42_n250_p2",
     "P5": OUTPUT_ROOT / "burgers_q50_seed42_n250_p5",
     "P2-PR": OUTPUT_ROOT / "burgers_q50_seed42_n250_p2_rar_final",
@@ -68,7 +68,7 @@ def main() -> None:
             f"endpoint={run_metrics['endpoint_relative_l2_error']:.6e} "
             f"({row['vs_a250_endpoint_relative_l2_error_pct']:+.2f}% vs A)"
         )
-    output_dir = OUTPUT_ROOT / "propagation_comparison"
+    output_dir = OUTPUT_ROOT / "validation" / "propagation_comparison"
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "summary.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     if rows:

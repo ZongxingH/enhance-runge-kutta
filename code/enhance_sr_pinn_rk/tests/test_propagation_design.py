@@ -65,8 +65,8 @@ class PropagationConfigTest(unittest.TestCase):
         self.assertEqual(final, original)
 
     def test_p_screens_differ_only_by_weight(self) -> None:
-        p2 = without_experiment(load_config("burgers_q50_seed42_n250_p2_screen_t06.yaml"))
-        p5 = without_experiment(load_config("burgers_q50_seed42_n250_p5_screen_t06.yaml"))
+        p2 = without_experiment(load_config("validation/burgers_q50_seed42_n250_p2_screen_t06.yaml"))
+        p5 = without_experiment(load_config("validation/burgers_q50_seed42_n250_p5_screen_t06.yaml"))
         self.assertEqual(p2["enhancement"]["residual_loss"].pop("final_residual_weight"), 2.0)
         self.assertEqual(p5["enhancement"]["residual_loss"].pop("final_residual_weight"), 5.0)
         self.assertEqual(p2, p5)

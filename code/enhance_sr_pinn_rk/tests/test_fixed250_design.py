@@ -14,7 +14,12 @@ COMMON_ROOT = REPO_ROOT / "code" / "common_tf"
 if str(COMMON_ROOT) not in sys.path:
     sys.path.insert(0, str(COMMON_ROOT))
 
-from src.experiments.run_enhanced_sr_train import select_diverse_candidates
+from src.experiments.run_enhanced_sr_train import (
+    max_gradient_protected_pair,
+    mirror_pair_indices,
+    select_diverse_candidates,
+    select_diverse_mirror_pairs,
+)
 
 
 def load_yaml(path: Path) -> dict:
@@ -93,6 +98,83 @@ class Fixed250DesignTest(unittest.TestCase):
         selected = select_diverse_candidates(candidates, scores, 3, np.array([[0.0], [1.0]]), 0.1)
         self.assertEqual(selected.tolist(), [0, 2])
 
+    def test_standard_gradient_enhancement_matches_unified_baseline(self) -> None:
+        config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
+        enhanced = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_gradient_enhanced.yaml")
+        baseline = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_baseline.yaml")
+        self.assertEqual(enhanced["train"], baseline["train"])
+        self.assertEqual(enhanced["model"], baseline["model"])
+        self.assertEqual(enhanced["optimizer"], baseline["optimizer"])
+        self.assertFalse(enhanced["enhancement"]["rar"]["enabled"])
+        gradient = enhanced["enhancement"]["gradient"]
+        self.assertTrue(gradient["enabled"])
+        self.assertEqual(gradient["target"], "all_residuals")
+        self.assertEqual(gradient["weighting"], "none")
+        self.assertEqual(gradient["normalize"], "none")
+        self.assertEqual(gradient["weight"], 0.001)
+
+    def test_mirror_pair_detection_preserves_unmatched_initial_points(self) -> None:
+        values = np.array([[-1.0], [-0.5], [-0.2], [0.2], [0.5], [0.8], [1.0]])
+        pairs, unmatched = mirror_pair_indices(values)
+        paired_values = [{float(values[a, 0]), float(values[b, 0])} for a, b in pairs]
+        self.assertIn({-1.0, 1.0}, paired_values)
+        self.assertIn({-0.5, 0.5}, paired_values)
+        self.assertIn({-0.2, 0.2}, paired_values)
+        self.assertEqual([float(values[index, 0]) for index in unmatched], [0.8])
+
+    def test_mirror_selection_returns_complete_pairs(self) -> None:
+        candidates = np.array([[-0.8], [-0.4], [-0.2], [0.2], [0.4], [0.8]])
+        scores = np.array([1.0, 2.0, 5.0, 4.0, 3.0, 0.5])
+        selected = select_diverse_mirror_pairs(candidates, scores, 4, 0.1)
+        values = candidates[selected].reshape(-1)
+        self.assertEqual(len(values), 4)
+        self.assertEqual(sorted(np.round(values, 12)), sorted(np.round(-values, 12)))
+
+    def test_mirror_selection_rejects_odd_point_count(self) -> None:
+        with self.assertRaises(ValueError):
+            select_diverse_mirror_pairs(np.array([[-0.5], [0.5]]), np.ones(2), 1, 0.0)
+
+    def test_protected_pair_tracks_steepest_complete_pair(self) -> None:
+        x = np.array([[-0.9], [-0.4], [-0.1], [0.1], [0.4], [0.9]])
+        labels = np.tanh(20.0 * (x.reshape(-1) - 0.35)) + np.tanh(20.0 * (x.reshape(-1) + 0.35))
+        pair = max_gradient_protected_pair(x, labels)
+        self.assertIsNotNone(pair)
+        protected = sorted(abs(float(x[index, 0])) for index in pair)
+        self.assertEqual(protected, [0.4, 0.4])
+
+
+class PairedRarScreenConfigTest(unittest.TestCase):
+    def test_screen_configs_keep_original_random_point_budgets(self) -> None:
+        config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "validation"
+        cases = (
+            ("paired_rar_screen_burgers_seed42.yaml", 250, [14, 10], "odd"),
+            ("paired_rar_screen_allen_cahn_seed31415.yaml", 200, [12, 8], "even"),
+        )
+        for filename, total, replacements, parity in cases:
+            with self.subTest(config=filename):
+                config = load_yaml(config_dir / filename)
+                rar = config["enhancement"]["rar"]
+                self.assertEqual(rar["max_points"], total)
+                self.assertEqual(config["screen"]["replacement_points"], replacements)
+                self.assertTrue(all(value % 2 == 0 for value in replacements))
+                self.assertTrue(rar["mirror_candidate_pool"])
+                self.assertTrue(rar["protect_max_gradient_pair"])
+                self.assertEqual(config["symmetry"]["parity"], parity)
+
+    def test_full_burgers_paired_rar_keeps_formal_budget(self) -> None:
+        config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
+        paired = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_paired_rar.yaml")
+        baseline = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_baseline.yaml")
+        self.assertEqual(paired["train"], baseline["train"])
+        self.assertEqual(paired["model"], baseline["model"])
+        self.assertEqual(paired["optimizer"], baseline["optimizer"])
+        rar = paired["enhancement"]["rar"]
+        self.assertTrue(rar["mirror_candidate_pool"])
+        self.assertTrue(rar["mirror_pairs"])
+        self.assertTrue(rar["protect_max_gradient_pair"])
+        self.assertEqual(rar["add_points_by_trigger"], {"adam_step_300": 14})
+        self.assertEqual(rar["add_points"], 10)
+        self.assertEqual(rar["max_points"], 250)
 
 if __name__ == "__main__":
     unittest.main()

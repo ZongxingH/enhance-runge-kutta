@@ -1,6 +1,6 @@
 # 基于梯度增强与 RAR 的 SR-PINN-RK 完整研究与实现方案
 
-> ⚠️ **本方案的实验设计部分已过时，方法定义部分仍有效。** （标记于 2026-09-19）
+> ⚠️ **本方案为历史设计，梯度增强定义已由 2026-09-29 标准适配方案替代。**
 >
 > 已过时：
 > - 第 10 节的实验设计以单 seed 比较为基础，未包含配对统计协议；
@@ -8,8 +8,8 @@
 > - 第 16 节的 Gate 3/Gate 4 判定标准（"Gradient 至少在一个高 PDE 上跨 seed 改善"）未明确种子数，
 >   在 CV=0.66 的条件下无法执行。
 >
-> 仍然有效：第 3–9 节的数学定义（残差形式、固定质量损失、frozen teacher、G-all/G-final/G-risk、
-> RAR 评分与多样性约束）、第 12 节的指标体系、第 14 节的运行记录规范。
+> 仍可参考：残差形式、固定质量损失、frozen teacher、RAR 评分与多样性约束、第 12 节指标体系和第 14 节运行记录规范。梯度分支命名、正式数学定义与实验顺序均以
+> `docs/03-方法与实现/2026-09-29-gpinn梯度增强与sr-pinn-rk损失适配方案.md` 为准。
 >
 > 替代文档：`docs/02-实验方案/2026-09-19-next-experiment-plan-revised.md`
 
@@ -42,7 +42,7 @@ SR-PINN-RK 基线
 
 - **RQ1**：RK 一致性残差的空间梯度约束能否降低 SR-PINN-RK 的单步预测误差？
 - **RQ2**：直接约束最终传播残差，是否比约束全部 RK stage 残差更有利于抑制长时误差传播？
-- **RQ3**：区间级 RAR 能否比固定采点和随机增点更有效地利用新增训练点？
+- **RQ3**：恒定点数的区间级 RAR 能否比固定采点和随机换点更有效地重分配训练点？
 - **RQ4**：Gradient 与 RAR 的联合效果是独立叠加、协同增强，还是相互干扰？
 - **RQ5**：改进在 Burgers、Allen-Cahn 以及平滑 PDE 上是否具有一致性？
 - **RQ6**：改进在相同点数、相同优化步数和相同运行时间下是否仍然成立？
@@ -51,7 +51,7 @@ SR-PINN-RK 基线
 
 - **H1**：标准 Gradient 约束降低局部残差粗糙度，但不保证所有任务上都降低最终解误差。
 - **H2**：传播导向 Gradient 在后期自回归时间步上的效果优于全部-stage Gradient。
-- **H3**：RAR 相比同数量随机增点，在高梯度 PDE 上产生更低误差。
+- **H3**：RAR-Replace 相比同数量随机换点，在高梯度 PDE 上产生更低误差。
 - **H4**：D 组的误差低于 B、C，且其因子交互项显著为负时，才可以称为协同增强。
 - **H5**：在平滑 PDE 上，增强方法不应显著破坏基线精度；否则说明方法过度面向激波问题。
 
@@ -77,23 +77,13 @@ r_i(x) = U_i(x) + Δt Σ_j A*_{ij} N[U_j](x) - u_n(x)
 r(x) = [r_1(x), ..., r_q(x), r_f(x)]
 ```
 
-### 3.2 固定质量的 RK 损失
+### 3.2 RK 损失
 
-韦昌方法使用 SSE；但 RAR 改变点数时，直接 SSE 会同时改变采样分布和残差项总权重。建议使用“固定质量”形式：
-
-```text
-L_RK = N_base × (q+1) × mean_{x∈S_n,i}(r_i(x)²)
-```
-
-当点数等于 `N_base` 时，它与原始 SSE 尺度一致；RAR 增点后，残差块总权重不随点数机械增大。这样可以把改进更明确地归因于采样分布，而不是损失权重变大。
-
-边界损失继续按原论文定义，并单独记录：
+训练点总数固定，沿用韦昌方法的 SSE。边界损失单独记录：
 
 ```text
 L_base = L_RK + L_boundary
 ```
-
-同时保留 `legacy_sse` 模式用于严格复现，但正式增强实验统一使用 fixed-mass 形式。
 
 ## 4. 自回归标签函数：冻结 Teacher
 
@@ -134,13 +124,13 @@ u_n,x(x)   = stop_gradient(∂ teacher_n.next_solution(x) / ∂x)
 
 ## 5. Gradient 的完整设计
 
-### 5.1 标准 Gradient 参照：G-all
+### 5.1 标准 Gradient 参照：完整残差梯度增强
 
 这是最接近原始 gPINN 思想的离散 RK 版本：
 
 ```text
 G_all = L_x² × mean_{x,i}[(∂r_i(x)/∂x)²]
-L_G-all = L_base + λ_g G_all
+L_grad_all = L_base + λ_g G_all
 ```
 
 其中：
@@ -151,20 +141,20 @@ L_G-all = L_base + λ_g G_all
 
 它回答“把原始 gPINN 迁移到离散 RK 残差是否有效”。
 
-### 5.2 传播导向 Gradient：G-final
+### 5.2 传播导向 Gradient：历史单分量残差梯度增强
 
 针对 SR-PINN-RK 的创新版本：
 
 ```text
 G_final = L_x² × mean_x[(∂r_f(x)/∂x)²]
-L_G-final = L_base + λ_g G_final
+L_grad_single = L_base + λ_g G_final
 ```
 
 理论动机是 `U_f` 会成为下一时间区间的标签，`r_f` 的局部形状误差最直接进入传播链。
 
-### 5.3 局部风险加权版本：G-risk
+### 5.3 局部风险加权版本：历史风险加权单分量梯度增强
 
-只有在 G-final 已经被证明有效后，再研究：
+只有在 历史单分量残差梯度增强 已经被证明有效后，再研究：
 
 ```text
 w(x) = stopgrad((|r_f(x)| + ε)^p / mean((|r_f| + ε)^p))
@@ -342,7 +332,7 @@ RAR 不在 L-BFGS 迭代内部改变点集。是否在 L-BFGS 前执行最后一
 
 ```text
 固定质量 RK 残差损失
-+ 传播导向 G-final
++ 传播导向 历史单分量残差梯度增强
 + interval-aware RAR
 + all-stage RMS 候选评分
 + 连续冻结 teacher 标签
@@ -375,7 +365,7 @@ code/common_tf/src/
     rk_residual.py          # r、r_x、PDE operator
   losses/
     base_loss.py            # fixed-mass / legacy SSE
-    gradient_loss.py        # G-all / G-final / G-risk
+    gradient_loss.py        # 完整残差梯度增强 / 历史单分量残差梯度增强 / 历史风险加权单分量梯度增强
   labels/
     frozen_teacher.py       # teacher 值与导数
     initial_profile.py      # 解析初值/样条初始快照
@@ -481,9 +471,9 @@ rar:
 
 ```text
 A: no Gradient
-G-all: 全 stage Gradient
-G-final: 最终传播残差 Gradient
-G-risk: G-final + 残差风险加权
+完整残差梯度增强: 全 stage Gradient
+历史单分量残差梯度增强: 最终传播残差 Gradient
+历史风险加权单分量梯度增强: 历史单分量残差梯度增强 + 残差风险加权
 ```
 
 变量：
@@ -503,28 +493,10 @@ G-risk: G-final + 残差风险加权
 
 ### 10.3 阶段 III：RAR 基元实验
 
-必须包含随机增点对照：
-
-```text
-A200: 固定 200
-Random200→250: 相同时间随机增加 50 点
-RAR-rms200→250
-RAR-final200→250
-A250: 固定 250
-```
-
-这能区分：
-
-```text
-点数增加的收益
-动态加入的收益
-残差选择的收益
-从一开始使用 250 点的收益
-```
+统一使用固定 250 点，比较固定采点、Random-Replace、RAR-rms-Replace 和 RAR-final-Replace。
 
 输出：
 
-- 误差—新增点数；
 - 误差—时间；
 - 每批点坐标；
 - 与真实误差高值区的重合率（仅分析，不用于训练）；
@@ -535,18 +507,17 @@ A250: 固定 250
 
 统一使用同一训练器：
 
-| 组别 | Gradient | RAR | 初始/最大点数 |
+| 组别 | Gradient | RAR | 点数 |
 |---|---|---|---:|
-| A | 否 | 否 | 200/200 |
-| B | 是 | 否 | 200/200 |
-| C | 否 | 是 | 200/250 |
-| D | 是 | 是 | 200/250 |
+| A | 否 | 否 | 250 |
+| B | 是 | 否 | 250 |
+| C | 否 | 是 | 250 |
+| D | 是 | 是 | 250 |
 
 附加资源对照：
 
 ```text
-A250：固定 250
-Random200→250：随机增点
+Random-Replace：随机换点，恒定 250
 Compute-matched A/B：给予与 RAR 搜索相同的额外训练时间
 ```
 
@@ -629,16 +600,15 @@ Adam/L-BFGS 迭代次数相同，回答算法在相同训练日程下的结果�
 - Adam、RAR、L-BFGS、评估和总耗时；
 - L-BFGS `nfev/nit`；
 - 候选点评估总数；
-- 训练点积分，即每步点数之和；
 - 峰值内存；
-- 达到指定误差阈值的时间和新增点数。
+- 达到指定误差阈值的时间。
 
 ### 12.5 RAR 机制
 
-- 新增点最小/平均间距；
+- 换入点最小/平均间距；
 - 空间覆盖熵；
-- 各区域新增点数；
-- 新增点 score 分布；
+- 各区域换入点数；
+- 换入点 score 分布；
 - score 与真实误差的相关性；
 - 补点前后 monitor residual 与真实误差变化。
 
@@ -711,7 +681,7 @@ plots/
 建议最终论文至少包含：
 
 1. SR-PINN-RK 自回归传播示意图。
-2. G-all 与 G-final 数学对象对比图。
+2. 完整残差梯度增强 与 历史单分量残差梯度增强 数学对象对比图。
 3. interval-aware RAR 流程图。
 4. A/B/C/D 逐时间步误差曲线。
 5. 误差—点数、误差—时间 Pareto 曲线。
@@ -738,7 +708,7 @@ plots/
 
 ### Gate 3：单模块成立
 
-- Gradient 至少在一个高梯度 PDE 上跨 seed 改善，并明确 G-all/G-final 差异；
+- Gradient 至少在一个高梯度 PDE 上跨 seed 改善，并明确 完整残差梯度增强/历史单分量残差梯度增强 差异；
 - RAR 显著优于 Random200→250，而不仅仅优于 A200；
 - 所有机制图证明模块实际按设计工作。
 
@@ -760,7 +730,7 @@ plots/
 在实验支持的前提下，贡献可以组织为：
 
 1. 提出面向自回归传播输出的 RK 最终残差梯度约束，区别于对全部物理残差统一求导的标准 gPINN。
-2. 提出适用于 SR-PINN-RK 的区间级连续域 RAR，通过冻结 teacher 为任意连续新增点提供一致的自回归标签。
+2. 提出适用于 SR-PINN-RK 的恒定点数区间级连续域 RAR，通过冻结 teacher 为连续换入点提供一致的自回归标签。
 3. 设计 all-stage residual score 与空间多样性约束，使补点同时兼顾物理一致性和空间覆盖。
 4. 从等点数、等迭代和等时间三个角度系统评估 Gradient、RAR 及其交互作用。
 
@@ -789,7 +759,7 @@ pilot / exploratory experiments
 2. 建立统一 residual/loss/teacher/RAR 接口和完整测试。
 3. 实现 resolved config、manifest、JSONL 日志和 interval checkpoint。
 4. 用增强全关闭模式复现 A200/A250。
-5. 完成 G-all、G-final 及权重实验。
+5. 完成 完整残差梯度增强、历史单分量残差梯度增强 及权重实验。
 6. 完成 Random/RAR-rms/RAR-final 采样实验。
 7. 固定 Gradient 与 RAR 单模块配置。
 8. 运行 A/B/C/D 2×2 因子实验。

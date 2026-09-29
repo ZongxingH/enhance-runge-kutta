@@ -14,24 +14,22 @@
 > 当前有效方案见 `docs/02-实验方案/2026-09-19-next-experiment-plan-revised.md`；
 > 清理明细见 `docs/07-项目状态/2026-09-19-cleanup-list-final.md`。
 >
-> **2026-09-23 二次修订（作废了当天早些时候的判断）**
+> **2026-09-23 二次修订**
 >
-> 当天早些时候写过两条，**现均已作废**：
-> ① "Replace 模式有机制缺陷 → 正式主线改为 RAR-Add"；
-> ② "RAR-Add（250→300）+ 残差阈值触发"。
->
-> **作废理由**：
+> **恒定 250 点的 Replace 路线保留为唯一采点主线**：
 > - 换点确实会让损失跳升（C250 的 16 次换点跳升 1.15–2.74 倍），但主因是**换点后剩余 Adam 步数不够**：
 >   C250 第 1000 步那次后面剩 0 步。**仍在 Replace 模式下**把触发点挪到第 300、600 步后，
 >   seed 42 全程均值从 +0.14% 变成 **−3.63%**，是当时唯一超过基线的配置。
-> - `reset_each_interval: true` 使点集不跨区间累积，`max_points` 是**每区间**上限，
->   所以"250→300 累计"的说法本身不成立（源码 `run_enhanced_sr_train.py:1071`）。
 > - 诊断 C 已否决全局残差阈值方案。
 >
 > **现行正式主线 = Replace + 触发点 300/600（"改进RAR"）**，逐字段定义见
-> `loss_function.md` 第 3.3 节。RAR-Add 降为备选（配置已备、从未正式运行）。
+> `loss_function.md` 第 3.2 节。后续所有采点实验均保持训练点总数恒定为 250。
 > 现状与待办见 `docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md`；
 > 归因分析见 `docs/04-实验结论/2026-09-23-激波处采样与拟合能力归因.md`。
+>
+> **2026-09-29 梯度增强口径修订**：正式适配改为对完整 `q+1` 维 RK 残差向量施加空间梯度约束，
+> 使用固定权重，不再以历史的单分量梯度配置作为正式入口。开发配置为
+> `configs/burgers_q50_seed42_n250_unified_gradient_enhanced.yaml`，定义见 `loss_function.md` 第 2 节。
 
 本目录保存增强实验。论文基线 A250 位于：
 
@@ -49,12 +47,12 @@ code/sr_pinn_rk/outputs/burgers_q50_seed42_n250
 | 组别 | 配置 | Gradient | 采样 |
 |---|---|---|---|
 | A250 | `code/sr_pinn_rk/configs/burgers_q50_seed42_n250.yaml` | 关闭 | 固定 250（已完成） |
-| B250 | `burgers_q50_seed42_n250_gradient_final.yaml` | G-final | 固定 250 |
+| B250 | `burgers_q50_seed42_n250_gradient_final.yaml` | 历史单分量梯度（作废） | 固定 250 |
 | R250 | `burgers_q50_seed42_n250_random_replace.yaml` | 关闭 | Random-Replace，恒定 250 |
 | C250 | `burgers_q50_seed42_n250_rar_replace.yaml` | 关闭 | RAR-Replace，恒定 250 |
 | C250-R50 | `burgers_q50_seed42_n250_rar_replace50.yaml` | 关闭 | 每区间累计替换 50，恒定 250 |
 | C250-500-800 | `burgers_q50_seed42_n250_rar_replace_500_800.yaml` | 关闭 | RAR-Replace，第 500/800 步替换 |
-| D250 | `burgers_q50_seed42_n250_gfinal_rar_replace.yaml` | G-final | RAR-Replace，恒定 250 |
+| D250 | `burgers_q50_seed42_n250_gfinal_rar_replace.yaml` | 历史单分量梯度（作废） | RAR-Replace，恒定 250 |
 
 所有正式配置与 A250 使用相同的 Burgers 数据、`q=50`、250 个初始点、网络、seed、Adam 和 L-BFGS 预算。Gradient 仅用于 Adam；主矩阵 RAR 在 Adam 第 500、1000 步替换 10 点，进入 L-BFGS 后固定点集。
 
@@ -77,7 +75,7 @@ python -m unittest discover -s code/enhance_sr_pinn_rk/tests -p 'test_*.py' -v
 机器资源有限，禁止同时启动多个 TensorFlow 训练进程。按以下顺序逐个运行，每条命令完成后再执行下一条：
 
 ```bash
-python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_gradient_final.yaml
+python code/common_tf/src/experiments/run_enhanced_sr_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_unified_gradient_enhanced.yaml
 
 python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_random_replace.yaml
 
@@ -87,14 +85,14 @@ python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhanc
 
 python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_rar_replace_500_800.yaml
 
-python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_gfinal_rar_replace.yaml
+# 联合臂需等梯度增强独立贡献通过后，再按当前 C 配置生成，不运行历史联合配置。
 ```
 
 每 100 个 Adam step 保存一次恢复点。若触发内存软阈值，程序会先保存再退出；释放其他程序占用后，重新执行同一条命令即可继续。若操作系统直接 OOM kill，则从最近一次 100-step checkpoint 继续。L-BFGS-B 无法保存曲率历史，中断后会从当前权重重建，并在结果中标记 `lbfgs_restarted=true`；这种运行不进入正式统计。
 
 默认内存软阈值为 12000 MB。若本机可用内存明显少于此值，应在尚未启动实验前统一调低相关配置中的 `resources.memory_soft_limit_mb`；同一组开始后不要中途改变实验参数。
 
-在当前机器上的真实规模启动测试中，`q=50、n=250` 的 G-final 单个 Adam step 峰值约 4.37 GB；5000 个 RAR 候选按 128 分块完成一次替换时，整进程峰值约 4.65 GB。两条路径均未触发 12 GB 软阈值。该数据只用于确认能够启动，不替代完整实验的最终峰值记录。
+历史单分量梯度配置在 `q=50、n=250` 下单个 Adam step 峰值约 4.37 GB；该数值不能替代完整残差梯度适配的重新 profiling。5000 个 RAR 候选按 128 分块完成一次替换时，整进程峰值约 4.65 GB。
 
 ## 汇总结果
 
@@ -123,7 +121,7 @@ code/enhance_sr_pinn_rk/outputs/ablation_comparison/summary.csv
 
 | 阶段 | P2 配置 | P5 配置 |
 |---|---|---|
-| `t=0.6` 筛选 | `burgers_q50_seed42_n250_p2_screen_t06.yaml` | `burgers_q50_seed42_n250_p5_screen_t06.yaml` |
+| `t=0.6` 筛选 | `validation/burgers_q50_seed42_n250_p2_screen_t06.yaml` | `validation/burgers_q50_seed42_n250_p5_screen_t06.yaml` |
 | P 完整 | `burgers_q50_seed42_n250_p2.yaml` | `burgers_q50_seed42_n250_p5.yaml` |
 | PR | `burgers_q50_seed42_n250_p2_rar_final.yaml` | `burgers_q50_seed42_n250_p5_rar_final.yaml` |
 | PG-early | `burgers_q50_seed42_n250_p2_gradient_early.yaml` | `burgers_q50_seed42_n250_p5_gradient_early.yaml` |

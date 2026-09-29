@@ -2,8 +2,8 @@
 
 **日期**：2026-09-20
 **实验**：单区间对齐验证（增强全关配置，seed 42，`interval_count=1`）
-**配置**：`code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml`
-**产物**：`code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_baseline_all_off/`
+**配置**：`code/enhance_sr_pinn_rk/configs/validation/burgers_q50_seed42_n250_baseline_all_off.yaml`
+**产物**：`code/enhance_sr_pinn_rk/outputs/validation/single_interval_alignment/burgers_q50_seed42_n250_baseline_all_off/`
 
 ---
 
@@ -190,8 +190,8 @@ t=0.2 误差相对差 1.50e-02        （放大约 9.6e4 倍）
 
 | 项目 | 路径 |
 |---|---|
-| 本次产物 | `code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_baseline_all_off/` |
-| 本次配置 | `code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml` |
+| 本次产物 | `code/enhance_sr_pinn_rk/outputs/validation/single_interval_alignment/burgers_q50_seed42_n250_baseline_all_off/` |
+| 本次配置 | `code/enhance_sr_pinn_rk/configs/validation/burgers_q50_seed42_n250_baseline_all_off.yaml` |
 | A250 基准产物 | `code/sr_pinn_rk/outputs/burgers_q50_seed42_n250/` |
 | 训练器审计 | `docs/03-方法与实现/2026-09-19-unified-trainer-audit.md` |
 | seed 实验结论 | `docs/05-方法学核查/2026-09-19-seed-experiment-conclusions.md` |

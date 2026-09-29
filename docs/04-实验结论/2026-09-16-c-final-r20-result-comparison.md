@@ -43,12 +43,12 @@
 | 组别 | overall | propagated | max-step | endpoint | AUC | max-abs |
 |---|---|---|---|---|---|---|
 | A250 基线 | 3.2517e-3 | 3.5162e-3 | 4.7716e-3 | 4.0055e-3 | 2.4822e-3 | 1.3940e-2 |
-| B250 G-final | 3.3522e-3 | 3.6249e-3 | 4.8827e-3 | 4.4815e-3 | 2.5703e-3 | 1.5628e-2 |
+| B250 历史单分量残差梯度增强 | 3.3522e-3 | 3.6249e-3 | 4.8827e-3 | 4.4815e-3 | 2.5703e-3 | 1.5628e-2 |
 | R250 Random-Replace | 3.5081e-3 | 3.7934e-3 | 4.9472e-3 | 4.8645e-3 | 2.6788e-3 | 1.9668e-2 |
 | C250 RAR-Replace | 3.2801e-3 | 3.5469e-3 | 4.4889e-3 | 4.2578e-3 | 2.5840e-3 | 1.3097e-2 |
 | C250-R50 | 3.1845e-3 | 3.4436e-3 | 4.9345e-3 | 4.9345e-3 | 2.5266e-3 | 1.7076e-2 |
 | C250-500/800 | 4.0704e-3 | 4.4015e-3 | 6.3001e-3 | 5.6465e-3 | 3.2319e-3 | 3.3673e-2 |
-| D250 G-final+RAR | 3.3502e-3 | 3.6227e-3 | 4.5966e-3 | 3.9860e-3 | 2.6493e-3 | 2.1661e-2 |
+| D250 历史单分量残差梯度增强+RAR | 3.3502e-3 | 3.6227e-3 | 4.5966e-3 | 3.9860e-3 | 2.6493e-3 | 2.1661e-2 |
 | **C-final-R20** | **3.2181e-3** | **3.4799e-3** | 5.2558e-3 | 5.2558e-3 | 2.5171e-3 | 1.8977e-2 |
 
 相对 A250 的变化（负为改善）：
@@ -168,6 +168,6 @@ interval 4：1.99e-2 / 2.20e-2），所以差异不是优化收敛程度造成�
 - 如果后续希望保留 C-final 的中段增益，需要新提出并预先登记的打分方案（例如对候选点加空间窗或与 all_rms 加权混合），
   不能作为 E1 的延后调参继续跑；且仍须先通过同样的 max-abs 门槛。
 - 汇总工具已更新：`code/enhance_sr_pinn_rk/src/experiments/compare_propagation.py` 运行后，
-  `outputs/propagation_comparison/summary.json` 与 `summary.csv` 已包含 `C-final-R20` 一行
+  `outputs/validation/propagation_comparison/summary.json` 与 `summary.csv` 已包含 `C-final-R20` 一行
   （through_t=0.9，propagated −1.03% vs A，endpoint +31.21% vs A）。
   `code/enhance_sr_pinn_rk/src/experiments/compare_ablation.py` 的 `DEFAULT_RUNS` 尚未包含 C-final-R20，如需并入 A/B/C/D 表需要显式追加。

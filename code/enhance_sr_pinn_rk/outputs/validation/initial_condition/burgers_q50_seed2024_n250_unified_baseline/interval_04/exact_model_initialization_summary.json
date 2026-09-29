@@ -1,0 +1,32 @@
+{
+  "run_dir": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/code/enhance_sr_pinn_rk/outputs/burgers_q50_seed2024_n250_unified_baseline",
+  "interval": 4,
+  "initial_source": "exact",
+  "inherited": {
+    "all": 0.02557654017460146,
+    "shock": 0.06716788476148014,
+    "mid": 0.0006247804558758169,
+    "far": 0.0016066746577614074,
+    "max_absolute_error": 0.18177539118264807,
+    "zero_crossing": 0.0013288949841896974,
+    "reference_zero_crossing": -2.4415972715852163e-13,
+    "shock_shift": 0.001328894984433857
+  },
+  "reinitialized": {
+    "all": 0.003012660341299741,
+    "shock": 0.0059563219734493295,
+    "mid": 0.001529915234766455,
+    "far": 0.002732744785887225,
+    "max_absolute_error": 0.013928413310302368,
+    "zero_crossing": -8.051787093018388e-05,
+    "reference_zero_crossing": -2.4415972715852163e-13,
+    "shock_shift": -8.051787068602415e-05
+  },
+  "reinitialized_vs_inherited_relative_change": {
+    "all": -0.8822100127408384,
+    "shock": -0.9113218765991988,
+    "mid": 1.448724540561725,
+    "far": 0.7008700378051522,
+    "max_absolute_error": -0.9233756933780597
+  }
+}

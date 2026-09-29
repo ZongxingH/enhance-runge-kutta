@@ -76,7 +76,7 @@ max absolute error: 1.39403e-2
 
 ### E5：PG250-early
 
-仅在 P250-full 通过后运行：传播出口加权 + G-final，但 Gradient 只在 interval 0–2 启用。预计15–20小时。
+仅在 P250-full 通过后运行：传播出口加权 + 历史单分量残差梯度增强，但 Gradient 只在 interval 0–2 启用。预计15–20小时。
 
 比较 PG250-early vs P250，检验 Gradient 是否只在激波形成阶段有增益。若不优于 P250，停止 Gradient 分支。
 

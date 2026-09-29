@@ -1,6 +1,6 @@
 # 统一训练器基线（增强全关，完整 8 区间）
 # 用途：正式对比矩阵的基线，与 C250 等同训练器、同 seed 配对。
-# 与 burgers_q50_seed42_n250_baseline_all_off.yaml 仅差 seed 与输出目录。
+# 以 validation/burgers_q50_seed42_n250_baseline_all_off.yaml 为单区间对齐来源，并扩展到完整 8 区间。
 # 统一训练器基线（增强全关）——用于验证增强训练器与 A250 是否同源
 # 目的：正式对比矩阵要求基线与增强方法走同一代码路径。
 #       本配置 gradient 与 rar 全部关闭，其余字段逐字对齐 A250。

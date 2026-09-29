@@ -361,7 +361,7 @@ t=0.3: 0.005342
 
 1. 40 次 RAR 事件、累计日志加点 400 个；由于 `reset_each_interval=true` 且 `max_points=250`，实际是每个区间从 200 点重新开始，最多加到 250，并非跨区间保留 600 点。
 2. 当前 RAR 是无条件加点：`mean_residual_score_threshold=None`，因此不能把结果解释为阈值门控 RAR。
-3. Gradient 配置为有限差分、`final_residual`、`residual_magnitude`，不是标准 G-all 自动微分；并且 `lbfgs_apply_initial_only=true`，只有初始区间的 L-BFGS 使用 Gradient，后续区间日志中的 `sse_g=0` 是预期行为。
+3. Gradient 配置为有限差分、`final_residual`、`residual_magnitude`，不是标准 完整残差梯度增强 自动微分；并且 `lbfgs_apply_initial_only=true`，只有初始区间的 L-BFGS 使用 Gradient，后续区间日志中的 `sse_g=0` 是预期行为。
 4. 每个区间在 200、400、600、800、1000 步触发 RAR，点数从 200 增到 250；因此该实验同时改变了点集和训练目标，不能与固定 250 直接做“同预算”结论。
 
 该结果支持把当前实现定位为“n200 下 RAR 主导、Gradient 辅助的可行性结果”。正式论文主实验仍应回到固定 250 母基线，并采用恒预算 RAR-Replace；n200 结果作为机制诊断和对照补充。

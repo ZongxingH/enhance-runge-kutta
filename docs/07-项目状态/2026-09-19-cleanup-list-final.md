@@ -34,7 +34,7 @@
 | 8 | `code/sr_pinn_rk/outputs/allen_cahn_q50_n200_seed31415/` | 8.1 MB | 阶段 4 跨 PDE 验证备用 |
 | 9 | `code/pinn/outputs/burgers_continuous/` | 0.7 MB | 阶段一留档（论文用） |
 | 10 | `code/pinn_rk/outputs/allen_cahn_single_step/` | 0 B | 阶段二留档（空目录） |
-| 11 | `code/enhance_sr_pinn_rk/configs/*unified_*.yaml`、`*baseline_all_off.yaml` | 11 KB | **阶段 A/B/C 的全部配置** |
+| 11 | `code/enhance_sr_pinn_rk/configs/*unified_*.yaml`、`configs/validation/*baseline_all_off.yaml` | 11 KB | **阶段 A/B/C 的全部配置** |
 | 12 | `code/sr_pinn_rk/configs/`、`code/enhance_sr_pinn_rk/configs/` 其余配置 | ~30 KB | 纯文本，记录"跑过/计划过什么"，删除省不下空间 |
 
 ### 第 4–6 项为什么必须保留

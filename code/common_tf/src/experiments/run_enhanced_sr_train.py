@@ -282,9 +282,10 @@ def compute_loss_terms(
             raise ValueError(f"Unsupported gradient.target: {gradient_target}")
         gradient_weighting = str(gradient_cfg.get("weighting", "none"))
         residual_risk = tf.reduce_mean(tf.square(residual_values))
-        # 归一化口径（2026-09-23 修正）：基础损失 sse_n 是 reduce_sum，
-        # 因此梯度风险也必须用 reduce_sum，这样 total = sse_n + sse_b + weight*sse_g
-        # 等价于 N*C*[mean(r^2) + weight*mean((dr/dx)^2)]，即 weight 直接对应 gPINN 的 wgi。
+        # 基础损失 sse_n 是 reduce_sum，因此梯度风险也使用 reduce_sum。
+        # 正式 all_residuals 口径下两项都有 N*(q+1) 个标量，固定 weight
+        # 直接对应 gPINN 的“残差均值 + w_g*梯度均值”。单分量 target
+        # 的项数不同，只保留为历史探索，不能沿用这一权重解释。
         # 修正前此处是 reduce_mean，使 weight 与 wgi 相差 N*C 倍（250*51=12750），
         # 该超参失去可解释量纲（见 docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md 第三节）。
         if gradient_weighting == "none":
@@ -487,6 +488,70 @@ def select_diverse_candidates(
         if len(selected) >= count:
             break
     return np.asarray(selected, dtype=np.int64)
+
+
+def mirror_pair_indices(values: np.ndarray, center: float = 0.0, decimals: int = 12) -> tuple[list[tuple[int, int]], list[int]]:
+    """Return exact reflected pairs and indices without a reflected partner."""
+    flat = np.asarray(values).reshape(-1)
+    by_value = {round(float(value), decimals): index for index, value in enumerate(flat)}
+    pairs: list[tuple[int, int]] = []
+    matched: set[int] = set()
+    for index, value in enumerate(flat):
+        if index in matched:
+            continue
+        partner = by_value.get(round(2.0 * center - float(value), decimals))
+        if partner is None or partner == index or partner in matched:
+            continue
+        pairs.append((index, partner))
+        matched.update((index, partner))
+    unmatched = [index for index in range(flat.size) if index not in matched]
+    return pairs, unmatched
+
+
+def select_diverse_mirror_pairs(
+    candidate_x: np.ndarray,
+    scores: np.ndarray,
+    point_count: int,
+    min_distance: float,
+    center: float = 0.0,
+) -> np.ndarray:
+    """Select reflected candidate pairs using max pair score and point spacing."""
+    if point_count <= 0 or point_count % 2 != 0:
+        raise ValueError("paired RAR requires a positive even point count")
+    pairs, _ = mirror_pair_indices(candidate_x, center=center)
+    order = sorted(pairs, key=lambda pair: max(float(scores[pair[0]]), float(scores[pair[1]])), reverse=True)
+    selected: list[int] = []
+    occupied: list[float] = []
+    for left, right in order:
+        pair_values = [float(candidate_x[left, 0]), float(candidate_x[right, 0])]
+        if min_distance > 0.0:
+            if abs(pair_values[0] - pair_values[1]) < min_distance:
+                continue
+            if any(abs(value - other) < min_distance for value in pair_values for other in occupied):
+                continue
+        selected.extend((left, right))
+        occupied.extend(pair_values)
+        if len(selected) >= point_count:
+            break
+    return np.asarray(selected[:point_count], dtype=np.int64)
+
+
+def max_gradient_protected_pair(
+    active_x: np.ndarray,
+    active_labels: np.ndarray,
+    center: float = 0.0,
+) -> tuple[int, int] | None:
+    """Find the complete active pair nearest the steepest current-state location."""
+    x = np.asarray(active_x).reshape(-1)
+    labels = np.asarray(active_labels).reshape(-1)
+    pairs, _ = mirror_pair_indices(x, center=center)
+    if not pairs or x.size < 3:
+        return None
+    order = np.argsort(x)
+    gradient = np.gradient(labels[order], x[order])
+    peak_x = float(x[order[int(np.argmax(np.abs(gradient)))]])
+    target_radius = abs(peak_x - center)
+    return min(pairs, key=lambda pair: abs(abs(float(x[pair[0]]) - center) - target_radius))
 
 
 def normalize_feature_config(value, default_enabled: bool = False) -> dict:
@@ -715,13 +780,32 @@ def candidate_points_for_rar(
 
     x_min = float(rar_cfg.get("x_min", float(x_full.min())))
     x_max = float(rar_cfg.get("x_max", float(x_full.max())))
-    if source == "fixed_uniform":
+    mirror_pool = bool(rar_cfg.get("mirror_candidate_pool", False))
+    mirror_center = float(rar_cfg.get("mirror_center", 0.5 * (x_min + x_max)))
+    if mirror_pool:
+        if candidate_count <= 0 or candidate_count % 2 != 0:
+            raise ValueError("rar.candidate_points must be a positive even number for a mirror candidate pool")
+        half_count = candidate_count // 2
+        if source == "fixed_uniform":
+            right = np.linspace(mirror_center, x_max, half_count + 2, dtype=np.float64)[1:-1]
+        else:
+            right = rng.uniform(mirror_center, x_max, size=half_count)
+        left = 2.0 * mirror_center - right
+        if min_distance := float(rar_cfg.get("min_distance", 0.0)):
+            if active_x.size:
+                active = active_x.reshape(1, -1)
+                keep = (np.min(np.abs(left.reshape(-1, 1) - active), axis=1) >= min_distance) & (
+                    np.min(np.abs(right.reshape(-1, 1) - active), axis=1) >= min_distance
+                )
+                left, right = left[keep], right[keep]
+        candidate_x = np.concatenate([left, right]).reshape(-1, 1)
+    elif source == "fixed_uniform":
         candidate_x = np.linspace(x_min, x_max, candidate_count + 2, dtype=np.float64)[1:-1].reshape(-1, 1)
     else:
         candidate_x = rng.uniform(x_min, x_max, size=(candidate_count, 1))
 
     min_distance = float(rar_cfg.get("min_distance", 0.0))
-    if min_distance > 0.0 and active_x.size:
+    if not mirror_pool and min_distance > 0.0 and active_x.size:
         distances = np.min(np.abs(candidate_x - active_x.reshape(1, -1)), axis=1)
         candidate_x = candidate_x[distances >= min_distance]
     candidate_x = np.unique(np.round(candidate_x.reshape(-1), decimals=14)).reshape(-1, 1)
@@ -854,9 +938,19 @@ def refine_training_points(
         }
         return active_x, active_labels, event
     selection_scores = scores
+    mirror_pairs_enabled = bool(rar_cfg.get("mirror_pairs", False))
+    mirror_center = float(rar_cfg.get("mirror_center", 0.0))
     if selection_method == "random":
         selection_scores = rng.uniform(size=scores.shape[0])
-    if selection_method == "fixed":
+    if mirror_pairs_enabled:
+        chosen_local = select_diverse_mirror_pairs(
+            candidate_x,
+            selection_scores,
+            add_points,
+            float(rar_cfg.get("selection_min_distance", rar_cfg.get("min_distance", 0.0))),
+            center=mirror_center,
+        )
+    elif selection_method == "fixed":
         chosen_local = np.unique(np.linspace(0, candidate_x.shape[0] - 1, add_points, dtype=np.int64))
     elif selection_method in {"random", "residual"}:
         chosen_local = select_diverse_candidates(
@@ -874,6 +968,8 @@ def refine_training_points(
     selected_count = int(chosen_x.shape[0])
     if selected_count == 0:
         return active_x, active_labels, None
+    initial_pairs, initial_unmatched = mirror_pair_indices(active_x, center=mirror_center)
+    protected_x: list[float] = []
     if strategy == "replace":
         if removal_method == "low_residual":
             active_scores = residual_scores_for_candidates(
@@ -892,22 +988,54 @@ def refine_training_points(
         protected = np.isclose(active_x.reshape(-1), float(x_full.min())) | np.isclose(
             active_x.reshape(-1), float(x_full.max())
         )
+        if bool(rar_cfg.get("protect_max_gradient_pair", False)):
+            protected_pair = max_gradient_protected_pair(active_x, active_labels, center=mirror_center)
+            if protected_pair is not None:
+                protected[list(protected_pair)] = True
+                protected_x = active_x[list(protected_pair)].reshape(-1).astype(float).tolist()
         removable = np.flatnonzero(~protected)
-        if removal_method == "random":
-            removal_order = rng.permutation(removable)
+        if mirror_pairs_enabled:
+            if selected_count % 2 != 0:
+                raise ValueError("paired RAR selected an odd number of points")
+            removable_set = set(map(int, removable))
+            removable_pairs = [
+                pair for pair in initial_pairs if pair[0] in removable_set and pair[1] in removable_set
+            ]
+            if removal_method == "random":
+                pair_order = [removable_pairs[index] for index in rng.permutation(len(removable_pairs))]
+            else:
+                pair_order = sorted(
+                    removable_pairs,
+                    key=lambda pair: max(float(active_scores[pair[0]]), float(active_scores[pair[1]])),
+                )
+            remove_selected: list[int] = []
+            for pair in pair_order:
+                trial_remove = remove_selected + [int(pair[0]), int(pair[1])]
+                trial_mask = np.ones(active_x.shape[0], dtype=bool)
+                trial_mask[trial_remove] = False
+                combined = np.sort(np.concatenate([active_x[trial_mask].reshape(-1), chosen_x.reshape(-1)]))
+                if combined.size < 2 or float(np.max(np.diff(combined))) <= float(
+                    rar_cfg.get("max_gap_factor", 3.0)
+                ) * float(np.median(np.diff(np.sort(x_full.reshape(-1))))):
+                    remove_selected.extend((int(pair[0]), int(pair[1])))
+                if len(remove_selected) >= selected_count:
+                    break
         else:
-            removal_order = removable[np.argsort(active_scores[removable])]
-        max_gap_factor = float(rar_cfg.get("max_gap_factor", 3.0))
-        reference_spacing = float(np.median(np.diff(np.sort(x_full.reshape(-1)))))
-        remove_selected: list[int] = []
-        for index in removal_order:
-            trial_mask = np.ones(active_x.shape[0], dtype=bool)
-            trial_mask[remove_selected + [int(index)]] = False
-            combined = np.sort(np.concatenate([active_x[trial_mask].reshape(-1), chosen_x.reshape(-1)]))
-            if combined.size < 2 or float(np.max(np.diff(combined))) <= max_gap_factor * reference_spacing:
-                remove_selected.append(int(index))
-            if len(remove_selected) >= selected_count:
-                break
+            if removal_method == "random":
+                removal_order = rng.permutation(removable)
+            else:
+                removal_order = removable[np.argsort(active_scores[removable])]
+            max_gap_factor = float(rar_cfg.get("max_gap_factor", 3.0))
+            reference_spacing = float(np.median(np.diff(np.sort(x_full.reshape(-1)))))
+            remove_selected = []
+            for index in removal_order:
+                trial_mask = np.ones(active_x.shape[0], dtype=bool)
+                trial_mask[remove_selected + [int(index)]] = False
+                combined = np.sort(np.concatenate([active_x[trial_mask].reshape(-1), chosen_x.reshape(-1)]))
+                if combined.size < 2 or float(np.max(np.diff(combined))) <= max_gap_factor * reference_spacing:
+                    remove_selected.append(int(index))
+                if len(remove_selected) >= selected_count:
+                    break
         if len(remove_selected) < selected_count:
             return active_x, active_labels, None
         remove_local = np.asarray(remove_selected, dtype=np.int64)
@@ -924,6 +1052,16 @@ def refine_training_points(
     refined_x = refined_x[order]
     refined_labels = refined_labels[order]
     refined_spacing = np.diff(refined_x.reshape(-1))
+    _, final_unmatched = mirror_pair_indices(refined_x, center=mirror_center)
+    if mirror_pairs_enabled:
+        selected_pairs, selected_unmatched = mirror_pair_indices(chosen_x, center=mirror_center)
+        removed_pairs, removed_unmatched = mirror_pair_indices(np.asarray(removed_x), center=mirror_center)
+        if len(selected_pairs) * 2 != selected_count or selected_unmatched:
+            raise RuntimeError("paired RAR produced non-mirrored selected points")
+        if strategy == "replace" and (len(removed_pairs) * 2 != len(removed_x) or removed_unmatched):
+            raise RuntimeError("paired RAR produced non-mirrored removed points")
+        if len(final_unmatched) != len(initial_unmatched):
+            raise RuntimeError("paired RAR changed the number of points without mirror partners")
     event = {
         "interval": interval,
         "trigger": trigger,
@@ -931,6 +1069,12 @@ def refine_training_points(
         "added_points": int(chosen_x.shape[0]),
         "replaced_points": int(chosen_x.shape[0]) if strategy == "replace" else 0,
         "removed_x": removed_x,
+        "mirror_candidate_pool": bool(rar_cfg.get("mirror_candidate_pool", False)),
+        "mirror_pairs": mirror_pairs_enabled,
+        "mirror_center": mirror_center,
+        "protected_x": protected_x,
+        "unmatched_points_before": len(initial_unmatched),
+        "unmatched_points_after": len(final_unmatched),
         "strategy": strategy,
         "total_points": int(refined_x.shape[0]),
         "min_spacing": float(np.min(refined_spacing)) if refined_spacing.size else None,

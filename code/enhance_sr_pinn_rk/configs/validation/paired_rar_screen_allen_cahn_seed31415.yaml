@@ -1,0 +1,42 @@
+experiment:
+  name: paired_rar_screen_allen_cahn_seed31415_interval0
+  output_dir: code/enhance_sr_pinn_rk/outputs/validation/paired_rar_screen/allen_cahn_seed31415_interval0
+
+source:
+  config: code/sr_pinn_rk/configs/allen_cahn_q50_n200_seed31415.yaml
+  run_dir: code/sr_pinn_rk/outputs/allen_cahn_q50_n200_seed31415
+  interval: 0
+  training_indices_key: training_indices
+
+symmetry:
+  parity: even
+
+screen:
+  adam_epochs: 1000
+  rar_steps: [300, 600]
+  replacement_points: [12, 8]
+
+enhancement:
+  rar:
+    enabled: true
+    strategy: replace
+    selection: residual
+    removal: low_residual
+    score_mode: all_rms
+    candidate_source: continuous
+    mirror_candidate_pool: true
+    mirror_center: 0.0
+    mirror_pairs: false
+    protect_max_gradient_pair: true
+    x_min: -1.0
+    x_max: 1.0
+    add_points: 8
+    max_points: 200
+    candidate_points: 5000
+    candidate_chunk_size: 128
+    active_chunk_size: 128
+    mean_residual_score_threshold: null
+    min_distance: 1.0e-4
+    selection_min_distance: 1.0e-2
+    # The existing 200/512 random point set already has a 10-grid-spacing gap.
+    max_gap_factor: 10.0

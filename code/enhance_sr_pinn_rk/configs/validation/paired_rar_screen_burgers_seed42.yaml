@@ -1,0 +1,41 @@
+experiment:
+  name: paired_rar_screen_burgers_seed42_interval4
+  output_dir: code/enhance_sr_pinn_rk/outputs/validation/paired_rar_screen/burgers_seed42_interval4
+
+source:
+  config: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_baseline/config.resolved.json
+  run_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_baseline
+  interval: 4
+  training_indices_key: initial_training_indices
+
+symmetry:
+  parity: odd
+
+screen:
+  adam_epochs: 1000
+  rar_steps: [300, 600]
+  replacement_points: [14, 10]
+
+enhancement:
+  rar:
+    enabled: true
+    strategy: replace
+    selection: residual
+    removal: low_residual
+    score_mode: all_rms
+    candidate_source: continuous
+    mirror_candidate_pool: true
+    mirror_center: 0.0
+    mirror_pairs: false
+    protect_max_gradient_pair: true
+    x_min: -1.0
+    x_max: 1.0
+    add_points: 10
+    max_points: 250
+    candidate_points: 5000
+    candidate_chunk_size: 128
+    active_chunk_size: 128
+    mean_residual_score_threshold: null
+    min_distance: 1.0e-4
+    selection_min_distance: 1.0e-2
+    max_gap_factor: 3.0

@@ -90,11 +90,11 @@
 
 ### 阶段 A：单区间对齐验证（先做，约 20–30 分钟）
 
-配置：`code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml`（`interval_count=1`）
+配置：`code/enhance_sr_pinn_rk/configs/validation/burgers_q50_seed42_n250_baseline_all_off.yaml`（`interval_count=1`）
 
 ```bash
 python code/enhance_sr_pinn_rk/src/experiments/run_train.py \
-  --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_baseline_all_off.yaml
+  --config code/enhance_sr_pinn_rk/configs/validation/burgers_q50_seed42_n250_baseline_all_off.yaml
 ```
 
 **判定**：与 A250 的 `t=0.2` 误差对比（A250 = `1.722948163303e-03`，首步 loss = `6288.37158203125`）
@@ -127,7 +127,7 @@ python code/enhance_sr_pinn_rk/src/experiments/run_train.py \
 |---|---|---|
 | `*_unified_baseline.yaml` | 5 | 增强全关，完整 8 区间，seed ∈ {42, 3407, 10086, 7, 2024} |
 | `*_unified_c250.yaml` | 5 | 残差换点，完整 8 区间，同上 seed 一一配对 |
-| `burgers_q50_seed42_n250_baseline_all_off.yaml` | 1 | 单区间对齐验证 |
+| `validation/burgers_q50_seed42_n250_baseline_all_off.yaml` | 1 | 单区间对齐验证 |
 
 全部经校验：点集随 seed 正确变化、增强开关正确、输出目录互不冲突。
 
