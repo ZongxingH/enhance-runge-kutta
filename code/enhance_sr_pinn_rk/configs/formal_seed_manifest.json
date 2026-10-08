@@ -1,0 +1,10 @@
+{
+  "status": "frozen",
+  "purpose": "formal_paired_confirmation",
+  "equation": "viscous_burgers_1d",
+  "seeds": [101, 1009, 5003, 12007, 65537],
+  "methods": ["A_baseline", "B_gradient", "R_random_replace", "C_residual_replace", "D_gradient_plus_rar"],
+  "development_seeds_excluded": [42, 3407, 10086, 7, 2024],
+  "freeze_rule": "Do not replace or select seeds based on formal results; rerun failed jobs with the same seed and config.",
+  "frozen_on": "2026-10-08"
+}

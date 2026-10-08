@@ -27,8 +27,8 @@
 > 现状与待办见 `docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md`；
 > 归因分析见 `docs/04-实验结论/2026-09-23-激波处采样与拟合能力归因.md`。
 >
-> **2026-09-29 梯度增强口径修订**：正式适配改为对完整 `q+1` 维 RK 残差向量施加空间梯度约束，
-> 使用固定权重，不再以历史的单分量梯度配置作为正式入口。开发配置为
+> **2026-10-08 梯度增强配置冻结**：正式适配对完整 `q+1` 维 RK 残差向量施加空间梯度约束，
+> 使用固定权重 `w_G=0.001`，仅在 interval 3 的 Adam 阶段启用。开发配置为
 > `configs/burgers_q50_seed42_n250_unified_gradient_enhanced.yaml`，定义见 `loss_function.md` 第 2 节。
 
 本目录保存增强实验。论文基线 A250 位于：
@@ -75,7 +75,7 @@ python -m unittest discover -s code/enhance_sr_pinn_rk/tests -p 'test_*.py' -v
 机器资源有限，禁止同时启动多个 TensorFlow 训练进程。按以下顺序逐个运行，每条命令完成后再执行下一条：
 
 ```bash
-python code/common_tf/src/experiments/run_enhanced_sr_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_unified_gradient_enhanced.yaml
+python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_unified_gradient_enhanced.yaml
 
 python code/enhance_sr_pinn_rk/src/experiments/run_train.py --config code/enhance_sr_pinn_rk/configs/burgers_q50_seed42_n250_random_replace.yaml
 

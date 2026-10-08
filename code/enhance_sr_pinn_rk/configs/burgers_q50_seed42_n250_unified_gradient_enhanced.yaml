@@ -1,6 +1,6 @@
-# 标准残差梯度增强开发配置。
-# 与 unified_baseline 的唯一方法差异：对完整 q+1 维 RK 残差向量增加空间梯度损失。
-# 当前只在 Adam 使用；是否进入 L-BFGS 由 interval 4 消融决定。
+# 冻结的标准残差梯度增强开发配置。
+# 与 unified_baseline 的唯一方法差异：仅在 interval 3（t=0.4 -> 0.5）的
+# Adam 阶段对完整 q+1 维 RK 残差向量增加空间梯度损失。
 experiment:
   name: burgers_q50_seed42_n250_unified_gradient_enhanced
   output_dir: code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_gradient_enhanced
@@ -34,6 +34,7 @@ model:
 enhancement:
   gradient:
     enabled: true
+    enabled_intervals: [3]
     method: finite_difference
     epsilon: 1.0e-3
     target: all_residuals

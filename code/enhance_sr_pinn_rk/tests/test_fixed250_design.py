@@ -108,10 +108,12 @@ class Fixed250DesignTest(unittest.TestCase):
         self.assertFalse(enhanced["enhancement"]["rar"]["enabled"])
         gradient = enhanced["enhancement"]["gradient"]
         self.assertTrue(gradient["enabled"])
+        self.assertEqual(gradient["enabled_intervals"], [3])
         self.assertEqual(gradient["target"], "all_residuals")
         self.assertEqual(gradient["weighting"], "none")
         self.assertEqual(gradient["normalize"], "none")
         self.assertEqual(gradient["weight"], 0.001)
+        self.assertFalse(gradient["apply_to_lbfgs"])
 
     def test_mirror_pair_detection_preserves_unmatched_initial_points(self) -> None:
         values = np.array([[-1.0], [-0.5], [-0.2], [0.2], [0.5], [0.8], [1.0]])
