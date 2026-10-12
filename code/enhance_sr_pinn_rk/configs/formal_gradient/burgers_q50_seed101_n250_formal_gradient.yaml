@@ -1,0 +1,13 @@
+experiment: {name: burgers_q50_seed101_n250_formal_gradient, output_dir: code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed101_n250_formal_gradient, seed: 101}
+equation: {name: viscous_burgers_1d}
+train: {start_time: 0.1, delta_t: 0.1, interval_count: 8, n_spatial_points: 250, reference: {path: code/common_tf/data/references/burgers_shock.mat, x_key: x, t_key: t, u_key: usol}}
+model: {in_dim: 1, out_dim: 51, hidden_dim: 50, hidden_layers: 3, activation: tanh, output_bias: false, dtype: float32, seed: 101, rk_stages: 50}
+enhancement:
+  gradient: {enabled: true, enabled_intervals: [3], method: finite_difference, epsilon: 1.0e-3, target: all_residuals, weighting: none, normalize: none, weight: 0.001, microbatch_size: 25, apply_to_lbfgs: false}
+  rar: {enabled: false}
+optimizer:
+  lr: 0.001
+  initial_interval: {adam_epochs: 1000, adam: {loss_threshold: null}, lbfgs: {enabled: true, max_iter: 1700, max_eval: 5000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}}
+  later_intervals: {adam_epochs: 1000, adam: {loss_threshold: null}, lbfgs: {enabled: true, max_iter: 350, max_eval: 2000, ftol: 1.0e-12, gtol: 1.0e-8, maxcor: 50}}
+logging: {adam_log_every: 100, lbfgs_log_every: 50}
+resources: {memory_soft_limit_mb: 12000, checkpoint_every_adam: 100, checkpoint_every_lbfgs: 50, resume: true}

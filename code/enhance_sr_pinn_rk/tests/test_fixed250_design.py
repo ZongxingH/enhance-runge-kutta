@@ -178,5 +178,102 @@ class PairedRarScreenConfigTest(unittest.TestCase):
         self.assertEqual(rar["add_points"], 10)
         self.assertEqual(rar["max_points"], 250)
 
+
+class FormalGradientPanelTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "formal_gradient"
+        cls.seeds = (101, 1009, 5003, 12007, 65537)
+
+    def test_formal_panel_has_paired_baseline_and_gradient_configs(self) -> None:
+        baseline_template = load_yaml(
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "burgers_q50_seed42_n250_unified_baseline.yaml"
+        )
+        for seed in self.seeds:
+            baseline = load_yaml(self.config_dir / f"burgers_q50_seed{seed}_n250_formal_baseline.yaml")
+            gradient = load_yaml(self.config_dir / f"burgers_q50_seed{seed}_n250_formal_gradient.yaml")
+            with self.subTest(seed=seed):
+                self.assertEqual(baseline["experiment"]["seed"], seed)
+                self.assertEqual(baseline["model"]["seed"], seed)
+                self.assertEqual(gradient["experiment"]["seed"], seed)
+                self.assertEqual(gradient["model"]["seed"], seed)
+                self.assertEqual(baseline["train"], baseline_template["train"])
+                self.assertEqual(baseline["model"], {**baseline_template["model"], "seed": seed})
+                self.assertEqual(baseline["optimizer"], baseline_template["optimizer"])
+                self.assertFalse(baseline["enhancement"]["gradient"]["enabled"])
+                self.assertFalse(baseline["enhancement"]["rar"]["enabled"])
+                self.assertTrue(gradient["enhancement"]["gradient"]["enabled"])
+                self.assertEqual(gradient["enhancement"]["gradient"]["enabled_intervals"], [3])
+                self.assertFalse(gradient["enhancement"]["rar"]["enabled"])
+
+                baseline_without_identity = deepcopy(baseline)
+                gradient_without_identity = deepcopy(gradient)
+                baseline_without_identity.pop("experiment")
+                gradient_without_identity.pop("experiment")
+                baseline_without_identity["model"].pop("seed")
+                gradient_without_identity["model"].pop("seed")
+                self.assertEqual(
+                    baseline_without_identity["train"], gradient_without_identity["train"]
+                )
+                self.assertEqual(
+                    baseline_without_identity["model"], gradient_without_identity["model"]
+                )
+                self.assertEqual(
+                    baseline_without_identity["optimizer"], gradient_without_identity["optimizer"]
+                )
+
+
+class FormalRarPanelTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.formal_gradient_dir = (
+            REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "formal_gradient"
+        )
+        cls.config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "formal_rar"
+        cls.seeds = (101, 1009, 5003, 12007, 65537)
+
+    def test_formal_random_and_residual_replace_configs(self) -> None:
+        for seed in self.seeds:
+            baseline = load_yaml(
+                self.formal_gradient_dir / f"burgers_q50_seed{seed}_n250_formal_baseline.yaml"
+            )
+            random = load_yaml(
+                self.config_dir / f"burgers_q50_seed{seed}_n250_formal_random_replace.yaml"
+            )
+            residual = load_yaml(
+                self.config_dir / f"burgers_q50_seed{seed}_n250_formal_residual_replace.yaml"
+            )
+            with self.subTest(seed=seed):
+                for config in (random, residual):
+                    self.assertEqual(config["experiment"]["seed"], seed)
+                    self.assertEqual(config["model"], baseline["model"])
+                    self.assertEqual(config["train"], baseline["train"])
+                    self.assertEqual(config["optimizer"], baseline["optimizer"])
+                    self.assertFalse(config["enhancement"]["gradient"]["enabled"])
+                    rar = config["enhancement"]["rar"]
+                    self.assertEqual(rar["strategy"], "replace")
+                    self.assertEqual(rar["update_adam_steps"], [300, 600])
+                    self.assertEqual(rar["add_points_by_trigger"], {"adam_step_300": 15})
+                    self.assertEqual(rar["add_points"], 10)
+                    self.assertEqual(rar["max_points"], 250)
+                    self.assertTrue(rar["reset_each_interval"])
+
+                self.assertEqual(random["enhancement"]["rar"]["selection"], "random")
+                self.assertEqual(random["enhancement"]["rar"]["removal"], "random")
+                self.assertEqual(residual["enhancement"]["rar"]["selection"], "residual")
+                self.assertEqual(residual["enhancement"]["rar"]["removal"], "low_residual")
+
+                random_rar = deepcopy(random["enhancement"]["rar"])
+                residual_rar = deepcopy(residual["enhancement"]["rar"])
+                random_rar.pop("selection")
+                random_rar.pop("removal")
+                residual_rar.pop("selection")
+                residual_rar.pop("removal")
+                self.assertEqual(random_rar, residual_rar)
+
 if __name__ == "__main__":
     unittest.main()
