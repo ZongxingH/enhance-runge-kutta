@@ -12,7 +12,7 @@ EXPERIMENT_ROOT = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "src" / "experimen
 if str(EXPERIMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(EXPERIMENT_ROOT))
 
-from compare_interval_initial_condition import phase_correction_shift, zero_crossing
+from compare_interval_initial_condition import phase_correction_shift, resolve_output_dir, zero_crossing
 
 
 class PhaseCorrectionTest(unittest.TestCase):
@@ -32,6 +32,24 @@ class PhaseCorrectionTest(unittest.TestCase):
         x = np.linspace(-1.0, 1.0, 17)
         with self.assertRaises(ValueError):
             phase_correction_shift(x, np.ones_like(x), x)
+
+    def test_output_root_appends_run_and_interval(self) -> None:
+        root = Path("/tmp/initial-condition-results").resolve()
+        seed42 = Path("/tmp/burgers_q50_seed42_n250_unified_baseline")
+        seed7 = Path("/tmp/burgers_q50_seed7_n250_unified_baseline")
+
+        output42 = resolve_output_dir(root, seed42, 4)
+        output7 = resolve_output_dir(root, seed7, 4)
+
+        self.assertEqual(
+            output42,
+            root / "burgers_q50_seed42_n250_unified_baseline" / "interval_04",
+        )
+        self.assertEqual(
+            output7,
+            root / "burgers_q50_seed7_n250_unified_baseline" / "interval_04",
+        )
+        self.assertNotEqual(output42, output7)
 
 
 if __name__ == "__main__":

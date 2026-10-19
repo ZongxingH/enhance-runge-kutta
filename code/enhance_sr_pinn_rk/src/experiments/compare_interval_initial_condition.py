@@ -49,6 +49,15 @@ def relative_l2(prediction: np.ndarray, reference: np.ndarray) -> float:
     return float(np.linalg.norm(prediction - reference) / np.linalg.norm(reference))
 
 
+def resolve_output_dir(output_root: Path | None, run_dir: Path, interval: int) -> Path:
+    root = (
+        output_root.resolve()
+        if output_root is not None
+        else REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "outputs" / "validation" / "initial_condition"
+    )
+    return root / run_dir.name / f"interval_{interval:02d}"
+
+
 def zero_crossing(x: np.ndarray, values: np.ndarray) -> float:
     changes = np.flatnonzero(np.signbit(values[:-1]) != np.signbit(values[1:]))
     if changes.size == 0:
@@ -424,7 +433,11 @@ def main() -> None:
         default="inherited",
         help="Use interval checkpoint weights, fresh configured-seed weights, or both",
     )
-    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Parent directory; run name and interval are appended automatically",
+    )
     parser.add_argument("--adam-epochs", type=int, help="Override for smoke tests; omit for original schedule")
     parser.add_argument("--lbfgs-max-iter", type=int, help="Override for smoke tests; omit for original schedule")
     parser.add_argument("--dry-run", action="store_true")
@@ -434,18 +447,7 @@ def main() -> None:
 
     run_dir = args.run_dir.resolve()
     config = load_yaml(run_dir / "config.resolved.json")
-    output_dir = (
-        args.output_dir.resolve()
-        if args.output_dir is not None
-        else REPO_ROOT
-        / "code"
-        / "enhance_sr_pinn_rk"
-        / "outputs"
-        / "validation"
-        / "initial_condition"
-        / run_dir.name
-        / f"interval_{args.interval:02d}"
-    )
+    output_dir = resolve_output_dir(args.output_dir, run_dir, args.interval)
     if args.initial_source == "both":
         sources = ("teacher", "exact")
     elif args.initial_source == "all":
