@@ -30,14 +30,15 @@ class Fixed250DesignTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
+        archive_dir = config_dir / "archive" / "original-direction-2026-10"
         cls.baseline = load_yaml(REPO_ROOT / "code" / "sr_pinn_rk" / "configs" / "burgers_q50_seed42_n250.yaml")
         cls.configs = {
-            "B": load_yaml(config_dir / "burgers_q50_seed42_n250_gradient_final.yaml"),
-            "R": load_yaml(config_dir / "burgers_q50_seed42_n250_random_replace.yaml"),
-            "C": load_yaml(config_dir / "burgers_q50_seed42_n250_rar_replace.yaml"),
-            "C50": load_yaml(config_dir / "burgers_q50_seed42_n250_rar_replace50.yaml"),
-            "C800": load_yaml(config_dir / "burgers_q50_seed42_n250_rar_replace_500_800.yaml"),
-            "D": load_yaml(config_dir / "burgers_q50_seed42_n250_gfinal_rar_replace.yaml"),
+            "B": load_yaml(archive_dir / "burgers_q50_seed42_n250_gradient_final.yaml"),
+            "R": load_yaml(archive_dir / "burgers_q50_seed42_n250_random_replace.yaml"),
+            "C": load_yaml(archive_dir / "burgers_q50_seed42_n250_rar_replace.yaml"),
+            "C50": load_yaml(archive_dir / "burgers_q50_seed42_n250_rar_replace50.yaml"),
+            "C800": load_yaml(archive_dir / "burgers_q50_seed42_n250_rar_replace_500_800.yaml"),
+            "D": load_yaml(archive_dir / "burgers_q50_seed42_n250_gfinal_rar_replace.yaml"),
         }
 
     def test_all_groups_keep_paper_baseline_budget_and_model(self) -> None:
@@ -101,7 +102,13 @@ class Fixed250DesignTest(unittest.TestCase):
     def test_standard_gradient_enhancement_matches_unified_baseline(self) -> None:
         config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
         enhanced = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_gradient_enhanced.yaml")
-        baseline = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_baseline.yaml")
+        baseline = load_yaml(
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "burgers_q50_seed42_n250_unified_baseline.yaml"
+        )
         self.assertEqual(enhanced["train"], baseline["train"])
         self.assertEqual(enhanced["model"], baseline["model"])
         self.assertEqual(enhanced["optimizer"], baseline["optimizer"])
@@ -147,7 +154,14 @@ class Fixed250DesignTest(unittest.TestCase):
 
 class PairedRarScreenConfigTest(unittest.TestCase):
     def test_screen_configs_keep_original_random_point_budgets(self) -> None:
-        config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "validation"
+        config_dir = (
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "archive"
+            / "original-direction-2026-10"
+        )
         cases = (
             ("paired_rar_screen_burgers_seed42.yaml", 250, [14, 10], "odd"),
             ("paired_rar_screen_allen_cahn_seed31415.yaml", 200, [12, 8], "even"),
@@ -164,9 +178,22 @@ class PairedRarScreenConfigTest(unittest.TestCase):
                 self.assertEqual(config["symmetry"]["parity"], parity)
 
     def test_full_burgers_paired_rar_keeps_formal_budget(self) -> None:
-        config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
+        config_dir = (
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "archive"
+            / "original-direction-2026-10"
+        )
         paired = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_paired_rar.yaml")
-        baseline = load_yaml(config_dir / "burgers_q50_seed42_n250_unified_baseline.yaml")
+        baseline = load_yaml(
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "burgers_q50_seed42_n250_unified_baseline.yaml"
+        )
         self.assertEqual(paired["train"], baseline["train"])
         self.assertEqual(paired["model"], baseline["model"])
         self.assertEqual(paired["optimizer"], baseline["optimizer"])
@@ -233,7 +260,15 @@ class FormalRarPanelTest(unittest.TestCase):
         cls.formal_gradient_dir = (
             REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "formal_gradient"
         )
-        cls.config_dir = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs" / "formal_rar"
+        cls.config_dir = (
+            REPO_ROOT
+            / "code"
+            / "enhance_sr_pinn_rk"
+            / "configs"
+            / "archive"
+            / "original-direction-2026-10"
+            / "formal_rar"
+        )
         cls.seeds = (101, 1009, 5003, 12007, 65537)
 
     def test_formal_random_and_residual_replace_configs(self) -> None:

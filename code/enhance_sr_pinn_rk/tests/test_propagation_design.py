@@ -21,10 +21,14 @@ from src.experiments.run_enhanced_sr_train import (
 
 
 CONFIG_DIR = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "configs"
+ARCHIVE_CONFIG_DIR = CONFIG_DIR / "archive" / "original-direction-2026-10"
 
 
 def load_config(name: str) -> dict:
-    return yaml.safe_load((CONFIG_DIR / name).read_text(encoding="utf-8"))
+    path = CONFIG_DIR / name
+    if not path.exists():
+        path = ARCHIVE_CONFIG_DIR / name
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
 def without_experiment(config: dict) -> dict:

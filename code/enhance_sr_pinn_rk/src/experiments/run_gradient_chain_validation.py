@@ -164,6 +164,7 @@ def run_arm(
     microbatch_size: int,
     apply_to_lbfgs: bool,
     adam_epochs_override: int | None,
+    start_interval_adam_epochs_override: int | None,
     lbfgs_max_iter_override: int | None,
     memory_soft_limit_mb: float | None,
     output_dir: Path,
@@ -213,7 +214,16 @@ def run_arm(
     configured_lbfgs = int((later_cfg.get("lbfgs") or {}).get("max_iter", 0))
     adam_epochs = configured_adam if adam_epochs_override is None else int(adam_epochs_override)
     lbfgs_max_iter = configured_lbfgs if lbfgs_max_iter_override is None else int(lbfgs_max_iter_override)
-    full_schedule = adam_epochs == configured_adam and lbfgs_max_iter == configured_lbfgs
+    first_interval_adam_epochs = (
+        adam_epochs
+        if start_interval_adam_epochs_override is None
+        else int(start_interval_adam_epochs_override)
+    )
+    full_schedule = (
+        adam_epochs == configured_adam
+        and first_interval_adam_epochs == configured_adam
+        and lbfgs_max_iter == configured_lbfgs
+    )
 
     print("=" * 96)
     print(
@@ -221,7 +231,11 @@ def run_arm(
         f"{start_interval + interval_count - 1}, weight={gradient_weight:g}, "
         f"apply_to_lbfgs={apply_to_lbfgs}"
     )
-    print(f"checkpoint_match={checkpoint_match:.3e}, schedule=Adam {adam_epochs} + L-BFGS {lbfgs_max_iter}")
+    print(
+        f"checkpoint_match={checkpoint_match:.3e}, "
+        f"schedule=start Adam {first_interval_adam_epochs}, later Adam {adam_epochs} "
+        f"+ L-BFGS {lbfgs_max_iter}"
+    )
     print("=" * 96)
 
     if dry_run:
@@ -233,6 +247,7 @@ def run_arm(
             "interval_count": interval_count,
             "checkpoint_match_max_abs": checkpoint_match,
             "adam_epochs": adam_epochs,
+            "start_interval_adam_epochs": first_interval_adam_epochs,
             "lbfgs_max_iter": lbfgs_max_iter,
         }
 
@@ -270,8 +285,9 @@ def run_arm(
         if hasattr(adam, "build"):
             adam.build(model.trainable_variables)
 
+        interval_adam_epochs = first_interval_adam_epochs if offset == 0 else adam_epochs
         last_terms = None
-        for step in range(adam_epochs):
+        for step in range(interval_adam_epochs):
             if gradient_enabled and microbatch_size > 0:
                 terms, gradients = adam_gradients_with_microbatch(
                     model, problem.name, batch, enhancement, microbatch_size
@@ -283,9 +299,9 @@ def run_arm(
             adam.apply_gradients(zip(gradients, model.trainable_variables))
             last_terms = terms
             completed = step + 1
-            if completed == 1 or completed % 100 == 0 or completed == adam_epochs:
+            if completed == 1 or completed % 100 == 0 or completed == interval_adam_epochs:
                 print(
-                    f"interval={interval} Adam {completed}/{adam_epochs} "
+                    f"interval={interval} Adam {completed}/{interval_adam_epochs} "
                     f"loss={float(terms['loss'].numpy()):.6e} "
                     f"sse_g_loss={float(terms['sse_g_loss'].numpy()):.6e}"
                 )
@@ -330,6 +346,7 @@ def run_arm(
             "input_time": float(config["train"]["start_time"]) + interval * float(config["train"]["delta_t"]),
             "output_time": float(config["train"]["start_time"]) + (interval + 1) * float(config["train"]["delta_t"]),
             "gradient_enabled": gradient_enabled,
+            "adam_epochs": interval_adam_epochs,
             "metrics": metrics,
             "original_metrics": original_metrics,
             "baseline_reproduction_max_abs": reproduction_max_abs if arm == "baseline" else None,
@@ -366,6 +383,7 @@ def run_arm(
         "apply_to_lbfgs": apply_to_lbfgs,
         "checkpoint_match_max_abs": checkpoint_match,
         "adam_epochs": adam_epochs,
+        "start_interval_adam_epochs": first_interval_adam_epochs,
         "lbfgs_max_iter": lbfgs_max_iter,
         "full_original_schedule": full_schedule,
         "intervals": interval_results,
@@ -388,6 +406,11 @@ def main() -> None:
     parser.add_argument("--microbatch-size", type=int, default=25)
     parser.add_argument("--apply-to-lbfgs", action="store_true")
     parser.add_argument("--adam-epochs", type=int)
+    parser.add_argument(
+        "--start-interval-adam-epochs",
+        type=int,
+        help="Override Adam epochs only for the first interval in the chain",
+    )
     parser.add_argument("--lbfgs-max-iter", type=int)
     parser.add_argument("--memory-soft-limit-mb", type=float, default=12000.0)
     parser.add_argument("--output-dir", type=Path)
@@ -400,6 +423,8 @@ def main() -> None:
         raise ValueError("start-interval must be positive because validation loads the preceding checkpoint")
     if args.interval_count <= 0:
         raise ValueError("interval-count must be positive")
+    if args.start_interval_adam_epochs is not None and args.start_interval_adam_epochs <= 0:
+        raise ValueError("start-interval-adam-epochs must be positive")
     if args.gradient_weight <= 0.0 or args.gradient_epsilon <= 0.0 or args.microbatch_size <= 0:
         raise ValueError("gradient weight, epsilon, and microbatch size must be positive")
     if args.memory_soft_limit_mb is not None and args.memory_soft_limit_mb <= 0.0:
@@ -435,6 +460,7 @@ def main() -> None:
             microbatch_size=args.microbatch_size,
             apply_to_lbfgs=args.apply_to_lbfgs,
             adam_epochs_override=args.adam_epochs,
+            start_interval_adam_epochs_override=args.start_interval_adam_epochs,
             lbfgs_max_iter_override=args.lbfgs_max_iter,
             memory_soft_limit_mb=args.memory_soft_limit_mb,
             output_dir=output_dir,

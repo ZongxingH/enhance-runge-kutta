@@ -84,18 +84,14 @@ class N250SeedStudyDesignTest(unittest.TestCase):
                             self.baseline["optimizer"][phase]["lbfgs"][key],
                         )
 
-    def test_output_dirs_are_unique_and_unused(self) -> None:
-        """不得覆盖 A250 或已完成的 n200 结果。"""
+    def test_output_dirs_are_unique(self) -> None:
+        """各 seed 输出目录必须唯一；目录可以因正式实验已经完成而存在。"""
         seen: set[str] = set()
         for seed, config in self.variants.items():
             output_dir = config["experiment"]["output_dir"]
             with self.subTest(seed=seed):
                 self.assertNotIn(output_dir, seen)
                 seen.add(output_dir)
-                self.assertFalse(
-                    (REPO_ROOT / output_dir).exists(),
-                    f"{output_dir} 已存在，不得覆盖",
-                )
 
     def test_point_sets_are_independent_across_the_new_seeds(self) -> None:
         """新 seed 的训练点集应彼此不同，才能提供独立的方差估计。"""

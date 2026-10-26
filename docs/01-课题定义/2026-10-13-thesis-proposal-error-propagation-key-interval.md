@@ -225,12 +225,14 @@ L_theta,n ≈ ||Phi_n(u_n,theta_n+epsilon*v)-Phi_n(u_n,theta_n)|| / epsilon.
 
 1. 已完成 SR-PINN-RK 统一训练器和 Burgers 基线复现。
 2. 已完成多随机种子误差分布分析，发现联合 seed 的显著敏感性。
-3. 已完成 teacher、phase-corrected、exact 和 exact+reinitialized 的主要机制实验。
+3. 已完成 teacher、phase-corrected、exact 及 inherited/reinitialized 的完整状态×参数二因素实验。
 4. 已实现完整 `q+1` 维残差梯度增强、有限差分、microbatch 和区间门控。
 5. 已完成 5 个独立确认 seed 的 Burgers 基线/梯度配对实验，主要指标方向为 5/5 改善。
 6. 已完成同 checkpoint 复核，排除干预前数值路径分叉对正式结论的影响。
 7. 已具备区域误差、相位指标、资源统计和配对 bootstrap 分析工具。
 8. 已保存各时间区间 checkpoint，可直接开展单区间机制实验和后续分叉传播。
+9. 已完成 Early、Key、Late 正式五 seed 同-checkpoint时机对照，Key 在主要长期指标上均5/5优于另外两个时机。
+10. 已完成3个确认seed的等计算量对照；关键区间增加基础Adam预算稳定优于梯度增强，说明梯度方法不具等成本精度优势。
 
 
 ## 5.3. 解决办法
@@ -250,10 +252,9 @@ L_theta,n ≈ ||Phi_n(u_n,theta_n+epsilon*v)-Phi_n(u_n,theta_n)|| / epsilon.
 
 1. 第一阶段：完成国内外文献调研，梳理 PINN-RK、SR-PINN-RK、梯度增强 PINN、自回归误差传播和 PINN 误差分析的研究现状。
 2. 第二阶段：完成 SR-PINN-RK 基线复现、多随机种子分析和统一实验平台建设。
-3. 第三阶段：完成 teacher 状态、相位、参数继承的受控机制实验，补全状态×参数 `2×2` 因子。
-4. 第四阶段：建立关键区间指标，完成 Early/Key/Late、单区间/连续区间和等计算量实验。
+3. 第三阶段：完成 teacher 状态、相位、参数继承的受控机制实验，补全状态×参数 `2×2` 因子。（已完成）
+4. 第四阶段：建立关键区间指标，完成 Early/Key/Late、单区间/连续区间和等计算量实验。（时机与连续区间已完成；无参考解指标和等计算量待完成）
 5. 第五阶段：完成状态/参数扰动、经验局部敏感性估计和逐区间误差递推分析，为关键区间方法提供理论解释。
 6. 第六阶段：完成 Burgers 正式统计、Allen-Cahn 跨 PDE 验证、热方程负对照和传统数值方法参照。
 7. 第七阶段：整理实验结果和局部理论分析，完成论文撰写、修改与定稿。
 8. 第八阶段：完成答辩材料、代码与实验产物归档。
-

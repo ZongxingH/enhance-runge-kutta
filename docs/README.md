@@ -1,6 +1,6 @@
 # docs 目录索引
 
-**最后更新**：2026-09-25
+**最后更新**：2026-10-24
 **文档总数**：34 份（本目录）+ 7 份代码目录内文档
 
 本目录是项目的**唯一文档入口**。所有研究性文档、状态追踪、参考资料均已归类于此，**项目根目录不再保留任何文档**。
@@ -34,10 +34,9 @@ docs/
 
 | 文档 | 状态 | 说明 |
 |---|---|---|
-| `docs/01-课题定义/2026-10-13-thesis-proposal-error-propagation-key-interval.md` | ✅ | **当前开题报告**。研究主线为 SR-PINN-RK 误差传播机制、局部稳定性分析、关键区间识别与梯度增强 |
+| `docs/01-课题定义/2026-10-13-thesis-proposal-error-propagation-key-interval.md` | ✅ | **当前开题报告**。研究主线为 SR-PINN-RK 误差传播机制、关键区间梯度增强与局部理论分析 |
 | `docs/01-课题定义/2026-10-13-两个研究方向对比与选题建议.md` | ✅ | **导师沟通稿**。按原开题格式分别整理原方向与新方向，并比较实用价值、创新性、证据基础、成本和风险 |
 | `docs/01-课题定义/2026-10-13-神经网络PDE领域对标评估.md` | ✅ | 当前神经网络 PDE 研究版图下的课题定位、前沿性与补强建议 |
-| `docs/01-课题定义/2026-10-13-论文价值创新与前沿性评估.md` | 📌 | 方向调整前的论文价值与创新初评，详细领域对标以同日“神经网络PDE领域对标评估”为准 |
 
 立项时的原始开题报告见 `docs/08-参考资料/open-原始开题报告.md`，保留不变备查。
 
@@ -49,13 +48,6 @@ docs/
 |---|---|---|
 | `docs/02-实验方案/2026-10-13-新开题方向后续实验执行计划.md` | ✅ | **新方向当前执行计划**：传播机制补全、关键区间时机、等计算量、局部理论和跨 PDE；替代旧 RAR 主线计划 |
 | `docs/02-实验方案/2026-09-29-残差梯度增强分步验证方案.md` | ✅ | **当前梯度增强验证入口**：数值测试、资源冒烟、`t=0.4→0.6` 两区间链式因果验证、优化阶段/权重门控及逐步命令 |
-| `docs/02-实验方案/2026-09-25-成对RAR低成本跨方程验证方案.md` | ✅ | **成对 RAR 低成本验证**：保留不对称初始点，仅使用恒定点数 Replace。Burgers 成对 Replace 完整实验为负；后续采点实验继续保持固定预算 |
-| `docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md` | ✅ | **跑过什么、接下来跑什么**：10 条统一训练器实验清单（46.9 h）、6 条旧训练器实验、7 项已删除实验；seed42 只作开发结果，改进RAR 确认性 5 对需 6 条新训练（约 36 h）；梯度增强结论待重新分析 |
-| `docs/02-实验方案/2026-09-19-next-experiment-plan-revised.md` | ✅ | **当前实验方案**。阶段 0–4、门控规则、资源估算、负结果路线 |
-| `docs/02-实验方案/2026-09-18-reproduction-protocol.md` | ✅ | 复现方案：L1/L2/L3 目标定义、前置核查、归因诊断 |
-| `docs/02-实验方案/2026-09-14-next-experiment-plan.md` | ⚠️ | E1–E6 门槛方案，单 seed 判定已废止 |
-| `docs/02-实验方案/2026-09-04-final-implementation-roadmap.md` | ⚠️ | 实施路线，单 seed 的 Gradient/RAR 贡献判定已失效 |
-| `docs/02-实验方案/2026-09-08-propagation-error-mitigation-plan.md` | ⚠️ | 历史传播导向方案；传播出口加权可作消融参考，梯度定义和执行顺序均已替代 |
 
 ---
 
@@ -65,8 +57,6 @@ docs/
 |---|---|---|
 | `docs/03-方法与实现/2026-09-19-unified-trainer-audit.md` | ✅ | **统一训练器审计**：两个训练器数学等价但浮点数值不等价（loss 相对差 1.55e-07），17 项逐条核对，训练器统一决策依据 |
 | `docs/03-方法与实现/2026-09-29-gpinn梯度增强与sr-pinn-rk损失适配方案.md` | ✅ | 当前梯度增强正式定义：完整 RK 残差向量的空间梯度、固定权重、有限差分工程适配与验证门槛 |
-| `docs/03-方法与实现/2026-09-03-complete-gradient-rar-sr-pinn-rk-plan.md` | ⚠️ | 历史研究方案。残差与 frozen teacher 实现细节可参考，梯度分支命名和实验设计已被 2026-09-29 文档替代 |
-| `docs/03-方法与实现/2026-09-03-n250-baseline-implementation-plan.md` | ⚠️ | n250 基线实施方案。配置继承、采样实现等技术细节有效，复现结论已失效 |
 
 代码内的形式化定义见 `code/enhance_sr_pinn_rk/loss_function.md`（✅ 有效）。
 
@@ -76,14 +66,17 @@ docs/
 
 | 文档 | 状态 | 说明 |
 |---|---|---|
-| `docs/04-实验结论/2026-10-08-残差梯度增强阶段总结与开题对齐.md` | ✅ | **当前阶段总结与开题对齐**：汇总完整8区间残差梯度开发结果、根因结论、正式配对前边界和开题修订项 |
-| `docs/04-实验结论/2026-10-08-实验结果索引与论文证据矩阵.md` | ✅ | **论文证据索引**：按实验目的、产物路径、seed状态和证据等级索引基线、RAR、teacher干预和残差梯度结果 |
+| `docs/04-实验结论/2026-10-24-Early-Key-Late正式五seed关键时机结论.md` | ✅ | **正式关键时机结论**：Key相对Early/Late的AUC、终点、相位和激波区均5/5更优 |
+| `docs/04-实验结论/2026-10-25-等计算量基础损失对照结论.md` | ✅ | **等成本边界结论**：A-time在5/5改善原基线、4/5优于Key，梯度方法不具稳定等成本优势 |
+| `docs/04-实验结论/2026-10-26-无参考解关键区间指标结论.md` | ✅ | **关键区间判据**：仅用teacher状态，冻结阈值在10/10 seed选择interval 3 |
+| `docs/04-实验结论/2026-10-19-teacher状态与参数起点二因素实验结论.md` | ✅ | **完整传播机制因子**：teacher状态是直接通道，参数继承/重置作用具有条件性交互 |
+| `docs/04-实验结论/2026-10-12-残差梯度增强正式五seed配对与同checkpoint复核.md` | ✅ | **正式方法结论**：关键候选在5个确认seed稳定改善，并报告约42%时间成本 |
+| `docs/04-实验结论/2026-10-08-实验结果索引与论文证据矩阵.md` | ✅ | **论文证据索引**：已更新至2026-10-24，覆盖基线、传播机制、梯度方法与关键时机 |
+| `docs/04-实验结论/2026-10-08-残差梯度增强阶段总结与开题对齐.md` | 📌 | seed42开发阶段历史总结；正式结论以后续五seed文档为准 |
 | `docs/04-实验结论/2026-09-29-t05后退化根因验证结论.md` | ✅ | **当前根因结论**：teacher 状态误差、激波相位漂移、参数继承路径和 loss/真实误差脱钩；补充 interval 3–4 残差梯度干预、连续启用边界及权重选择证据 |
 | `docs/04-实验结论/2026-09-25-t05后误差增长过程结论与验证方案.md` | ✅ | **`t=0.5` 后误差增长过程结论**：高误差 seed 以激波位置漂移为主；区分基线的相位传播与 RAR 的中段翻转；给出与当前 checkpoint、teacher、RAR 事件回放完全对齐的 exact/teacher 单区间验证命令 |
-| `docs/04-实验结论/2026-09-23-激波处采样与拟合能力归因.md` | ✅ | **误差增长诊断**：激波真实宽度 0.011–0.014，256 点网格上只落 1.4–1.8 个采样点；按逐 seed 等权的 SSE 口径，后段约 75–76% 的误差能量位于激波层；当前 seed42 的 RAR 把激波核采样缺口缩小 70–77%，但未获得全时段一致收益；表达能力、优化预算、损失结构与采样的主导关系仍未完成归因 |
 | `docs/04-实验结论/2026-09-22-stage1.1-unified-baseline-5seed.md` | ✅ | **阶段 1.1 结果**：统一训练器基线 5 seed（均值 2.70e-2、CV 1.44、极差 19.79x），即正式统计基线；训练器差异的性质分析 |
 | `docs/04-实验结论/2026-09-20-stage1a-alignment-verification.md` | ✅ | **阶段 1A 对齐验证结论**：训练器等价性（首步 loss 相对差 1.55e-07）、实测误差放大率约 10⁵、验证门槛修正 |
-| `docs/04-实验结论/2026-09-16-c-final-r20-result-comparison.md` | ⚠️ | C-final-R20 结果对比。**第 5 节 RAR 选点漂移机制观测仍有效**，以 A250 为唯一锚点的对比结论已失效 |
 
 多 seed 实验的执行记录见 `code/sr_pinn_rk/SEED_STUDY.md`（✅ 有效）。
 
@@ -98,18 +91,12 @@ docs/
 | `docs/05-方法学核查/2026-09-19-seed-experiment-conclusions.md` | ✅ | **seed 实验结论**：当前设置的联合随机种子敏感性（CV=1.48、极差 20.5 倍）；seed 同时改变权重初始化和训练点抽样，二者贡献待受控拆分 |
 | `docs/05-方法学核查/2026-09-18-paper-seed-and-sampling-audit.md` | ✅ | 三篇论文的随机种子与取点方式核查。四类工作均未报告 seed，gPINN 是唯一给出误差棒的 |
 | `docs/05-方法学核查/2026-09-10-wei-paper-reference-grid-audit.md` | 📌 | 韦昌论文参考网格与采样设置核对 |
-| `docs/05-方法学核查/2026-09-08-original-gpinn-rar-problem-analysis.md` | 📌 | gPINN / RAR 原论文边界梳理与迁移差异 |
-| `docs/05-方法学核查/2026-09-03-gradient-rar-sr-pinn-rk-implementation-audit.md` | 📌 | 系统性实现审查，识别 13 类问题。所指问题多已修复，但审查是后续所有修正的起点 |
 
 ---
 
 ## 06-汇报材料
 
-| 文档 | 状态 | 说明 |
-|---|---|---|
-| `docs/06-汇报材料/2026-09-22-stage1.1-conclusions-and-briefing.md` | ✅ | **阶段 1.1 结论与汇报要点**：实验说明了什么、结论、对开题报告的影响、向导师汇报的口径与请示问题 |
-| `docs/06-汇报材料/2026-09-18-progress-report-for-advisor.md` | ✅ | 导师汇报精简版（进度/已完成/问题/计划） |
-| `docs/06-汇报材料/2026-09-18-progress-report-detailed-appendix.md` | ✅ | 同上技术细节附录（完整数据表与推导过程） |
+旧方向汇报材料已归档至 `docs/99-archive/original-direction-2026-10/06-briefing/`。新方向当前进度以实验执行计划和正式结论文档为准。
 
 ---
 
@@ -124,7 +111,7 @@ docs/
 | `docs/07-项目状态/actions.md` | ⚠️ | 任务清单与当前阻塞。工作重心已从连续时间 PINN 转移 |
 | `docs/07-项目状态/2026-09-19-cleanup-list-final.md` | 📌 | 实验数据清理明细（已执行，释放 60 MB）。记录保留与删除清单及理由，供追溯 |
 
-**当前状态请以 `docs/06-汇报材料/` 的进度汇报为准。**
+**当前状态请以 `docs/02-实验方案/2026-10-13-新开题方向后续实验执行计划.md` 为准。**
 
 ---
 
@@ -175,27 +162,27 @@ docs/
 
 ### 了解课题现状（10 分钟）
 
-1. `docs/06-汇报材料/2026-09-18-progress-report-for-advisor.md`
-2. `docs/05-方法学核查/2026-09-19-seed-experiment-conclusions.md` — **为什么所有单 seed 结论都作废**
-3. 本文件
+1. `docs/01-课题定义/2026-10-13-thesis-proposal-error-propagation-key-interval.md`
+2. `docs/04-实验结论/2026-10-08-实验结果索引与论文证据矩阵.md`
+3. `docs/04-实验结论/2026-10-24-Early-Key-Late正式五seed关键时机结论.md`
 
 ### 接手继续做实验（30 分钟）
 
-1. `docs/02-实验方案/2026-09-19-next-experiment-plan-revised.md`
-2. `code/sr_pinn_rk/SEED_STUDY.md`
-3. `docs/02-实验方案/2026-09-18-reproduction-protocol.md`
+1. `docs/02-实验方案/2026-10-13-新开题方向后续实验执行计划.md`
+2. `docs/03-方法与实现/2026-09-29-gpinn梯度增强与sr-pinn-rk损失适配方案.md`
+3. `code/enhance_sr_pinn_rk/configs/formal_seed_manifest.json`
 
 ### 写论文（1 小时）
 
-1. `docs/01-课题定义/2026-09-19-thesis-proposal-revised.md`
-2. `docs/05-方法学核查/2026-09-18-paper-seed-and-sampling-audit.md`
-3. `docs/03-方法与实现/2026-09-03-complete-gradient-rar-sr-pinn-rk-plan.md`（**只取第 3–9 节数学定义**）
-4. `code/enhance_sr_pinn_rk/loss_function.md`
+1. `docs/01-课题定义/2026-10-13-thesis-proposal-error-propagation-key-interval.md`
+2. `docs/04-实验结论/2026-10-19-teacher状态与参数起点二因素实验结论.md`
+3. `docs/04-实验结论/2026-10-24-Early-Key-Late正式五seed关键时机结论.md`
+4. `docs/04-实验结论/2026-10-12-残差梯度增强正式五seed配对与同checkpoint复核.md`
 
 ### 查某个历史判断的来龙去脉
 
-1. `docs/05-方法学核查/2026-09-03-gradient-rar-sr-pinn-rk-implementation-audit.md`（13 类问题的起点）
-2. 各过时文档顶部的废弃横幅（写明失效原因）
+1. `docs/99-archive/original-direction-2026-10/README.md`
+2. `docs/99-archive/original-direction-2026-10/` 下的旧方向方案和结果
 
 ---
 
@@ -204,7 +191,7 @@ docs/
 | 位置 | 内容 |
 |---|---|
 | `code/enhance_sr_pinn_rk/README.md` | 增强实验的配置清单与运行说明 |
-| `code/enhance_sr_pinn_rk/loss_function.md` | 损失函数与 RAR 的形式化定义 |
+| `code/enhance_sr_pinn_rk/loss_function.md` | 损失函数与残差梯度增强的形式化定义 |
 | `code/sr_pinn_rk/SEED_STUDY.md` | 多 seed 实验方案与执行记录 |
 | `code/sr_pinn_rk/README.md` | 基线目录说明 |
 | `code/common_tf/data/references/build_burgers_reference.py` | 高精度参考解的构造脚本 |
