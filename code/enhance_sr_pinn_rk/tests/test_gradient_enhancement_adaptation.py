@@ -23,12 +23,17 @@ from src.experiments.run_enhanced_sr_train import (
     compute_loss_terms,
     compute_residual_and_gradient_stacks,
     make_batch,
+    problem_boundary_values,
 )
 from src.models.mlp import build_mlp_from_config
 from src.models.rk import RKNetwork
 
 
 class GradientEnhancementAdaptationTest(unittest.TestCase):
+    def test_allen_cahn_uses_problem_domain_for_periodic_boundary(self) -> None:
+        problem = get_problem("allen_cahn_1d")
+        self.assertEqual(problem_boundary_values(problem), (-1.0, 1.0))
+
     def setUp(self) -> None:
         tf.keras.backend.clear_session()
         tf.random.set_seed(123)

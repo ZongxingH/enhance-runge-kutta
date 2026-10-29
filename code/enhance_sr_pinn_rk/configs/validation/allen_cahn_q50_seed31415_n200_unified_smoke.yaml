@@ -1,0 +1,52 @@
+experiment:
+  name: allen_cahn_q50_seed31415_n200_unified_smoke
+  output_dir: code/enhance_sr_pinn_rk/outputs/validation/allen_cahn_smoke/seed31415
+  seed: 31415
+
+equation:
+  name: allen_cahn_1d
+
+train:
+  start_time: 0.1
+  delta_t: 0.1
+  interval_count: 1
+  n_spatial_points: 200
+  reference:
+    path: code/common_tf/data/references/AC.mat
+    x_key: x
+    t_key: tt
+    u_key: uu
+
+model:
+  in_dim: 1
+  out_dim: 51
+  hidden_dim: 50
+  hidden_layers: 3
+  activation: tanh
+  output_bias: false
+  dtype: float32
+  seed: 31415
+  rk_stages: 50
+
+enhancement:
+  gradient: {enabled: false}
+  rar: {enabled: false}
+
+optimizer:
+  lr: 0.001
+  initial_interval:
+    adam_epochs: 1
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: false, max_iter: 0}
+  later_intervals:
+    adam_epochs: 1
+    adam: {loss_threshold: null}
+    lbfgs: {enabled: false, max_iter: 0}
+
+logging: {adam_log_every: 1, lbfgs_log_every: 1}
+
+resources:
+  memory_soft_limit_mb: 12000
+  checkpoint_every_adam: 1
+  checkpoint_every_lbfgs: 1
+  resume: true

@@ -59,6 +59,10 @@ def build_reference(config: dict):
     return x.reshape(-1, 1), target_t, snapshots
 
 
+def problem_boundary_values(problem) -> tuple[float, float]:
+    return float(problem.domain.x_min), float(problem.domain.x_max)
+
+
 def select_training_indices(config: dict, x: np.ndarray) -> np.ndarray:
     n_points = config["train"].get("n_spatial_points")
     if n_points is None:
@@ -1108,6 +1112,7 @@ def train(config: dict) -> dict:
     rar_enabled = bool(rar_cfg.get("enabled", False))
     rar_rng = np.random.RandomState(experiment_seed + 7919)
     problem = get_problem(str(config["equation"]["name"]))
+    boundary_left, boundary_right = problem_boundary_values(problem)
     x, time_grid, reference = build_reference(config)
     initial_active_indices = select_training_indices(config, x)
     x_train = x[initial_active_indices].copy()
@@ -1266,8 +1271,8 @@ def train(config: dict) -> dict:
             current_train,
             float(config["train"]["delta_t"]),
             dtype,
-            x_left_value=float(x.min()),
-            x_right_value=float(x.max()),
+            x_left_value=boundary_left,
+            x_right_value=boundary_right,
             x_label=x,
             current_label=current_labels_full,
             current_x_derivative=current_train_x,
@@ -1335,8 +1340,8 @@ def train(config: dict) -> dict:
                     current_train,
                     float(config["train"]["delta_t"]),
                     dtype,
-                    x_left_value=float(x.min()),
-                    x_right_value=float(x.max()),
+                    x_left_value=boundary_left,
+                    x_right_value=boundary_right,
                     x_label=x,
                     current_label=current_labels_full,
                     current_x_derivative=current_train_x,
