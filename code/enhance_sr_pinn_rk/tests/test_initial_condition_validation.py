@@ -12,7 +12,7 @@ EXPERIMENT_ROOT = REPO_ROOT / "code" / "enhance_sr_pinn_rk" / "src" / "experimen
 if str(EXPERIMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(EXPERIMENT_ROOT))
 
-from compare_interval_initial_condition import phase_correction_shift, resolve_output_dir, zero_crossing
+from compare_interval_initial_condition import perturb_model_parameters, phase_correction_shift, resolve_output_dir, source_values, zero_crossing
 
 
 class PhaseCorrectionTest(unittest.TestCase):
@@ -50,6 +50,36 @@ class PhaseCorrectionTest(unittest.TestCase):
             root / "burgers_q50_seed7_n250_unified_baseline" / "interval_04",
         )
         self.assertNotEqual(output42, output7)
+
+    def test_phase_perturbation_preserves_boundary_values(self) -> None:
+        import tensorflow as tf
+
+        class Teacher:
+            dtype = tf.float32
+
+            @staticmethod
+            def next_solution(x):
+                return tf.square(x)
+
+        points = np.array([[-1.0], [0.0], [1.0]], dtype=np.float32)
+        values, _ = source_values(
+            "phase_perturbed", points, Teacher(), None, phase_shift=0.1
+        )
+        self.assertAlmostEqual(float(values[0]), 1.0, places=6)
+        self.assertAlmostEqual(float(values[-1]), 1.0, places=6)
+
+    def test_parameter_perturbation_has_requested_relative_norm(self) -> None:
+        import tensorflow as tf
+
+        model = tf.keras.Sequential([tf.keras.layers.Input((2,)), tf.keras.layers.Dense(3)])
+        before = model.get_weights()
+        base_norm = np.sqrt(sum(np.sum(np.square(value)) for value in before))
+        perturb_model_parameters(model, 1.0e-3, 17)
+        after = model.get_weights()
+        delta_norm = np.sqrt(
+            sum(np.sum(np.square(new - old)) for new, old in zip(after, before))
+        )
+        self.assertAlmostEqual(float(delta_norm / base_norm), 1.0e-3, places=6)
 
 
 if __name__ == "__main__":

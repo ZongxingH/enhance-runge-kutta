@@ -49,6 +49,19 @@ def relative_l2(prediction: np.ndarray, reference: np.ndarray) -> float:
     return float(np.linalg.norm(prediction - reference) / np.linalg.norm(reference))
 
 
+def perturb_model_parameters(model, relative_scale: float, direction_seed: int) -> float:
+    if relative_scale <= 0.0:
+        raise ValueError("parameter relative scale must be positive")
+    rng = np.random.RandomState(direction_seed)
+    weights = model.get_weights()
+    parameter_norm = float(np.sqrt(sum(np.sum(np.square(value)) for value in weights)))
+    directions = [rng.normal(size=value.shape).astype(value.dtype) for value in weights]
+    direction_norm = float(np.sqrt(sum(np.sum(np.square(value)) for value in directions)))
+    step = relative_scale * parameter_norm / direction_norm
+    model.set_weights([value + step * direction for value, direction in zip(weights, directions)])
+    return relative_scale * parameter_norm
+
+
 def resolve_output_dir(output_root: Path | None, run_dir: Path, interval: int) -> Path:
     root = (
         output_root.resolve()
@@ -128,16 +141,21 @@ def source_values(
         flat = points.reshape(-1)
         return exact_spline(flat).reshape(-1), exact_spline(flat, 1).reshape(-1)
 
-    if source not in {"teacher", "phase_corrected"}:
+    if source not in {"teacher", "phase_corrected", "phase_perturbed"}:
         raise ValueError(f"Unsupported initial-state source: {source}")
 
     import tensorflow as tf
 
-    shifted_points = points.reshape(-1, 1) + (phase_shift if source == "phase_corrected" else 0.0)
-    tensor = tf.constant(shifted_points, dtype=teacher.dtype)
+    tensor = tf.constant(points.reshape(-1, 1), dtype=teacher.dtype)
     with tf.GradientTape() as tape:
         tape.watch(tensor)
-        values = teacher.next_solution(tensor)
+        if source == "phase_corrected":
+            model_points = tensor + phase_shift
+        elif source == "phase_perturbed":
+            model_points = tensor + phase_shift * (1.0 - tf.square(tensor))
+        else:
+            model_points = tensor
+        values = teacher.next_solution(model_points)
     derivatives = tape.batch_jacobian(values, tensor)
     return values.numpy().reshape(-1), derivatives.numpy().reshape(-1)
 
@@ -176,6 +194,9 @@ def run_arm(
     dry_run: bool,
     overwrite: bool,
     reuse_existing: bool,
+    phase_perturbation: float,
+    parameter_relative_scale: float,
+    parameter_direction_seed: int,
 ) -> dict:
     import tensorflow as tf
 
@@ -189,9 +210,18 @@ def run_arm(
     checkpoint = run_dir / "checkpoints" / f"interval_{interval - 1:02d}_end.weights.h5"
     if not checkpoint.exists():
         raise FileNotFoundError(f"Missing interval-start checkpoint: {checkpoint}")
-    model = build_model(config, problem, checkpoint if model_init == "inherited" else None)
+    model = build_model(
+        config,
+        problem,
+        checkpoint if model_init in {"inherited", "perturbed"} else None,
+    )
     teacher = build_model(config, problem, checkpoint)
     teacher.trainable = False
+    parameter_perturbation_norm = None
+    if model_init == "perturbed":
+        parameter_perturbation_norm = perturb_model_parameters(
+            model, parameter_relative_scale, parameter_direction_seed
+        )
 
     x_grid = np.load(run_dir / "x_grid.npy").reshape(-1)
     reference = np.load(run_dir / "reference.npy")
@@ -207,6 +237,8 @@ def run_arm(
     if source == "phase_corrected":
         teacher_values, _ = source_values("teacher", x_grid.reshape(-1, 1), teacher, exact_spline)
         phase_shift = phase_correction_shift(x_grid, teacher_values, reference[interval])
+    elif source == "phase_perturbed":
+        phase_shift = float(phase_perturbation)
     current_labels_full, _ = source_values(
         source, x_grid.reshape(-1, 1), teacher, exact_spline, phase_shift
     )
@@ -250,7 +282,7 @@ def run_arm(
     else:
         print(f"start model relative L2         = {start_prediction_error:.6e} (fresh initialization)")
     print(f"input relative L2 vs exact     = {input_error:.6e}")
-    if source == "phase_corrected":
+    if source in {"phase_corrected", "phase_perturbed"}:
         print(f"teacher input translation      = {phase_shift:+.6e}")
     print(f"training points                = {x_train.shape[0]}")
     print(f"recorded RAR events            = {[event['trigger'] for event in recorded_events]}")
@@ -276,11 +308,22 @@ def run_arm(
             "start_prediction_relative_l2": start_prediction_error,
             "input_relative_l2": input_error,
             "phase_correction_shift": phase_shift if source == "phase_corrected" else None,
+            "phase_perturbation": phase_shift if source == "phase_perturbed" else None,
             "recorded_rar_triggers": [event["trigger"] for event in recorded_events],
             "replay_point_counts": replay_counts,
         }
 
-    arm_name = source if model_init == "inherited" else f"{source}_reinitialized"
+    if source == "phase_perturbed":
+        shift_tag = f"{phase_shift:+.0e}".replace("+", "p").replace("-", "m")
+        arm_name = f"phase_perturbed_{shift_tag}"
+    else:
+        if model_init == "inherited":
+            arm_name = source
+        elif model_init == "perturbed":
+            scale_tag = f"{parameter_relative_scale:.0e}".replace("+", "")
+            arm_name = f"{source}_parameter_{scale_tag}_dir{parameter_direction_seed}"
+        else:
+            arm_name = f"{source}_reinitialized"
     result_path = output_dir / arm_name / "result.json"
     if result_path.exists() and reuse_existing and not overwrite:
         print(f"reuse existing result           = {result_path}")
@@ -368,6 +411,10 @@ def run_arm(
         "start_prediction_relative_l2": start_prediction_error,
         "input_relative_l2": input_error,
         "phase_correction_shift": phase_shift if source == "phase_corrected" else None,
+        "phase_perturbation": phase_shift if source == "phase_perturbed" else None,
+        "parameter_relative_scale": parameter_relative_scale if model_init == "perturbed" else None,
+        "parameter_direction_seed": parameter_direction_seed if model_init == "perturbed" else None,
+        "parameter_perturbation_norm": parameter_perturbation_norm,
         "adam_epochs": adam_epochs,
         "lbfgs_max_iter": lbfgs_max_iter,
         "full_original_schedule": full_schedule,
@@ -424,12 +471,12 @@ def main() -> None:
     parser.add_argument("--interval", type=int, default=4, help="4 means t=0.5 -> 0.6")
     parser.add_argument(
         "--initial-source",
-        choices=("teacher", "phase_corrected", "exact", "both", "all"),
+        choices=("teacher", "phase_corrected", "phase_perturbed", "exact", "both", "all"),
         default="both",
     )
     parser.add_argument(
         "--model-init",
-        choices=("inherited", "reinitialized", "both"),
+        choices=("inherited", "reinitialized", "perturbed", "both"),
         default="inherited",
         help="Use interval checkpoint weights, fresh configured-seed weights, or both",
     )
@@ -438,6 +485,9 @@ def main() -> None:
         type=Path,
         help="Parent directory; run name and interval are appended automatically",
     )
+    parser.add_argument("--phase-perturbation", type=float, default=0.0)
+    parser.add_argument("--parameter-relative-scale", type=float, default=1.0e-4)
+    parser.add_argument("--parameter-direction-seed", type=int, default=0)
     parser.add_argument("--adam-epochs", type=int, help="Override for smoke tests; omit for original schedule")
     parser.add_argument("--lbfgs-max-iter", type=int, help="Override for smoke tests; omit for original schedule")
     parser.add_argument("--dry-run", action="store_true")
@@ -473,6 +523,9 @@ def main() -> None:
                     dry_run=args.dry_run,
                     overwrite=args.overwrite,
                     reuse_existing=args.reuse_existing,
+                    phase_perturbation=args.phase_perturbation,
+                    parameter_relative_scale=args.parameter_relative_scale,
+                    parameter_direction_seed=args.parameter_direction_seed,
                 )
             )
             gc.collect()

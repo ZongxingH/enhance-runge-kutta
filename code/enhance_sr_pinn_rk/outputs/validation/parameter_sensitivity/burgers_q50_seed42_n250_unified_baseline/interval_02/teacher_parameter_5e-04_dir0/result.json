@@ -1,0 +1,51 @@
+{
+  "run_dir": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_baseline",
+  "source": "teacher",
+  "model_initialization": "perturbed",
+  "interval": 2,
+  "input_time": 0.30000000000000004,
+  "output_time": 0.4,
+  "checkpoint_match_max_abs": null,
+  "start_prediction_relative_l2": 0.004921966286586863,
+  "input_relative_l2": 0.004864264347115466,
+  "phase_correction_shift": null,
+  "phase_perturbation": null,
+  "parameter_relative_scale": 0.0005,
+  "parameter_direction_seed": 0,
+  "parameter_perturbation_norm": 0.008188536921246287,
+  "adam_epochs": 1000,
+  "lbfgs_max_iter": 350,
+  "full_original_schedule": true,
+  "recorded_rar_triggers": [],
+  "metrics": {
+    "all": 0.003626945901206604,
+    "shock": 0.009874723444159248,
+    "mid": 0.002247385660645692,
+    "far": 0.001188818459758642,
+    "max_absolute_error": 0.012456429476827013,
+    "zero_crossing": 2.7810587912716414e-05,
+    "reference_zero_crossing": 6.071532165918825e-18,
+    "shock_shift": 2.7810587912710343e-05
+  },
+  "original_metrics": {
+    "all": 0.0037540679825222366,
+    "shock": 0.010033917014702446,
+    "mid": 0.002474240416773729,
+    "far": 0.0012914405675371003,
+    "max_absolute_error": 0.012431975690169517,
+    "zero_crossing": 2.877528626830765e-05,
+    "reference_zero_crossing": 6.071532165918825e-18,
+    "shock_shift": 2.877528626830158e-05
+  },
+  "teacher_reproduction_max_abs": null,
+  "teacher_reproduction_passed": null,
+  "lbfgs": {
+    "nit": 350,
+    "nfev": 372,
+    "success": false,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "loss": 0.057102907449007034,
+    "grad_inf_norm": 0.18122276663780212
+  },
+  "elapsed_seconds": 1810.5732129169628
+}
