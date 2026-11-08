@@ -15,7 +15,7 @@ import numpy as np
 import tensorflow as tf
 from scipy.interpolate import CubicSpline
 
-from src.data.problems import get_problem, interpolate_time, load_reference
+from src.data.problems import interpolate_time, load_reference, problem_from_config
 from src.models.mlp import build_mlp_from_config
 from src.models.rk import RKNetwork
 from src.optim.lbfgsb import minimize_lbfgsb
@@ -1111,7 +1111,7 @@ def train(config: dict) -> dict:
     enhancement_cfg = {**enhancement_cfg, "rar": rar_cfg}
     rar_enabled = bool(rar_cfg.get("enabled", False))
     rar_rng = np.random.RandomState(experiment_seed + 7919)
-    problem = get_problem(str(config["equation"]["name"]))
+    problem = problem_from_config(config)
     boundary_left, boundary_right = problem_boundary_values(problem)
     x, time_grid, reference = build_reference(config)
     initial_active_indices = select_training_indices(config, x)

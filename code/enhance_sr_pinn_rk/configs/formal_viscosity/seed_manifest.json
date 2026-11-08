@@ -1,0 +1,16 @@
+{
+  "status": "frozen",
+  "purpose": "burgers_cross_viscosity_confirmation",
+  "viscosity_factors_over_pi": [0.005, 0.01, 0.02],
+  "new_factors": [0.005, 0.02],
+  "seeds": [101, 1009, 5003],
+  "indicator": "dx * max|u_x| / max|u|",
+  "threshold": 0.4,
+  "trigger_rule": "first baseline input interval meeting threshold; no intervention if none",
+  "arms": ["original_baseline", "single_interval_gradient", "time_matched_baseline"],
+  "gradient_weight": 0.001,
+  "gradient_epsilon": 0.001,
+  "time_matched_start_interval_adam_epochs": 8000,
+  "frozen_on": "2026-11-08",
+  "freeze_rule": "Do not change seeds, indicator, threshold, or intervention budget based on new-viscosity outcomes."
+}

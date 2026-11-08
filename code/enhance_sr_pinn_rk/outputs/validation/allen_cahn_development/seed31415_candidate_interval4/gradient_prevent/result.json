@@ -1,0 +1,164 @@
+{
+  "source_dir": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/code/enhance_sr_pinn_rk/outputs/allen_cahn_q50_seed31415_n200_unified_baseline",
+  "arm": "gradient_prevent",
+  "start_interval": 4,
+  "interval_count": 4,
+  "gradient_weight": 0.001,
+  "gradient_epsilon": 0.001,
+  "microbatch_size": 25,
+  "memory_soft_limit_mb": 12000.0,
+  "apply_to_lbfgs": false,
+  "checkpoint_match_max_abs": 0.0,
+  "adam_epochs": 1000,
+  "start_interval_adam_epochs": 1000,
+  "lbfgs_max_iter": 1700,
+  "full_original_schedule": true,
+  "intervals": [
+    {
+      "interval": 4,
+      "input_time": 0.5,
+      "output_time": 0.6,
+      "gradient_enabled": true,
+      "adam_epochs": 1000,
+      "metrics": {
+        "all": 0.005057081628497636,
+        "max_absolute_error": 0.011717250493668563,
+        "max_spatial_gradient": 15.830100059509277,
+        "reference_max_spatial_gradient": 16.15912987248528
+      },
+      "original_metrics": {
+        "all": 0.005075238627610722,
+        "max_absolute_error": 0.011456003335618026,
+        "max_spatial_gradient": 15.827608108520508,
+        "reference_max_spatial_gradient": 16.15912987248528
+      },
+      "baseline_reproduction_max_abs": null,
+      "adam_final": {
+        "loss": 0.1010507196187973,
+        "sse_n": 0.05577395111322403,
+        "sse_b": 0.0007577910437248647,
+        "sse_g": 44.51897430419922,
+        "sse_g_loss": 0.04451897740364075
+      },
+      "lbfgs": {
+        "success": false,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "loss": 0.008738081902265549,
+        "nit": 1700,
+        "nfev": 1784,
+        "grad_inf_norm": 0.0283346064388752,
+        "stopped_by_loss_threshold": false
+      }
+    },
+    {
+      "interval": 5,
+      "input_time": 0.6,
+      "output_time": 0.7000000000000001,
+      "gradient_enabled": false,
+      "adam_epochs": 1000,
+      "metrics": {
+        "all": 0.006202331863663882,
+        "max_absolute_error": 0.017855732952627323,
+        "max_spatial_gradient": 24.69073486328125,
+        "reference_max_spatial_gradient": 25.620897767654668
+      },
+      "original_metrics": {
+        "all": 0.006274439383326761,
+        "max_absolute_error": 0.0175956490644521,
+        "max_spatial_gradient": 24.701735496520996,
+        "reference_max_spatial_gradient": 25.620897767654668
+      },
+      "baseline_reproduction_max_abs": null,
+      "adam_final": {
+        "loss": 0.09873410314321518,
+        "sse_n": 0.09746354818344116,
+        "sse_b": 0.0012705517001450062,
+        "sse_g": 0.0,
+        "sse_g_loss": 0.0
+      },
+      "lbfgs": {
+        "success": false,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "loss": 0.01170257106423378,
+        "nit": 1700,
+        "nfev": 1799,
+        "grad_inf_norm": 0.01660439744591713,
+        "stopped_by_loss_threshold": false
+      }
+    },
+    {
+      "interval": 6,
+      "input_time": 0.7000000000000001,
+      "output_time": 0.8,
+      "gradient_enabled": false,
+      "adam_epochs": 1000,
+      "metrics": {
+        "all": 0.007815689694049912,
+        "max_absolute_error": 0.029863820382763973,
+        "max_spatial_gradient": 38.09882354736328,
+        "reference_max_spatial_gradient": 40.23644356505339
+      },
+      "original_metrics": {
+        "all": 0.00799452021727924,
+        "max_absolute_error": 0.02957516998927795,
+        "max_spatial_gradient": 38.13271427154541,
+        "reference_max_spatial_gradient": 40.23644356505339
+      },
+      "baseline_reproduction_max_abs": null,
+      "adam_final": {
+        "loss": 0.08921864628791809,
+        "sse_n": 0.08786666393280029,
+        "sse_b": 0.0013519823551177979,
+        "sse_g": 0.0,
+        "sse_g_loss": 0.0
+      },
+      "lbfgs": {
+        "success": false,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "loss": 0.008619488216936588,
+        "nit": 1700,
+        "nfev": 1818,
+        "grad_inf_norm": 0.010410117916762829,
+        "stopped_by_loss_threshold": false
+      }
+    },
+    {
+      "interval": 7,
+      "input_time": 0.8,
+      "output_time": 0.9,
+      "gradient_enabled": false,
+      "adam_epochs": 1000,
+      "metrics": {
+        "all": 0.010228359103237132,
+        "max_absolute_error": 0.043847126370554934,
+        "max_spatial_gradient": 56.817405700683594,
+        "reference_max_spatial_gradient": 60.621139723793426
+      },
+      "original_metrics": {
+        "all": 0.010555762587502515,
+        "max_absolute_error": 0.046016318207865725,
+        "max_spatial_gradient": 56.80703163146973,
+        "reference_max_spatial_gradient": 60.621139723793426
+      },
+      "baseline_reproduction_max_abs": null,
+      "adam_final": {
+        "loss": 0.08325358480215073,
+        "sse_n": 0.08192093670368195,
+        "sse_b": 0.0013326500775292516,
+        "sse_g": 0.0,
+        "sse_g_loss": 0.0
+      },
+      "lbfgs": {
+        "success": false,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "loss": 0.009178766049444675,
+        "nit": 1700,
+        "nfev": 1817,
+        "grad_inf_norm": 0.022088583558797836,
+        "stopped_by_loss_threshold": false
+      }
+    }
+  ],
+  "peak_memory_mb": 5300.15625,
+  "elapsed_seconds": 28120.82082012482
+}

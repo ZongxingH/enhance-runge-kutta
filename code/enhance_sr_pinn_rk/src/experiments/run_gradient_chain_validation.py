@@ -16,13 +16,14 @@ COMMON_SRC = REPO_ROOT / "code" / "common_tf"
 if str(COMMON_SRC) not in sys.path:
     sys.path.insert(0, str(COMMON_SRC))
 
-from src.data.problems import get_problem  # noqa: E402
+from src.data.problems import problem_from_config  # noqa: E402
 from src.experiments.run_enhanced_sr_train import (  # noqa: E402
     adam_gradients_with_microbatch,
     compute_loss,
     compute_loss_terms,
     enhancement_for_lbfgs,
     make_batch,
+    problem_boundary_values,
     process_peak_memory_mb,
 )
 from src.models.mlp import build_mlp_from_config  # noqa: E402
@@ -65,6 +66,27 @@ def evaluate(prediction: np.ndarray, reference: np.ndarray, x_grid: np.ndarray) 
     metrics["zero_crossing"] = zero_crossing(x_grid, prediction)
     metrics["reference_zero_crossing"] = zero_crossing(x_grid, reference)
     metrics["shock_shift"] = metrics["zero_crossing"] - metrics["reference_zero_crossing"]
+    return metrics
+
+
+def evaluate_interval(
+    prediction: np.ndarray,
+    reference: np.ndarray,
+    x_grid: np.ndarray,
+    problem_name: str,
+) -> dict[str, float]:
+    if problem_name == "viscous_burgers_1d":
+        return evaluate(prediction, reference, x_grid)
+
+    error = prediction - reference
+    prediction_gradient = np.gradient(prediction, x_grid)
+    reference_gradient = np.gradient(reference, x_grid)
+    metrics = {
+        "all": relative_l2(prediction, reference),
+        "max_absolute_error": float(np.max(np.abs(error))),
+        "max_spatial_gradient": float(np.max(np.abs(prediction_gradient))),
+        "reference_max_spatial_gradient": float(np.max(np.abs(reference_gradient))),
+    }
     return metrics
 
 
@@ -186,7 +208,8 @@ def run_arm(
     tf.random.set_seed(seed)
     np.random.seed(seed)
 
-    problem = get_problem(str(config["equation"]["name"]))
+    problem = problem_from_config(config)
+    boundary_left, boundary_right = problem_boundary_values(problem)
     dtype = str(config["model"]["dtype"])
     checkpoint = source_dir / "checkpoints" / f"interval_{start_interval - 1:02d}_end.weights.h5"
     if not checkpoint.exists():
@@ -266,8 +289,8 @@ def run_arm(
             current_train,
             float(config["train"]["delta_t"]),
             dtype,
-            x_left_value=float(x_grid.min()),
-            x_right_value=float(x_grid.max()),
+            x_left_value=boundary_left,
+            x_right_value=boundary_right,
             x_label=x_grid,
             current_label=current_labels_full,
             current_x_derivative=current_train_x,
@@ -338,8 +361,10 @@ def run_arm(
         prediction = model.next_solution(
             tf.constant(x_grid.reshape(-1, 1), dtype=dtype)
         ).numpy().reshape(-1)
-        metrics = evaluate(prediction, reference[interval + 1], x_grid)
-        original_metrics = evaluate(source_prediction[interval + 1], reference[interval + 1], x_grid)
+        metrics = evaluate_interval(prediction, reference[interval + 1], x_grid, problem.name)
+        original_metrics = evaluate_interval(
+            source_prediction[interval + 1], reference[interval + 1], x_grid, problem.name
+        )
         reproduction_max_abs = float(np.max(np.abs(prediction - source_prediction[interval + 1])))
         interval_result = {
             "interval": interval,
@@ -361,10 +386,7 @@ def run_arm(
         interval_results.append(interval_result)
         np.save(output_dir / f"interval_{interval:02d}_prediction.npy", prediction)
         model.save_weights(str(output_dir / f"interval_{interval:02d}_end.weights.h5"))
-        print(
-            f"interval={interval} relL2={metrics['all']:.6e} "
-            f"shock_shift={metrics['shock_shift']:+.6e}"
-        )
+        print(f"interval={interval} relL2={metrics['all']:.6e}")
         if arm == "baseline" and full_schedule and reproduction_max_abs > 1.0e-6:
             raise RuntimeError(
                 f"Baseline replay failed at interval {interval}: max_abs={reproduction_max_abs:.3e}"

@@ -16,6 +16,7 @@ for path in (COMMON_ROOT, EXPERIMENT_ROOT):
         sys.path.insert(0, str(path))
 
 from run_gradient_chain_validation import gradient_enabled_for_arm, gradient_enhancement
+from run_gradient_chain_validation import evaluate_interval
 from src.data.problems import get_problem
 from src.experiments.run_enhanced_sr_train import (
     adam_gradients_with_microbatch,
@@ -30,6 +31,14 @@ from src.models.rk import RKNetwork
 
 
 class GradientEnhancementAdaptationTest(unittest.TestCase):
+    def test_allen_cahn_metrics_do_not_use_burgers_shock_regions(self) -> None:
+        x = np.linspace(-1.0, 1.0, 9)
+        reference = np.cos(np.pi * x)
+        metrics = evaluate_interval(reference + 0.01, reference, x, "allen_cahn_1d")
+        self.assertIn("max_spatial_gradient", metrics)
+        self.assertNotIn("shock", metrics)
+        self.assertNotIn("shock_shift", metrics)
+
     def test_allen_cahn_uses_problem_domain_for_periodic_boundary(self) -> None:
         problem = get_problem("allen_cahn_1d")
         self.assertEqual(problem_boundary_values(problem), (-1.0, 1.0))

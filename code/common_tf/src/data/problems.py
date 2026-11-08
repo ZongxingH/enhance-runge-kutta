@@ -58,6 +58,25 @@ def get_problem(name: str) -> Problem:
     raise ValueError(f"Unsupported problem: {name}")
 
 
+def problem_from_config(config: dict) -> Problem:
+    equation = config["equation"]
+    problem = get_problem(str(equation["name"]))
+    if "viscosity" not in equation:
+        return problem
+    if problem.name != "viscous_burgers_1d":
+        raise ValueError("equation.viscosity is only supported for viscous_burgers_1d")
+    viscosity = float(equation["viscosity"])
+    if not np.isfinite(viscosity) or viscosity <= 0:
+        raise ValueError("equation.viscosity must be finite and positive")
+    return Problem(
+        name=problem.name,
+        domain=problem.domain,
+        initial_condition=problem.initial_condition,
+        boundary_type=problem.boundary_type,
+        viscosity=viscosity,
+    )
+
+
 def load_reference(path: str | Path, x_key: str, t_key: str, u_key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     data = loadmat(path)
     x = np.asarray(data[x_key], dtype=np.float64).reshape(-1)

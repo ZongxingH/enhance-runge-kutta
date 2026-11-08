@@ -1,0 +1,11 @@
+{
+  "equation": "u_t + u*u_x = nu*u_xx",
+  "viscosity": 0.006366197723675814,
+  "initial_condition": "-sin(pi*x)",
+  "solver": "Strang Fourier diffusion + dealiased spectral RK4 advection",
+  "fine_nx": 4096,
+  "fine_dt": 5e-05,
+  "max_spatial_check_relative_l2": 7.793288586568856e-10,
+  "max_temporal_check_relative_l2": 3.296582861452843e-07,
+  "reference_grid": "burgers_shock.mat"
+}

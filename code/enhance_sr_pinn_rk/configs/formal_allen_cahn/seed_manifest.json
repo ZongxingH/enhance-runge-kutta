@@ -1,0 +1,14 @@
+{
+  "status": "frozen",
+  "purpose": "allen_cahn_formal_paired_confirmation",
+  "equation": "allen_cahn_1d",
+  "seeds": [101, 1009, 5003, 12007, 65537],
+  "arms": ["baseline", "gradient_candidate_interval", "time_matched_baseline"],
+  "candidate_interval": 4,
+  "gradient_weight": 0.001,
+  "gradient_epsilon": 0.001,
+  "time_matched_start_interval_adam_epochs": 9000,
+  "development_seeds_excluded": [31415, 27182],
+  "freeze_rule": "Do not replace seeds or tune the interval, gradient settings, or time-matched budget from formal results.",
+  "frozen_on": "2026-11-01"
+}
