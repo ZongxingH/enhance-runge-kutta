@@ -37,6 +37,8 @@ train_history_latest.json
 
 # --- 绘图产物（可由 prediction/reference 重新生成）---
 *.png
+!docs/09-论文编写/图表/图5-关键区间成本误差配对.png
+!docs/09-论文编写/图表/图6-无参考解指标跨任务触发.png
 
 # --- 冒烟测试产物（非正式实验）---
 *_smoke/
