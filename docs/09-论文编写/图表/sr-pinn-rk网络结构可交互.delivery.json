@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a1918bca-28ad-4bc9-8eb2-389442dc1f28",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+  "output": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+  "specification": {
+    "sha256": "620623361446bff6d94c6610b1c921a014762fad7258817b0e7c97e6f7ec352c",
+    "bytes": 5692
+  },
+  "artifact": {
+    "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+    "bytes": 850993
+  }
+}

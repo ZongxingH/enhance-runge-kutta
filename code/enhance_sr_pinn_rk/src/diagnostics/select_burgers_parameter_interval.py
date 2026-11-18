@@ -12,6 +12,15 @@ import numpy as np
 THRESHOLD = 0.40
 
 
+def dimensionless_indicators(x: np.ndarray, prediction: np.ndarray) -> list[float]:
+    spacing = float(np.median(np.diff(x)))
+    return [
+        spacing * float(np.max(np.abs(np.gradient(row, x, edge_order=2))))
+        / float(np.max(np.abs(row)))
+        for row in prediction[:-1]
+    ]
+
+
 def select_interval(run_dir: Path) -> dict:
     if not (run_dir / "checkpoints" / "completed.json").exists():
         raise ValueError(f"Baseline is not complete: {run_dir}")
@@ -23,12 +32,7 @@ def select_interval(run_dir: Path) -> dict:
     count = int(config["train"]["interval_count"])
     if prediction.shape != (count + 1, x.size) or not np.isfinite(prediction).all():
         raise ValueError("Baseline prediction has the wrong shape or non-finite values")
-    spacing = float(np.median(np.diff(x)))
-    indicators = [
-        spacing * float(np.max(np.abs(np.gradient(row, x, edge_order=2))))
-        / float(np.max(np.abs(row)))
-        for row in prediction[:-1]
-    ]
+    indicators = dimensionless_indicators(x, prediction)
     selected = next((index for index, value in enumerate(indicators) if value >= THRESHOLD), None)
     return {
         "rule": "first input interval with dx * max|u_x| / max|u| >= 0.40",

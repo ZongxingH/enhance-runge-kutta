@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-17T03:47:28.964Z",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+    "sha256": "620623361446bff6d94c6610b1c921a014762fad7258817b0e7c97e6f7ec352c",
+    "bytes": 5692
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+    "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+    "bytes": 850993
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "620623361446bff6d94c6610b1c921a014762fad7258817b0e7c97e6f7ec352c",
+          "bytes": 5692
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 257,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "a1918bca-28ad-4bc9-8eb2-389442dc1f28",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+        "output": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "specification": {
+          "sha256": "620623361446bff6d94c6610b1c921a014762fad7258817b0e7c97e6f7ec352c",
+          "bytes": 5692
+        },
+        "artifact": {
+          "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+          "bytes": 850993
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 99,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "artifact": {
+          "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+          "bytes": 850993
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 2,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 16,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 2,
+            "maxStretch": 1.317,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 9,
+            "minInteriorSegmentPx": 55,
+            "shortSegmentCount": 2,
+            "shortEndpointSegmentCount": 2,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "state-residual",
+                  "from": "prev_state",
+                  "to": "rk_residual",
+                  "label": "作为区间标签",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "right": {
+                  "id": "next-feedback",
+                  "from": "next_interval",
+                  "to": "prev_state",
+                  "label": "进入下一轮自回归推进",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  214,
+                  422
+                ],
+                "sharedNode": "prev_state"
+              },
+              {
+                "left": {
+                  "id": "network-next-params",
+                  "from": "network",
+                  "to": "next_interval",
+                  "label": "参数继承",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "right": {
+                  "id": "output-evaluation",
+                  "from": "output",
+                  "to": "evaluation",
+                  "label": "预测结果",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  845,
+                  231
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "network-output",
+                  "from": "network",
+                  "to": "output",
+                  "label": "前向输出",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 4,
+                "stretch": 1.317
+              },
+              {
+                "relationship": {
+                  "id": "next-feedback",
+                  "from": "next_interval",
+                  "to": "prev_state",
+                  "label": "进入下一轮自回归推进",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 4,
+                "stretch": 1.193
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 80,
+            "emptyTopRatio": 0.141,
+            "occupiedTop": 80,
+            "viewBoxTop": 0,
+            "canvasHeight": 567,
+            "typicalNodeHeight": 84,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1153.125,
+            "actualBudgetPx": 1153.125,
+            "actualReaderWidth": 1183.125,
+            "desiredReaderWidth": 1183.125,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "coords-network",
+              "from": "coords",
+              "to": "network"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 33
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "a1918bca-28ad-4bc9-8eb2-389442dc1f28"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 4012,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "a1918bca-28ad-4bc9-8eb2-389442dc1f28",
+        "artifact": {
+          "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+          "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+          "bytes": 850993
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v22.17.0, libuv 1.51.0, darwin; pid=5163, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "sr-pinn-rk网络结构可交互.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v22.17.0, libuv 1.51.0, darwin; pid=5163, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v22.17.0, libuv 1.51.0, darwin; pid=5163, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.finalize-summary.json",
+    "browserCheckReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-17T03:47:33.534Z",
+  "durationMs": 4570,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

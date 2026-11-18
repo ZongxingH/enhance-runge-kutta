@@ -1,0 +1,15 @@
+{
+  "status": "frozen",
+  "purpose": "heat_smooth_negative_control",
+  "equation": "heat_1d",
+  "diffusion": 0.01,
+  "seeds": [101, 1009, 5003],
+  "trigger_rule": "apply Burgers frozen C_n >= 0.40 without reference solution",
+  "forced_intervention_interval": 3,
+  "arms": ["original_baseline", "gradient_forced", "extra_adam_forced"],
+  "gradient_weight": 0.001,
+  "gradient_epsilon": 0.001,
+  "extra_adam_epochs": 8000,
+  "frozen_on": "2026-11-13",
+  "freeze_rule": "Do not tune the threshold or forced interval based on Heat results."
+}

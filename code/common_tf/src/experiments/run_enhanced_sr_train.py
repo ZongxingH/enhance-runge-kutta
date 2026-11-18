@@ -95,6 +95,8 @@ def compute_residual_stack(model: RKNetwork, batch: dict[str, tf.Tensor]) -> tf.
             + float(model.problem.reaction_coefficient) * (raw**3)
             - float(model.problem.reaction_coefficient) * raw
         )
+    elif model.problem.name == "heat_1d":
+        operators = -float(model.problem.diffusion) * u_xx
     else:
         raise ValueError(f"Unsupported problem: {model.problem.name}")
 
@@ -145,6 +147,9 @@ def compute_residual_and_gradient_stacks(
         diffusion = float(model.problem.diffusion)
         operators = -diffusion * u_xx + reaction * (raw**3) - reaction * raw
         operator_x = -diffusion * u_xxx + reaction * (3.0 * tf.square(raw) * u_x) - reaction * u_x
+    elif model.problem.name == "heat_1d":
+        operators = -float(model.problem.diffusion) * u_xx
+        operator_x = -float(model.problem.diffusion) * u_xxx
     else:
         raise ValueError(f"Unsupported problem: {model.problem.name}")
 

@@ -1,0 +1,9 @@
+{
+  "absolute_and_dimensionless_rules_agree": true,
+  "agreement_count": 10,
+  "rule_case_count": 10,
+  "formal_pair_count": 48,
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 20261118,
+  "formal_effect_source": "code/enhance_sr_pinn_rk/outputs/validation/reproducibility/formal_summary/paired_results.csv"
+}

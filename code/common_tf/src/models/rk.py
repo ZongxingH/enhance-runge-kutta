@@ -113,6 +113,8 @@ class RKNetwork(tf.keras.Model):
                     + float(self.problem.reaction_coefficient) * (u**3)
                     - float(self.problem.reaction_coefficient) * u
                 )
+            elif self.problem.name == "heat_1d":
+                values.append(-float(self.problem.diffusion) * u_xx)
             else:
                 raise ValueError(f"Unsupported problem: {self.problem.name}")
         return values

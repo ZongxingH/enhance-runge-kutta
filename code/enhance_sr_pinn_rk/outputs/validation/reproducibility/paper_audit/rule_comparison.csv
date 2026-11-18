@@ -1,0 +1,11 @@
+panel,seed,absolute_rule_interval,dimensionless_rule_interval,same_interval,input_max_abs_ux_interval_2,input_max_abs_ux_interval_3,input_c_interval_2,input_c_interval_3,baseline_directory
+development,42,3,3,True,22.882172651589,79.15127277374296,0.18113136987462483,0.6290705716652848,code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_baseline
+development,3407,3,3,True,22.8299739025534,78.93957853317289,0.18109157415334967,0.6276080261804238,code/enhance_sr_pinn_rk/outputs/burgers_q50_seed3407_n250_unified_baseline
+development,10086,3,3,True,22.56214052438744,79.43378761410742,0.1792261826067061,0.6323153453774639,code/enhance_sr_pinn_rk/outputs/burgers_q50_seed10086_n250_unified_baseline
+development,7,3,3,True,22.846475942060433,78.0974145233634,0.18114340275681404,0.6210866101234465,code/enhance_sr_pinn_rk/outputs/burgers_q50_seed7_n250_unified_baseline
+development,2024,3,3,True,22.546093510463916,81.8197327852252,0.17885327007692844,0.6492461083672072,code/enhance_sr_pinn_rk/outputs/burgers_q50_seed2024_n250_unified_baseline
+confirmation,101,3,3,True,23.10054455883809,79.1379753872755,0.1829744505544778,0.629021078815416,code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed101_n250_formal_baseline
+confirmation,1009,3,3,True,22.479297844693146,78.83049018681078,0.17838371387719937,0.6273519750539491,code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed1009_n250_formal_baseline
+confirmation,5003,3,3,True,22.40249399095782,78.53315804153709,0.17749765291742728,0.6216604862755252,code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed5003_n250_formal_baseline
+confirmation,12007,3,3,True,22.7425282448531,78.94835226237802,0.17997597031519627,0.6264564504008152,code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed12007_n250_formal_baseline
+confirmation,65537,3,3,True,22.069481285289008,79.14969585835962,0.17538878814690445,0.6295453935498722,code/enhance_sr_pinn_rk/outputs/formal_gradient/burgers_q50_seed65537_n250_formal_baseline

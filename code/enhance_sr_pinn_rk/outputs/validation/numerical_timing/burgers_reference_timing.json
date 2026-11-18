@@ -1,0 +1,14 @@
+{
+  "reference_file": "code/common_tf/data/references/burgers_shock_high_accuracy.npz",
+  "benchmark_file": "code/common_tf/data/references/burgers_shock.mat",
+  "method": "Strang splitting: Fourier diffusion + RK4 spectral advection",
+  "nx": 4096,
+  "dt": 5e-05,
+  "grid_shape": [
+    256,
+    100
+  ],
+  "reproduces_saved_reference": true,
+  "benchmark_t09_relative_l2": 0.00022856068714275792,
+  "elapsed_seconds": 5.0357476668432355
+}

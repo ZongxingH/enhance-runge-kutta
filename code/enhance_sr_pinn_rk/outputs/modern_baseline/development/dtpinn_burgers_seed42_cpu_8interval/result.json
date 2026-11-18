@@ -1,0 +1,58 @@
+{
+  "candidate": "dtPINN stacked decomposition with transfer learning",
+  "author_commit": "8fb93d02fd7461f6572cd975ddabbc6bf3e35955",
+  "equation": "burgers",
+  "seed": 42,
+  "smoke": false,
+  "benchmark": false,
+  "device": "cpu",
+  "interval_count": 8,
+  "adam_steps_per_interval": 1000,
+  "lbfgs_max_iter_per_interval": 500,
+  "hidden_layers": [
+    50,
+    50,
+    50,
+    50
+  ],
+  "spatial_points_per_interval": 32,
+  "temporal_points_per_interval": 16,
+  "uses_future_reference_for_training": false,
+  "initial_time": 0.1,
+  "time_grid": [
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6,
+    0.7000000000000001,
+    0.8,
+    0.9
+  ],
+  "step_relative_errors": [
+    0.002898756315360218,
+    0.005104077958963139,
+    0.007305298098215602,
+    0.02057926344467428,
+    0.038336461382638146,
+    0.040166221563409724,
+    0.05932348132713401,
+    0.10112999510081651,
+    0.13259990152079398
+  ],
+  "endpoint_relative_l2": 0.13259990152079398,
+  "error_auc": 0.033569271065676684,
+  "interval_elapsed_seconds": [
+    4.8831705413758755,
+    4.743832790758461,
+    4.971810874994844,
+    5.076107874978334,
+    5.9939661249518394,
+    4.994642208330333,
+    5.577736624982208,
+    5.372404250316322
+  ],
+  "elapsed_seconds": 41.627982541918755,
+  "peak_process_memory_mb": 686.78125
+}

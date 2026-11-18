@@ -37,6 +37,10 @@ def allen_cahn_initial_condition(x: np.ndarray) -> np.ndarray:
     return (x**2) * np.cos(np.pi * x)
 
 
+def heat_initial_condition(x: np.ndarray) -> np.ndarray:
+    return np.sin(np.pi * x)
+
+
 def get_problem(name: str) -> Problem:
     if name == "viscous_burgers_1d":
         return Problem(
@@ -54,6 +58,14 @@ def get_problem(name: str) -> Problem:
             boundary_type="periodic",
             diffusion=1.0e-4,
             reaction_coefficient=5.0,
+        )
+    if name == "heat_1d":
+        return Problem(
+            name=name,
+            domain=Domain(-1.0, 1.0, 0.0, 1.0),
+            initial_condition=heat_initial_condition,
+            boundary_type="dirichlet",
+            diffusion=0.01,
         )
     raise ValueError(f"Unsupported problem: {name}")
 

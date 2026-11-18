@@ -1,0 +1,111 @@
+{
+  "candidate": "dtPINN stacked decomposition with transfer learning",
+  "author_commit": "8fb93d02fd7461f6572cd975ddabbc6bf3e35955",
+  "equation": "burgers",
+  "seed": 42,
+  "smoke": false,
+  "benchmark": false,
+  "paper_schedule": true,
+  "completed": true,
+  "end_condition_triggered": true,
+  "device": "cpu",
+  "interval_count": 8,
+  "adam_steps_per_interval": 500,
+  "lbfgs_max_iter_per_interval": 500,
+  "hidden_layers": [
+    50,
+    50,
+    50,
+    50
+  ],
+  "spatial_points_per_interval": 100,
+  "temporal_points_per_interval": 10,
+  "uses_future_reference_for_training": false,
+  "initial_time": 0.1,
+  "time_grid": [
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6,
+    0.7000000000000001,
+    0.8,
+    0.9
+  ],
+  "step_relative_errors": [
+    0.0016592679169111731,
+    0.0023769872665717535,
+    0.004596762844162156,
+    0.00475893164238562,
+    0.01537150350739879,
+    0.018443613910839905,
+    0.021043136739749085,
+    0.013556691542702616,
+    0.013521973107196425
+  ],
+  "endpoint_relative_l2": 0.013521973107196425,
+  "error_auc": 0.008572012037412225,
+  "interval_elapsed_seconds": [
+    8.60194016713649,
+    6.390251332893968,
+    6.93080325005576,
+    6.632003500126302,
+    4.772354207932949,
+    3.9968192079104483,
+    2.676559708081186,
+    2.6061632921919227
+  ],
+  "optimizer_calls": [
+    {
+      "interval": 0,
+      "adam_iterations": 500,
+      "lbfgs_closure_calls": 1330,
+      "lbfgs_loops": 3
+    },
+    {
+      "interval": 1,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 1129,
+      "lbfgs_loops": 3
+    },
+    {
+      "interval": 2,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 1357,
+      "lbfgs_loops": 3
+    },
+    {
+      "interval": 3,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 1137,
+      "lbfgs_loops": 3
+    },
+    {
+      "interval": 4,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 733,
+      "lbfgs_loops": 2
+    },
+    {
+      "interval": 5,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 669,
+      "lbfgs_loops": 2
+    },
+    {
+      "interval": 6,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 479,
+      "lbfgs_loops": 1
+    },
+    {
+      "interval": 7,
+      "adam_iterations": 0,
+      "lbfgs_closure_calls": 409,
+      "lbfgs_loops": 1
+    }
+  ],
+  "elapsed_seconds": 42.60690141702071,
+  "peak_process_memory_mb": 937.671875
+}

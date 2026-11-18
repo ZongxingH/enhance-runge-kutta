@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-20261117/candidate.json",
+    "sha256": "620623361446bff6d94c6610b1c921a014762fad7258817b0e7c97e6f7ec352c",
+    "bytes": 5692
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html",
+    "sha256": "d57998edcc12ead9bb4e8ef7898392766dcc50d011b154d59176966577834c44",
+    "bytes": 850993
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v22.17.0, libuv 1.51.0, darwin; pid=5163, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.finalize-summary.json",
+    "browserCheckReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/sr-pinn-rk网络结构可交互.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4570,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

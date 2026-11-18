@@ -1,0 +1,65 @@
+{
+  "candidate": "author-framework standard PINN",
+  "author_commit": "8fb93d02fd7461f6572cd975ddabbc6bf3e35955",
+  "equation": "burgers",
+  "arm": "standard",
+  "seed": 101,
+  "smoke": false,
+  "benchmark": false,
+  "paper_schedule": true,
+  "completed": true,
+  "end_condition_triggered": true,
+  "device": "cpu",
+  "parameter_count": 7852,
+  "interval_count": 8,
+  "training_partitions": 1,
+  "adam_steps_per_interval": 500,
+  "lbfgs_max_iter_per_interval": 500,
+  "hidden_layers": [
+    50,
+    50,
+    50,
+    50
+  ],
+  "spatial_points_per_interval": 100,
+  "temporal_points_per_interval": 10,
+  "uses_future_reference_for_training": false,
+  "initial_time": 0.1,
+  "time_grid": [
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6,
+    0.7000000000000001,
+    0.8,
+    0.9
+  ],
+  "step_relative_errors": [
+    0.0033634770767979076,
+    0.0046171932292991364,
+    0.0073665543289860354,
+    0.008505297123747934,
+    0.012800756454451789,
+    0.005654517731268018,
+    0.011689894697093861,
+    0.020352699957871676,
+    0.0193357402452365
+  ],
+  "endpoint_relative_l2": 0.0193357402452365,
+  "error_auc": 0.007834618703068712,
+  "interval_elapsed_seconds": [
+    90.5196693749167
+  ],
+  "optimizer_calls": [
+    {
+      "interval": 0,
+      "adam_iterations": 500,
+      "lbfgs_closure_calls": 4015,
+      "lbfgs_loops": 9
+    }
+  ],
+  "elapsed_seconds": 90.5196735826321,
+  "peak_process_memory_mb": 1443.515625
+}

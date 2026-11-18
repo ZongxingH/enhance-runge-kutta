@@ -1,0 +1,16 @@
+{
+  "source_rule": "frozen Burgers threshold",
+  "threshold": 0.4,
+  "uses_reference_solution": false,
+  "indicators": [
+    0.02464539543284849,
+    0.02496071527769461,
+    0.025074785097014822,
+    0.02511473730382335,
+    0.02511760629648811,
+    0.025049283048236465,
+    0.025028605606284143,
+    0.024876477113696113
+  ],
+  "selected_interval": null
+}

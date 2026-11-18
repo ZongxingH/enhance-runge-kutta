@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SR-PINN-RK 网络结构与自回归时间区间流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html"
+  },
+  "components": [
+    {
+      "id": "coords",
+      "type": "external",
+      "label": "空间坐标",
+      "sublabel": "x",
+      "pos": [
+        40,
+        250
+      ],
+      "size": [
+        130,
+        68
+      ]
+    },
+    {
+      "id": "prev_state",
+      "type": "external",
+      "label": "前序预测状态",
+      "sublabel": "u_n(x)",
+      "pos": [
+        40,
+        370
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "network",
+      "type": "backend",
+      "label": "SR-PINN-RK 网络",
+      "sublabel": "3层 × 50 Tanh；参数 θ_n",
+      "pos": [
+        250,
+        285
+      ],
+      "size": [
+        190,
+        92
+      ]
+    },
+    {
+      "id": "rk_residual",
+      "type": "backend",
+      "label": "离散 RK 残差",
+      "sublabel": "R_n ∈ R^(q+1)，q=50",
+      "pos": [
+        500,
+        395
+      ],
+      "size": [
+        185,
+        84
+      ]
+    },
+    {
+      "id": "loss",
+      "type": "backend",
+      "label": "训练损失",
+      "sublabel": "基础损失 + 边界损失",
+      "pos": [
+        760,
+        395
+      ],
+      "size": [
+        185,
+        84
+      ]
+    },
+    {
+      "id": "gradient_gate",
+      "type": "security",
+      "label": "关键区间门控",
+      "sublabel": "仅选定区间加入 w_G L_G",
+      "pos": [
+        500,
+        245
+      ],
+      "size": [
+        185,
+        84
+      ]
+    },
+    {
+      "id": "output",
+      "type": "backend",
+      "label": "区间终点预测",
+      "sublabel": "û_(n+1)(x)",
+      "pos": [
+        760,
+        255
+      ],
+      "size": [
+        170,
+        84
+      ]
+    },
+    {
+      "id": "next_interval",
+      "type": "backend",
+      "label": "下一时间区间",
+      "sublabel": "状态输入 + 参数初始化",
+      "pos": [
+        990,
+        255
+      ],
+      "size": [
+        180,
+        92
+      ]
+    },
+    {
+      "id": "reference",
+      "type": "database",
+      "label": "参考解",
+      "sublabel": "仅用于训练后评价",
+      "pos": [
+        760,
+        110
+      ],
+      "size": [
+        170,
+        70
+      ]
+    },
+    {
+      "id": "evaluation",
+      "type": "backend",
+      "label": "逐时刻评价",
+      "sublabel": "误差、AUC、终点和成本",
+      "pos": [
+        990,
+        110
+      ],
+      "size": [
+        170,
+        70
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "当前时间区间的训练与推进",
+      "wraps": [
+        "coords",
+        "prev_state",
+        "network",
+        "rk_residual",
+        "loss",
+        "gradient_gate",
+        "output"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "训练后评价",
+      "wraps": [
+        "reference",
+        "evaluation"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "coords-network",
+      "from": "coords",
+      "to": "network",
+      "label": "输入坐标",
+      "variant": "emphasis"
+    },
+    {
+      "id": "state-residual",
+      "from": "prev_state",
+      "to": "rk_residual",
+      "label": "作为区间标签",
+      "variant": "emphasis"
+    },
+    {
+      "id": "network-output",
+      "from": "network",
+      "to": "output",
+      "label": "前向输出"
+    },
+    {
+      "id": "network-residual",
+      "from": "network",
+      "to": "rk_residual",
+      "label": "计算 RK 残差",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "residual-loss",
+      "from": "rk_residual",
+      "to": "loss",
+      "label": "残差平方和"
+    },
+    {
+      "id": "gate-loss",
+      "from": "gradient_gate",
+      "to": "loss",
+      "label": "关键区间启用梯度项",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "output-next-state",
+      "from": "output",
+      "to": "next_interval",
+      "label": "状态传递",
+      "variant": "emphasis"
+    },
+    {
+      "id": "network-next-params",
+      "from": "network",
+      "to": "next_interval",
+      "label": "参数继承",
+      "variant": "dashed"
+    },
+    {
+      "id": "reference-evaluation",
+      "from": "reference",
+      "to": "evaluation",
+      "label": "评价基准"
+    },
+    {
+      "id": "output-evaluation",
+      "from": "output",
+      "to": "evaluation",
+      "label": "预测结果",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "next-feedback",
+      "from": "next_interval",
+      "to": "prev_state",
+      "label": "进入下一轮自回归推进",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "区间输入",
+      "items": [
+        "网络输入为空间坐标 x",
+        "前序预测状态 u_n(x) 进入离散残差"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "区间训练",
+      "items": [
+        "q=50 个 stage 加 1 个终点输出",
+        "梯度增强只在冻结的关键区间启用"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "跨区间传递",
+      "items": [
+        "终点预测成为下一段状态输入",
+        "当前网络参数作为下一段初始化"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "评价边界",
+      "items": [
+        "参考解不进入后续区间训练",
+        "训练完成后计算逐时刻误差和成本"
+      ]
+    }
+  ]
+}

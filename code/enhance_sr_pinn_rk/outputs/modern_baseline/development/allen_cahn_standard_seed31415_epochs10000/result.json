@@ -1,0 +1,43 @@
+{
+  "equation": "allen_cahn",
+  "arm": "standard",
+  "seed": 31415,
+  "epochs": 10000,
+  "spatial_points_per_condition": 200,
+  "time_steps": null,
+  "causal_epsilon": null,
+  "hidden_dim": 50,
+  "hidden_layers": 3,
+  "reference_initial_time": 0.1,
+  "uses_future_reference_for_training": false,
+  "allen_cahn_periodic_condition": "exact periodic feature map",
+  "relative_l2_by_time": [
+    0.0983265565951665,
+    0.14801595834589498,
+    0.2211317447442794,
+    0.3224227256274674,
+    0.4513607225705224,
+    0.5888017583480626,
+    0.7135572587487586,
+    0.8213476227014186,
+    0.9150095262423842
+  ],
+  "time_grid": [
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6,
+    0.7000000000000001,
+    0.8,
+    0.9
+  ],
+  "endpoint_relative_l2": 0.9150095262423842,
+  "error_auc": 0.36501345750346487,
+  "wall_clock_seconds": 29.59360266570002,
+  "peak_memory_mb": 491.265625,
+  "torch_version": "2.6.0.dev20241112",
+  "pina_version": "0.3.1",
+  "causal_weight_definition": null
+}
