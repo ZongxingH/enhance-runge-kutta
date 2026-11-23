@@ -357,7 +357,7 @@ Table 5 retains absolute paired values, rather than only means. Areas again use 
 
 Computed separately for each seed, key-gradient intervention lowers area and endpoint error by mean values of 59.06% and 58.23% relative to the original baseline; all five changes are favorable. The bootstrap 95% interval for mean area improvement spans 32.93% to 78.22%. Even with five favorable directions, the two-sided exact sign test gives $p=0.0625$, reflecting the small sample. The timing comparison supports the value of this interval in the tested configuration, while the baseline comparison alone cannot isolate a gradient-specific benefit.
 
-Both the historical absolute-gradient threshold and Eq. (6) first select interval 3 in every development and confirmation seed. Input-state $C_n$ lies between 0.175 and 0.183 for interval 2, then rises to 0.621–0.649 for interval 3. Thus the two rules agree on these ten nominal Burgers trajectories; the check does not extend to other initial conditions or grids.
+Both the historical absolute-gradient threshold and Eq. (6) first select interval 3 in every development and confirmation seed (Appendix Table A3). Input-state $C_n$ lies between 0.175 and 0.183 for interval 2, then rises to 0.621–0.649 for interval 3. Thus the two rules agree on these ten nominal Burgers trajectories; the check does not extend to other initial conditions or grids.
 
 Interval 3 does not have the largest mean one-step perturbation response. On three development seeds and four boundary-preserving perturbations, mean response ratios are about 2.215, 1.671, and 0.790 in the early, key, and late intervals. Key-interval responses, however, range from 0.274 to 4.713 across directions. A single mean amplification ratio therefore does not explain the timing result. Rapid steepening, heterogeneous responses, and several remaining transfer steps may jointly matter. This interpretation combines two experiments; it does not isolate a causal mechanism.
 
@@ -365,7 +365,7 @@ Interval 3 does not have the largest mean one-step perturbation response. On thr
 
 Additional ordinary Adam training at $t=0.4\to0.5$ also improves all five seeds over baseline, reducing area and endpoint error by means of 62.31% and 62.45%. It yields lower area and endpoint error than the gradient branch in four seeds, while taking about 6.25% less time on average. Seed 1009 instead favors the gradient branch. With extra optimization as the denominator, the gradient branch's mean area improvement is -10.27%; its bootstrap 95% interval, -31.67% to 22.40%, crosses zero. These five pairs show neither a stable cost-matched gradient advantage nor a definite population ranking.
 
-The branches spend their computation differently. Gradient training evaluates spatial derivatives of all 51 residual components; extra optimization repeats base-loss updates. Their formal elapsed times are about 5.66–6.26 h and 5.54–5.73 h, respectively. Ordinary optimization achieves the preceding result at similar, and on average lower, cost. It is therefore essential to the decision of whether the gradient term is worth enabling.
+The branches spend their computation differently. Gradient training evaluates spatial derivatives of all 51 residual components; extra optimization repeats base-loss updates. Their formal elapsed times are about 5.66–6.26 h and 5.54–5.73 h, respectively (Appendix Table A4). Ordinary optimization achieves the preceding result at similar, and on average lower, cost. It is therefore essential to the decision of whether the gradient term is worth enabling.
 
 Figure 4 connects the two branches for each seed, showing both area and endpoint improvement against measured time. Extra ordinary Adam training is both faster and more accurate in four pairs; seed 1009 clearly favors the gradient branch. Runtime begins at the shared key-interval checkpoint and excludes the baseline training common to both branches.
 
@@ -489,7 +489,7 @@ Gradient training is not the default best treatment. Additional ordinary optimiz
 
 **Author contributions and competing interests**: [To be completed after confirmation by all authors.]
 
-## Appendix A. Results and Reproduction Index
+## Appendix A. Supplementary Results and Recalculation Rules
 
 Table A1 reports per-seed area improvements and branch runtimes for the two new Burgers viscosities, Allen-Cahn, and heat. Positive values indicate lower error relative to the same seed's original baseline. Runtime starts at the intervention checkpoint. Evaluation windows are specified in Section 4.4; absolute areas are not pooled across equations.
 
@@ -524,7 +524,36 @@ Table A2 reports the Burgers phase-correction experiment. Location shifts are ab
 | 7 | 0.008916 | 0.007174 | +19.54 | 0.000336 | 0.000205 |
 | 2024 | 0.038831 | 0.028223 | +27.32 | 0.002103 | 0.001463 |
 
-The [formal per-seed paired data](../数据表/表1-正式实验逐种子配对结果.csv), [exact state-by-parameter data for Table 3](../数据表/表4-状态参数二因素逐种子.csv), [phase-correction data](../数据表/表5-相位校正逐种子.csv), [dtPINN per-run data](../数据表/表2-dtPINN正式结果.csv), and [dtPINN paired ratios](../数据表/表3-dtPINN配对结果.csv) are retained with the manuscript. The [read-only plotting script](../../../code/enhance_sr_pinn_rk/src/diagnostics/plot_paper_key_evidence.py) regenerates the two added figures and mechanism tables. The [evidence-audit script](../../../code/enhance_sr_pinn_rk/src/diagnostics/audit_paper_evidence.py) reconstructs the [rule-comparison matrix](../../../code/enhance_sr_pinn_rk/outputs/validation/reproducibility/paper_audit/rule_comparison.csv) and [paired-effect summary](../../../code/enhance_sr_pinn_rk/outputs/validation/reproducibility/paper_audit/formal_effect_summary.csv) from saved predictions and formal result tables. Predictions, configurations, checkpoints, and hashes are indexed in the [reproduction materials](../复现材料/README.md). Areas in Table 8 and Figure 6 use a different window from the post-intervention areas in Tables 4 and 5; time points must be aligned before recomputation.
+Table A3 compares the maximum input-state spatial gradient $S_n=\max_x|\partial_x\hat u_n|$ and dimensionless indicator $C_n$ at intervals 2 and 3 for ten nominal Burgers baseline seeds. The historical rule is the first $S_n\ge50$ crossing; the rule used here is the first $C_n\ge0.40$ crossing. Interval numbers are zero-based. Development and confirmation seeds are labeled separately and are not pooled as ten formal effect replicates. For each trajectory, the largest $S_n$ and $C_n$ values over intervals 0–2 occur at interval 2, so the reported $S_2$ and $C_2$ also verify that no earlier interval crossed either threshold.
+
+**Table A3. Per-seed comparison of first-trigger rules on nominal Burgers**
+
+| Panel | Seed | $S_2$ | $S_3$ | $C_2$ | $C_3$ | First trigger: absolute/dimensionless |
+|---|---:|---:|---:|---:|---:|---:|
+| Development | 42 | 22.88 | 79.15 | 0.181 | 0.629 | 3 / 3 |
+| Development | 3407 | 22.83 | 78.94 | 0.181 | 0.628 | 3 / 3 |
+| Development | 10086 | 22.56 | 79.43 | 0.179 | 0.632 | 3 / 3 |
+| Development | 7 | 22.85 | 78.10 | 0.181 | 0.621 | 3 / 3 |
+| Development | 2024 | 22.55 | 81.82 | 0.179 | 0.649 | 3 / 3 |
+| Confirmation | 101 | 23.10 | 79.14 | 0.183 | 0.629 | 3 / 3 |
+| Confirmation | 1009 | 22.48 | 78.83 | 0.178 | 0.627 | 3 / 3 |
+| Confirmation | 5003 | 22.40 | 78.53 | 0.177 | 0.622 | 3 / 3 |
+| Confirmation | 12007 | 22.74 | 78.95 | 0.180 | 0.626 | 3 / 3 |
+| Confirmation | 65537 | 22.07 | 79.15 | 0.175 | 0.630 | 3 / 3 |
+
+Table A4 supplies branch runtimes for the two nominal Burgers key-interval treatments in main-text Table 5. Each runtime begins at the shared checkpoint and ends at $t=0.9$; common earlier training is excluded. Together with Table 5's area and endpoint errors, these values reproduce every pair in Figure 4.
+
+**Table A4. Per-seed branch runtimes for two nominal Burgers key-interval interventions**
+
+| Seed | Key-gradient runtime/h | Extra-optimization runtime/h |
+|---:|---:|---:|
+| 101 | 6.257 | 5.618 |
+| 1009 | 5.658 | 5.674 |
+| 5003 | 6.102 | 5.544 |
+| 12007 | 6.177 | 5.652 |
+| 65537 | 5.942 | 5.725 |
+
+For recalculation, relative error follows Section 4.4 and area is integrated by the trapezoidal rule over the stated window. Improvement is computed within each baseline/intervention seed pair before aggregation. Table 8 and Figure 6 use the full $t=0.2$ to $0.9$ rollout window, while Tables 4 and 5 use the post-intervention $t=0.6$ to $0.9$ window. Baseline and branch predictions match at the pre-intervention checkpoint. Reference states enter mechanism diagnosis and post-training evaluation, not future training labels.
 
 ## References
 
