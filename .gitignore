@@ -39,6 +39,7 @@ train_history_latest.json
 *.png
 !docs/09-论文编写/图表/图5-关键区间成本误差配对.png
 !docs/09-论文编写/图表/图6-无参考解指标跨任务触发.png
+!docs/09-论文编写/图表/图0-SR-PINN-RK训练流程图-英文标注版.png
 
 # --- 冒烟测试产物（非正式实验）---
 *_smoke/

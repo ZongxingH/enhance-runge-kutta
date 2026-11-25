@@ -14,7 +14,7 @@ from matplotlib.path import Path as MplPath
 
 
 REPO = Path(__file__).resolve().parents[4]
-OUTPUT = REPO / "docs/09-论文编写/图表/图0-SR-PINN-RK训练流程图.png"
+OUTPUT = REPO / "docs/09-论文编写/图表/图0-SR-PINN-RK训练流程图-英文标注版.png"
 INK = "#283044"
 LEFT = "#f0f0f0"
 ADAM = "#f7e8de"
@@ -71,73 +71,74 @@ def main() -> None:
     ax.add_patch(Rectangle((8.02, 2.80), 3.25, 4.14, facecolor=LBFGS,
                            edgecolor="none", zorder=0))
 
-    process(ax, 0.54, 7.48, 2.24, 0.78, "网络初始化", TRANSFER, rounded=True, size=11)
+    process(ax, 0.54, 7.48, 2.24, 0.78, "Initialize network", TRANSFER, rounded=True, size=10)
     left_x, left_w, left_h = 0.56, 2.20, 0.63
-    left_nodes = [(6.04, "载入训练数据"), (5.07, "前向传播"),
-                  (4.10, "网络输出"), (3.13, "计算损失函数\n关键区间 Adam 加梯度项")]
+    left_nodes = [(6.04, "Load training data"), (5.07, "Forward pass"),
+                  (4.10, "Network outputs"), (3.13, "Compute loss\nGradient term in selected\ninterval during Adam")]
     for y, text in left_nodes:
         process(ax, left_x, y, left_w, left_h, text, LEFT,
-                size=8.5 if "\n" in text else 10)
+                size=7.3 if "\n" in text else 10)
     route(ax, (1.66, 7.48), (1.66, 6.67))
     for (upper, _), (lower, _) in zip(left_nodes, left_nodes[1:]):
         route(ax, (1.66, upper), (1.66, lower + left_h))
 
     adam_x, adam_w, adam_h = 4.35, 2.20, 0.56
     adam_nodes = [
-        (2.49, "参数初始化"),
-        (3.22, "计算梯度"),
-        (3.95, "更新一阶矩"),
-        (4.68, "更新二阶矩"),
-        (5.41, "偏差修正"),
-        (6.14, "更新权重"),
+        (2.49, "Initialize parameters"),
+        (3.22, "Compute gradients"),
+        (3.95, "Update first moment"),
+        (4.68, "Update second moment"),
+        (5.41, "Bias correction"),
+        (6.14, "Update weights"),
     ]
     for y, text in adam_nodes:
-        process(ax, adam_x, y, adam_w, adam_h, text, ADAM)
+        process(ax, adam_x, y, adam_w, adam_h, text, ADAM,
+                size=8.5 if "second moment" in text else 10)
     for (lower, _), (upper, _) in zip(adam_nodes, adam_nodes[1:]):
         route(ax, (5.45, lower + adam_h), (5.45, upper))
     route(ax, (1.66, 3.13), (1.66, 1.84), (5.45, 1.84), (5.45, 2.49))
     label(ax, 3.72, 1.84, "Adam")
 
-    decision(ax, 5.45, 7.49, 1.11, 0.58, "达到 Adam\n迭代上限？")
+    decision(ax, 5.45, 7.49, 1.11, 0.58, "Adam iteration\nlimit reached?")
     route(ax, (5.45, 6.70), (5.45, 6.91))
     route(ax, (6.56, 7.49), (7.25, 7.49), (7.25, 2.77), (6.55, 2.77))
-    label(ax, 6.79, 7.67, "否")
+    label(ax, 6.79, 7.67, "No")
 
     lbfgs_x, lbfgs_w, lbfgs_h = 8.35, 2.58, 0.57
     lbfgs_nodes = [
-        (6.16, "参数初始化"),
-        (5.42, "计算搜索步长"),
-        (4.68, "更新当前参数"),
-        (3.94, "计算梯度"),
-        (3.20, "更新搜索方向"),
+        (6.16, "Initialize parameters"),
+        (5.42, "Compute step size"),
+        (4.68, "Update parameters"),
+        (3.94, "Compute gradients"),
+        (3.20, "Update search direction"),
     ]
     for y, text in lbfgs_nodes:
         process(ax, lbfgs_x, y, lbfgs_w, lbfgs_h, text, LBFGS)
     route(ax, (5.45, 8.07), (5.45, 8.65), (9.64, 8.65), (9.64, 6.73))
-    label(ax, 5.83, 8.36, "是")
-    label(ax, 8.35, 8.65, "L-BFGS 阶段")
+    label(ax, 5.83, 8.36, "Yes")
+    label(ax, 8.35, 8.65, "L-BFGS stage")
     for (upper, _), (lower, _) in zip(lbfgs_nodes, lbfgs_nodes[1:]):
         route(ax, (9.64, upper), (9.64, lower + lbfgs_h))
 
-    decision(ax, 9.64, 2.05, 1.13, 0.58, "是否收敛？")
+    decision(ax, 9.64, 2.05, 1.13, 0.58, "Converged?")
     route(ax, (9.64, 3.20), (9.64, 2.63))
     route(ax, (10.77, 2.05), (11.51, 2.05), (11.51, 6.45), (10.93, 6.45))
-    label(ax, 11.15, 2.22, "否")
+    label(ax, 11.15, 2.22, "No")
 
-    process(ax, 13.06, 4.24, 1.70, 0.75, "结束", TRANSFER, rounded=True, size=11)
-    decision(ax, 13.91, 2.05, 1.11, 0.61, "是否继续\n自回归？")
+    process(ax, 13.06, 4.24, 1.70, 0.75, "End", TRANSFER, rounded=True, size=11)
+    decision(ax, 13.91, 2.05, 1.11, 0.61, "Continue\nautoregression?")
     route(ax, (9.64, 1.47), (9.64, 1.20), (13.91, 1.20), (13.91, 1.44))
-    label(ax, 10.05, 1.25, "是")
+    label(ax, 10.05, 1.25, "Yes")
     route(ax, (13.91, 2.66), (13.91, 4.24))
-    label(ax, 14.18, 3.50, "否")
+    label(ax, 14.18, 3.50, "No")
 
-    process(ax, 8.12, 0.30, 2.58, 0.62, "保存当前网络输出", TRANSFER)
-    process(ax, 5.55, 0.30, 2.15, 0.62, "构造下一段训练数据", TRANSFER)
+    process(ax, 8.12, 0.30, 2.58, 0.62, "Save network outputs", TRANSFER)
+    process(ax, 5.55, 0.30, 2.15, 0.62, "Prepare next-interval data", TRANSFER, size=8)
     route(ax, (15.02, 2.05), (15.55, 2.05), (15.55, 0.61), (10.70, 0.61))
-    label(ax, 15.22, 2.29, "是")
+    label(ax, 15.22, 2.29, "Yes")
     route(ax, (8.12, 0.61), (7.70, 0.61))
     route(ax, (5.55, 0.61), (0.19, 0.61), (0.19, 6.36), (0.56, 6.36))
-    label(ax, 12.62, 0.79, "状态与参数传递")
+    label(ax, 12.62, 0.79, "Transfer state and weights")
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUTPUT, bbox_inches="tight", pad_inches=0.12, facecolor="white")

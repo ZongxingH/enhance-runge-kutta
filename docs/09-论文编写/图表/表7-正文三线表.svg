@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="933" height="203" viewBox="0 0 933 203" role="img" aria-labelledby="title">
+<title id="title">Allen-Cahn 和热方程的正式结果</title>
+<rect width="933" height="203" fill="#fff"/>
+<line x1="0" y1="10" x2="933" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="60" x2="933" y2="60" stroke="#222" stroke-width="1.4"/>
+<text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">方程</text>
+<text x="151" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">干预方式</text>
+<text x="348.5" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">面积改善方向</text>
+<text x="536" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">终点改善方向</text>
+<text x="723.5" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">可支持的判断</text>
+<text x="17" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="151" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">梯度 / 增加训练量</text>
+<text x="348.5" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">两组均 3/5</text>
+<text x="536" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">两组均 3/5</text>
+<text x="723.5" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">两种干预均无稳定优势</text>
+<text x="17" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">热方程</text>
+<text x="151" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">强制梯度</text>
+<text x="348.5" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">2/3，平均约 0.06%</text>
+<text x="536" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">2/3，平均约 1.30%</text>
+<text x="723.5" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">收益接近零且方向不稳</text>
+<text x="17" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">热方程</text>
+<text x="151" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">强制增加训练量</text>
+<text x="348.5" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">2/3，平均 -5.36%</text>
+<text x="536" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1/3，平均 -2.74%</text>
+<text x="723.5" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">额外训练无稳定收益</text>
+<line x1="0" y1="192" x2="933" y2="192" stroke="#222" stroke-width="2.5"/>
+</svg>

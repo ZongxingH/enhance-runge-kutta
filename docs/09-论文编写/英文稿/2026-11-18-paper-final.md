@@ -91,7 +91,7 @@ The boundary term $L_{b,n}$ depends on the equation. Burgers and heat impose zer
 
 The computation starts from the known state at $t=0.1$. At the end of interval $n$, the terminal output $U_{q+1}$ is saved as $\hat u_{n+1}$ and enters the next interval's residual as its input-state label. The network weights are passed forward as well; the optimizer state is recreated. State and parameter initialization are thus both inherited, but enter the next training problem differently.
 
-![Figure 1: SR-PINN-RK training flow](../图表/图0-SR-PINN-RK训练流程图.png)
+![Figure 1: SR-PINN-RK training flow](../图表/图0-SR-PINN-RK训练流程图-英文标注版.png)
 
 Figure 1. SR-PINN-RK training flow, redrawn from Fig. 2 of Wei et al. [2] with the key-interval gradient term added for this study.
 

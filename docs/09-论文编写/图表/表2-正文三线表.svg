@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="289" viewBox="0 0 744 289" role="img" aria-labelledby="title">
+<title id="title">基准黏性下 Burgers 方程的关键区间分叉组</title>
+<rect width="744" height="289" fill="#fff"/>
+<line x1="0" y1="10" x2="744" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="60" x2="744" y2="60" stroke="#222" stroke-width="1.4"/>
+<text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">组别</text>
+<text x="189" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">干预区间</text>
+<text x="375.5" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">与基线相比的改变</text>
+<text x="17" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">原始基线</text>
+<text x="189" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">无</text>
+<text x="375.5" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">保持正式基线训练设置</text>
+<text x="17" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">较早梯度</text>
+<text x="189" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">区间 2，0.3 → 0.4</text>
+<text x="375.5" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">仅该区间 Adam 加梯度项</text>
+<text x="17" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">关键梯度</text>
+<text x="189" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">区间 3，0.4 → 0.5</text>
+<text x="375.5" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">仅该区间 Adam 加梯度项</text>
+<text x="17" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">较晚梯度</text>
+<text x="189" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">区间 4，0.5 → 0.6</text>
+<text x="375.5" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">仅该区间 Adam 加梯度项</text>
+<text x="17" y="254" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">增加普通训练量</text>
+<text x="189" y="254" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">区间 3，0.4 → 0.5</text>
+<text x="375.5" y="254" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">不加梯度项，将该区间 Adam 上限增至 8000</text>
+<line x1="0" y1="278" x2="744" y2="278" stroke="#222" stroke-width="2.5"/>
+</svg>

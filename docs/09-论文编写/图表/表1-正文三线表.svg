@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1292" height="246" viewBox="0 0 1292 246" role="img" aria-labelledby="title">
+<title id="title">各方程的 SR-PINN-RK 正式训练配置</title>
+<rect width="1292" height="246" fill="#fff"/>
+<line x1="0" y1="10" x2="1292" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="60" x2="1292" y2="60" stroke="#222" stroke-width="1.4"/>
+<text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">方程与设置</text>
+<text x="405" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">每区间空间点</text>
+<text x="677.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">首区间 Adam / L-BFGS 上限</text>
+<text x="968" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">后续区间 Adam / L-BFGS 上限</text>
+<text x="1002" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">正式种子</text>
+<text x="17" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">基准黏性下的 Burgers 方程</text>
+<text x="405" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">250</text>
+<text x="677.5" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="968" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1002" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101、1009、5003、12007、65537</text>
+<text x="17" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">新黏性 Burgers</text>
+<text x="405" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">250</text>
+<text x="677.5" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="968" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1002" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101、1009、5003</text>
+<text x="17" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="405" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">200</text>
+<text x="677.5" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5000 / 5000</text>
+<text x="968" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="1002" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101、1009、5003、12007、65537</text>
+<text x="17" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">热方程</text>
+<text x="405" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">250</text>
+<text x="677.5" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="968" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1002" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101、1009、5003</text>
+<line x1="0" y1="235" x2="1292" y2="235" stroke="#222" stroke-width="2.5"/>
+</svg>

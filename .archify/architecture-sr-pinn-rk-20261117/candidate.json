@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "SR-PINN-RK 网络结构与自回归时间区间流程",
-    "locale": "zh-CN",
+    "title": "SR-PINN-RK Network and Autoregressive Interval Flow",
+    "locale": "en",
     "quality_profile": "showcase",
     "output": "docs/09-论文编写/图表/SR-PINN-RK网络结构可交互.html"
   },
@@ -11,7 +11,7 @@
     {
       "id": "coords",
       "type": "external",
-      "label": "空间坐标",
+      "label": "Spatial coordinate",
       "sublabel": "x",
       "pos": [
         40,
@@ -25,7 +25,7 @@
     {
       "id": "prev_state",
       "type": "external",
-      "label": "前序预测状态",
+      "label": "Previous prediction",
       "sublabel": "u_n(x)",
       "pos": [
         40,
@@ -39,8 +39,8 @@
     {
       "id": "network",
       "type": "backend",
-      "label": "SR-PINN-RK 网络",
-      "sublabel": "3层 × 50 Tanh；参数 θ_n",
+      "label": "SR-PINN-RK network",
+      "sublabel": "3 hidden layers × 50 Tanh; weights θ_n",
       "pos": [
         250,
         285
@@ -53,8 +53,8 @@
     {
       "id": "rk_residual",
       "type": "backend",
-      "label": "离散 RK 残差",
-      "sublabel": "R_n ∈ R^(q+1)，q=50",
+      "label": "Discrete RK residual",
+      "sublabel": "R_n ∈ R^(q+1), q=50",
       "pos": [
         500,
         395
@@ -67,8 +67,8 @@
     {
       "id": "loss",
       "type": "backend",
-      "label": "训练损失",
-      "sublabel": "基础损失 + 边界损失",
+      "label": "Training loss",
+      "sublabel": "Base loss + boundary loss",
       "pos": [
         760,
         395
@@ -81,8 +81,8 @@
     {
       "id": "gradient_gate",
       "type": "security",
-      "label": "关键区间门控",
-      "sublabel": "仅选定区间加入 w_G L_G",
+      "label": "Key-interval gate",
+      "sublabel": "Add w_G L_G in selected interval only",
       "pos": [
         500,
         245
@@ -95,7 +95,7 @@
     {
       "id": "output",
       "type": "backend",
-      "label": "区间终点预测",
+      "label": "Interval-end prediction",
       "sublabel": "û_(n+1)(x)",
       "pos": [
         760,
@@ -109,8 +109,8 @@
     {
       "id": "next_interval",
       "type": "backend",
-      "label": "下一时间区间",
-      "sublabel": "状态输入 + 参数初始化",
+      "label": "Next time interval",
+      "sublabel": "State input + initial weights",
       "pos": [
         990,
         255
@@ -123,8 +123,8 @@
     {
       "id": "reference",
       "type": "database",
-      "label": "参考解",
-      "sublabel": "仅用于训练后评价",
+      "label": "Reference solution",
+      "sublabel": "Post-training evaluation only",
       "pos": [
         760,
         110
@@ -137,8 +137,8 @@
     {
       "id": "evaluation",
       "type": "backend",
-      "label": "逐时刻评价",
-      "sublabel": "误差、AUC、终点和成本",
+      "label": "Time-step evaluation",
+      "sublabel": "Error, AUC, endpoint, and cost",
       "pos": [
         990,
         110
@@ -152,7 +152,7 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "当前时间区间的训练与推进",
+      "label": "Current interval: training and propagation",
       "wraps": [
         "coords",
         "prev_state",
@@ -165,7 +165,7 @@
     },
     {
       "kind": "region",
-      "label": "训练后评价",
+      "label": "Post-training evaluation",
       "wraps": [
         "reference",
         "evaluation"
@@ -177,27 +177,27 @@
       "id": "coords-network",
       "from": "coords",
       "to": "network",
-      "label": "输入坐标",
+      "label": "Input coordinate",
       "variant": "emphasis"
     },
     {
       "id": "state-residual",
       "from": "prev_state",
       "to": "rk_residual",
-      "label": "作为区间标签",
+      "label": "Interval start label",
       "variant": "emphasis"
     },
     {
       "id": "network-output",
       "from": "network",
       "to": "output",
-      "label": "前向输出"
+      "label": "Forward output"
     },
     {
       "id": "network-residual",
       "from": "network",
       "to": "rk_residual",
-      "label": "计算 RK 残差",
+      "label": "Compute RK residual",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -205,13 +205,13 @@
       "id": "residual-loss",
       "from": "rk_residual",
       "to": "loss",
-      "label": "残差平方和"
+      "label": "Σ residual²"
     },
     {
       "id": "gate-loss",
       "from": "gradient_gate",
       "to": "loss",
-      "label": "关键区间启用梯度项",
+      "label": "Enable gradient term in key interval",
       "variant": "security",
       "fromSide": "bottom",
       "toSide": "top"
@@ -220,27 +220,27 @@
       "id": "output-next-state",
       "from": "output",
       "to": "next_interval",
-      "label": "状态传递",
+      "label": "Transfer prediction",
       "variant": "emphasis"
     },
     {
       "id": "network-next-params",
       "from": "network",
       "to": "next_interval",
-      "label": "参数继承",
+      "label": "Inherit weights",
       "variant": "dashed"
     },
     {
       "id": "reference-evaluation",
       "from": "reference",
       "to": "evaluation",
-      "label": "评价基准"
+      "label": "Evaluation reference"
     },
     {
       "id": "output-evaluation",
       "from": "output",
       "to": "evaluation",
-      "label": "预测结果",
+      "label": "Prediction",
       "variant": "dashed",
       "fromSide": "top",
       "toSide": "bottom"
@@ -249,41 +249,41 @@
       "id": "next-feedback",
       "from": "next_interval",
       "to": "prev_state",
-      "label": "进入下一轮自回归推进",
+      "label": "Next autoregressive step",
       "variant": "dashed"
     }
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "区间输入",
+      "title": "Interval inputs",
       "items": [
-        "网络输入为空间坐标 x",
-        "前序预测状态 u_n(x) 进入离散残差"
+        "The network takes spatial coordinate x as input",
+        "Previous prediction u_n(x) enters the discrete residual"
       ]
     },
     {
       "dot": "emerald",
-      "title": "区间训练",
+      "title": "Interval training",
       "items": [
-        "q=50 个 stage 加 1 个终点输出",
-        "梯度增强只在冻结的关键区间启用"
+        "q=50 stages plus one endpoint output",
+        "Gradient enhancement is enabled only in the selected interval"
       ]
     },
     {
       "dot": "rose",
-      "title": "跨区间传递",
+      "title": "Between-interval transfer",
       "items": [
-        "终点预测成为下一段状态输入",
-        "当前网络参数作为下一段初始化"
+        "The endpoint prediction becomes the next interval's input state",
+        "Current network weights initialize the next interval"
       ]
     },
     {
       "dot": "amber",
-      "title": "评价边界",
+      "title": "Evaluation boundary",
       "items": [
-        "参考解不进入后续区间训练",
-        "训练完成后计算逐时刻误差和成本"
+        "The reference solution is excluded from later interval training",
+        "Time-step errors and costs are computed after training"
       ]
     }
   ]
