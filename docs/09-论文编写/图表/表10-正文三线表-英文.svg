@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="261" viewBox="0 0 1100 261" role="img" aria-labelledby="title">
+<title id="title">Table 10: residual-gradient component comparison</title>
+<rect width="1100" height="261" fill="#fff"/>
+<line x1="0" y1="10" x2="1100" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="78" x2="1100" y2="78" stroke="#222" stroke-width="1.4"/>
+<text x="110" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Constraint</text>
+<text x="310" y="33" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Mean endpoint</text>
+<text x="310" y="53" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">error</text>
+<text x="495" y="33" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Mean window</text>
+<text x="495" y="53" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">area</text>
+<text x="680" y="33" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Endpoint</text>
+<text x="680" y="53" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">improvement/%</text>
+<text x="860" y="33" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Area</text>
+<text x="860" y="53" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">improvement/%</text>
+<text x="1025" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">Mean time/h</text>
+<text x="17" y="99" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">All residuals (51)</text>
+<text x="383" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004735</text>
+<text x="573" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001622</text>
+<text x="753" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.23</text>
+<text x="933" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.08</text>
+<text x="1083" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">6.03</text>
+<text x="17" y="142" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Stage residuals (50)</text>
+<text x="383" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.004476</text>
+<text x="573" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.001591</text>
+<text x="753" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.52</text>
+<text x="933" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.05</text>
+<text x="1083" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5.77</text>
+<text x="17" y="185" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Endpoint residual (1)</text>
+<text x="383" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004492</text>
+<text x="573" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001654</text>
+<text x="753" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.69</text>
+<text x="933" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">57.11</text>
+<text x="1083" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5.69</text>
+<text x="17" y="228" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Extra training</text>
+<text x="383" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004887</text>
+<text x="573" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001641</text>
+<text x="753" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">62.45</text>
+<text x="933" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">61.44</text>
+<text x="1083" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">5.64</text>
+<line x1="0" y1="250" x2="1100" y2="250" stroke="#222" stroke-width="2.5"/>
+</svg>

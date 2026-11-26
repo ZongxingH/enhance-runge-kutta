@@ -164,9 +164,9 @@ def main() -> None:
     plt.close(fig)
 
     panels = {}
-    for name, seeds, template in (
-        ("Development", (42, 3407, 10086, 7, 2024), "burgers_q50_seed{seed}_n250_unified_baseline"),
-        ("Confirmation", (101, 1009, 5003, 12007, 65537),
+    for seeds, template in (
+        ((42, 3407, 10086, 7, 2024), "burgers_q50_seed{seed}_n250_unified_baseline"),
+        ((101, 1009, 5003, 12007, 65537),
          "formal_gradient/burgers_q50_seed{seed}_n250_formal_baseline"),
     ):
         for seed in seeds:
@@ -178,21 +178,16 @@ def main() -> None:
                     final_residual[int(record["interval"])] = float(record["sse_n"])
             next_errors = read_json(source / "eval_metrics.json")["step_relative_errors"]
             for interval in (3, 4, 5, 6):
-                panels.setdefault(interval, {}).setdefault(name, []).append(
+                panels.setdefault(interval, []).append(
                     (final_residual[interval], next_errors[interval + 2])
                 )
     fig, axes = plt.subplots(2, 2, figsize=(10, 7), constrained_layout=True)
-    for ax, (interval, groups) in zip(axes.flat, panels.items()):
-        for name, values in groups.items():
-            values = np.asarray(values)
-            rho = spearmanr(values[:, 0], values[:, 1]).statistic
-            ax.scatter(values[:, 0], values[:, 1], s=45,
-                       color="#bd423c" if name == "Development" else "#286a9b",
-                       label=f"{name} (rho={rho:.1f})")
+    for ax, (interval, values) in zip(axes.flat, panels.items()):
+        values = np.asarray(values)
+        ax.scatter(values[:, 0], values[:, 1], s=45, color="#286a9b")
         ax.set(title=f"Interval {interval}: residual vs next-step error",
                xlabel="Final training residual", ylabel="Error one interval later")
         ax.grid(alpha=0.2)
-        ax.legend(fontsize=8)
     fig.savefig(DEST / "residual_next_error_scatter.png", dpi=180)
     plt.close(fig)
     print(f"{len(rows)} paired rows -> {DEST}")

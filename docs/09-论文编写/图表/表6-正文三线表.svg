@@ -4,10 +4,10 @@
 <line x1="0" y1="10" x2="922" y2="10" stroke="#222" stroke-width="2.5"/>
 <line x1="0" y1="60" x2="922" y2="60" stroke="#222" stroke-width="1.4"/>
 <text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">黏性</text>
-<text x="124.5" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">三个种子的触发区间</text>
+<text x="124.5" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">三次运行的触发区间</text>
 <text x="488.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">梯度面积平均改善</text>
 <text x="732.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">增加训练量面积平均改善</text>
-<text x="904.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">梯度改善种子数</text>
+<text x="904.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">梯度改善次数</text>
 <text x="17" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.005/π</text>
 <text x="124.5" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">t=0.4 → 0.5</text>
 <text x="488.5" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">19.97%</text>

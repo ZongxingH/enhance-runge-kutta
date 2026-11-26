@@ -94,15 +94,13 @@ def cost_effect_figure() -> None:
         (axes[0], "auc_improvement_pct", "Post-intervention error area"),
         (axes[1], "endpoint_improvement_pct", "Endpoint error at t = 0.9"),
     ):
-        for seed, key, extra in pairs:
+        for _, key, extra in pairs:
             x_key, x_extra = float(key["branch_hours"]), float(extra["branch_hours"])
             y_key, y_extra = float(key[field]), float(extra[field])
             axis.plot((x_key, x_extra), (y_key, y_extra), color="#aeb4ba", linewidth=1.2, zorder=1)
-            axis.annotate(str(seed), ((x_key + x_extra) / 2, (y_key + y_extra) / 2),
-                          xytext=(0, 5), textcoords="offset points", ha="center", fontsize=7.5, color="#41464b")
             axis.scatter(x_key, y_key, marker="s", s=50, color="#bd423c", zorder=3)
             axis.scatter(x_extra, y_extra, marker="o", s=48, color="#286a9b", zorder=3)
-        axis.set(title=title, xlabel="Branch runtime (h)", ylabel="Improvement over baseline (%)")
+        axis.set(title=title, xlabel="Post-intervention training time (h)", ylabel="Improvement over baseline (%)")
         axis.grid(alpha=0.18)
     axes[0].scatter([], [], marker="s", s=50, color="#bd423c", label="Key gradient")
     axes[0].scatter([], [], marker="o", s=48, color="#286a9b", label="Extra ordinary Adam")
@@ -113,7 +111,7 @@ def cost_effect_figure() -> None:
 
 def indicator_figure() -> None:
     groups = (
-        ("Nominal Burgers (0.01/pi)", [OUTPUTS / "formal_gradient" / f"burgers_q50_seed{s}_n250_formal_baseline/critical_interval_indicator.json" for s in FORMAL_SEEDS], "#bd423c"),
+        ("Burgers (0.01/pi)", [OUTPUTS / "formal_gradient" / f"burgers_q50_seed{s}_n250_formal_baseline/critical_interval_indicator.json" for s in FORMAL_SEEDS], "#bd423c"),
         ("Lower viscosity (0.005/pi)", [OUTPUTS / "formal_viscosity" / f"burgers_nu_0p005_seed{s}/critical_interval_indicator.json" for s in VISCOSITY_SEEDS], "#7a5caa"),
         ("Higher viscosity (0.02/pi)", [OUTPUTS / "formal_viscosity" / f"burgers_nu_0p020_seed{s}/critical_interval_indicator.json" for s in VISCOSITY_SEEDS], "#286a9b"),
         ("Smooth heat equation", [OUTPUTS / "formal_heat" / f"heat_q50_seed{s}/heat_trigger_check.json" for s in VISCOSITY_SEEDS], "#42836e"),
@@ -128,12 +126,12 @@ def indicator_figure() -> None:
         for row in values:
             axis.plot(range(8), row, color=color, alpha=0.27, linewidth=1)
         axis.plot(range(8), values.mean(axis=0), color=color, marker="o", markersize=4, linewidth=2.1,
-                  label="Seed mean")
+                  label="Mean")
         triggers = [item["selected_interval"] for item in decisions]
         if all(value is not None for value in triggers) and len(set(triggers)) == 1:
             axis.axvline(triggers[0], color=color, linestyle=":", linewidth=1.4, label=f"First trigger: {triggers[0]}")
-        axis.axhline(0.40, color="#333333", linestyle="--", linewidth=1.1, label="Frozen threshold")
-        axis.set(title=title, xlabel="Input interval (0-based)", ylabel="Predicted-state indicator C_n",
+        axis.axhline(0.40, color="#333333", linestyle="--", linewidth=1.1, label="Fixed threshold")
+        axis.set(title=title, xlabel="Interval index", ylabel="Predicted-state indicator C_n",
                  xticks=range(8), ylim=(0.0, 1.12))
         axis.grid(alpha=0.15)
         axis.legend(loc="upper left", frameon=False, fontsize=8)

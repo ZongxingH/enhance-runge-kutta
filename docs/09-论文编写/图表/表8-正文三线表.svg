@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1156" height="332" viewBox="0 0 1156 332" role="img" aria-labelledby="title">
-<title id="title">两个方程的逐种子同任务对照</title>
+<title id="title">两个方程的逐次同任务对照</title>
 <rect width="1156" height="332" fill="#fff"/>
 <line x1="0" y1="10" x2="1156" y2="10" stroke="#222" stroke-width="2.5"/>
 <line x1="0" y1="60" x2="1156" y2="60" stroke="#222" stroke-width="1.4"/>
 <text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">方程</text>
-<text x="217" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">种子</text>
+<text x="217" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">编号</text>
 <text x="404.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">SR-PINN-RK 终点</text>
 <text x="588" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 八段终点</text>
 <text x="771.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 全域终点</text>
