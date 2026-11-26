@@ -1,38 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="261" viewBox="0 0 1100 261" role="img" aria-labelledby="title">
-<title id="title">残差梯度分量比较的汇总结果</title>
-<rect width="1100" height="261" fill="#fff"/>
-<line x1="0" y1="10" x2="1100" y2="10" stroke="#222" stroke-width="2.5"/>
-<line x1="0" y1="78" x2="1100" y2="78" stroke="#222" stroke-width="1.4"/>
-<text x="110" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">梯度约束</text>
-<text x="310" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">平均终点误差</text>
-<text x="495" y="33" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">平均共同窗口</text>
-<text x="495" y="53" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">面积</text>
-<text x="680" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">终点改善/%</text>
-<text x="860" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">面积改善/%</text>
-<text x="1025" y="43" dominant-baseline="middle" text-anchor="middle" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#222">平均耗时/h</text>
-<text x="17" y="99" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">完整残差（51项）</text>
-<text x="383" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004735</text>
-<text x="573" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001622</text>
-<text x="753" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.23</text>
-<text x="933" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.08</text>
-<text x="1083" y="99" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">6.03</text>
-<text x="17" y="142" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">仅阶段残差（50项）</text>
-<text x="383" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.004476</text>
-<text x="573" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.001591</text>
-<text x="753" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.52</text>
-<text x="933" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.05</text>
-<text x="1083" y="142" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5.77</text>
-<text x="17" y="185" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">仅终点残差（1项）</text>
-<text x="383" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004492</text>
-<text x="573" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001654</text>
-<text x="753" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">58.69</text>
-<text x="933" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">57.11</text>
-<text x="1083" y="185" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5.69</text>
-<text x="17" y="228" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">增加训练量对照</text>
-<text x="383" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.004887</text>
-<text x="573" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.001641</text>
-<text x="753" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">62.45</text>
-<text x="933" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">61.44</text>
-<text x="1083" y="228" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">5.64</text>
-<line x1="0" y1="250" x2="1100" y2="250" stroke="#222" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="332" viewBox="0 0 1156 332" role="img" aria-labelledby="title">
+<title id="title">两个方程的逐次同任务对照</title>
+<rect width="1156" height="332" fill="#fff"/>
+<line x1="0" y1="10" x2="1156" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="60" x2="1156" y2="60" stroke="#222" stroke-width="1.4"/>
+<text x="17" y="36" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">方程</text>
+<text x="217" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">编号</text>
+<text x="404.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">SR-PINN-RK 终点</text>
+<text x="588" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 八段终点</text>
+<text x="771.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 全域终点</text>
+<text x="955" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 八段面积</text>
+<text x="1138.5" y="36" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">dtPINN 全域面积</text>
+<text x="17" y="82" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Burgers</text>
+<text x="217" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101</text>
+<text x="404.5" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.01219</text>
+<text x="588" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.19609</text>
+<text x="771.5" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01934</text>
+<text x="955" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.07005</text>
+<text x="1138.5" y="82" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.00783</text>
+<text x="17" y="125" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Burgers</text>
+<text x="217" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1009</text>
+<text x="404.5" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.02493</text>
+<text x="588" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.04665</text>
+<text x="771.5" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.00554</text>
+<text x="955" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01011</text>
+<text x="1138.5" y="125" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.00342</text>
+<text x="17" y="168" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Burgers</text>
+<text x="217" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5003</text>
+<text x="404.5" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.00635</text>
+<text x="588" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.08658</text>
+<text x="771.5" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.02719</text>
+<text x="955" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.02818</text>
+<text x="1138.5" y="168" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01053</text>
+<text x="17" y="211" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="217" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">101</text>
+<text x="404.5" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.00401</text>
+<text x="588" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.03216</text>
+<text x="771.5" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.61606</text>
+<text x="955" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01136</text>
+<text x="1138.5" y="211" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.28073</text>
+<text x="17" y="254" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="217" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">1009</text>
+<text x="404.5" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.01805</text>
+<text x="588" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.03799</text>
+<text x="771.5" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.62877</text>
+<text x="955" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01565</text>
+<text x="1138.5" y="254" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.28075</text>
+<text x="17" y="297" dominant-baseline="middle" text-anchor="start" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="217" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">5003</text>
+<text x="404.5" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#222">0.01592</text>
+<text x="588" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.03219</text>
+<text x="771.5" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.07444</text>
+<text x="955" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.01053</text>
+<text x="1138.5" y="297" dominant-baseline="middle" text-anchor="end" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#222">0.02644</text>
+<line x1="0" y1="321" x2="1156" y2="321" stroke="#222" stroke-width="2.5"/>
 </svg>
