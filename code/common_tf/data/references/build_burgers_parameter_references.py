@@ -17,13 +17,20 @@ FINE_NX = 4096
 FINE_DT = 5.0e-5
 
 
-def solve(viscosity: float, nx: int, dt: float, x_target: np.ndarray, t_target: np.ndarray) -> np.ndarray:
+def solve(
+    viscosity: float,
+    nx: int,
+    dt: float,
+    x_target: np.ndarray,
+    t_target: np.ndarray,
+    amplitude: float = 1.0,
+) -> np.ndarray:
     x = np.linspace(-1.0, 1.0, nx, endpoint=False)
     modes = np.fft.fftfreq(nx) * nx
     wave_numbers = np.pi * modes
     keep = np.abs(modes) <= nx // 3
     diffusion_half_step = np.exp(-viscosity * wave_numbers**2 * dt / 2.0)
-    u = -np.sin(np.pi * x)
+    u = -amplitude * np.sin(np.pi * x)
 
     def advection(values: np.ndarray) -> np.ndarray:
         spectrum = np.fft.fft(values)

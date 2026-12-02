@@ -281,14 +281,8 @@ def compute_loss_terms(
         else:
             raise ValueError(f"Unsupported gradient.method: {gradient_method}")
         gradient_target = str(gradient_cfg.get("target", "all_residuals"))
-        if gradient_target == "all_residuals":
-            gradient_values = residual_x
-            residual_values = gradient_residual_stack
-        elif gradient_target == "final_residual":
-            gradient_values = residual_x[:, -1:]
-            residual_values = gradient_residual_stack[:, -1:]
-        else:
-            raise ValueError(f"Unsupported gradient.target: {gradient_target}")
+        gradient_values = select_gradient_components(residual_x, gradient_target)
+        residual_values = select_gradient_components(gradient_residual_stack, gradient_target)
         gradient_weighting = str(gradient_cfg.get("weighting", "none"))
         residual_risk = tf.reduce_mean(tf.square(residual_values))
         # 基础损失 sse_n 是 reduce_sum，因此梯度风险也使用 reduce_sum。
@@ -297,13 +291,16 @@ def compute_loss_terms(
         # 的项数不同，只保留为历史探索，不能沿用这一权重解释。
         # 修正前此处是 reduce_mean，使 weight 与 wgi 相差 N*C 倍（250*51=12750），
         # 该超参失去可解释量纲（见 docs/02-实验方案/2026-09-23-已跑实验与待跑实验.md 第三节）。
+        component_scale = float(gradient_cfg.get("component_scale", 1.0))
+        if not np.isfinite(component_scale) or component_scale <= 0:
+            raise ValueError("gradient.component_scale must be finite and positive")
         if gradient_weighting == "none":
-            sse_g = tf.reduce_sum(tf.square(gradient_values))
+            sse_g = component_scale * tf.reduce_sum(tf.square(gradient_values))
         elif gradient_weighting == "residual_magnitude":
             scores = tf.stop_gradient(tf.abs(residual_values))
             mean_score = tf.reduce_mean(scores) + tf.cast(1.0e-12, model.dtype)
             weights = tf.stop_gradient(scores / mean_score)
-            sse_g = tf.reduce_sum(weights * tf.square(gradient_values))
+            sse_g = component_scale * tf.reduce_sum(weights * tf.square(gradient_values))
             residual_risk = tf.reduce_mean(weights * tf.square(residual_values))
         else:
             raise ValueError(f"Unsupported gradient.weighting: {gradient_weighting}")
@@ -392,6 +389,16 @@ def slice_training_batch(batch: dict[str, tf.Tensor], start: int, stop: int) -> 
     return sliced
 
 
+def select_gradient_components(values: tf.Tensor, target: str) -> tf.Tensor:
+    if target == "all_residuals":
+        return values
+    if target == "stage_residuals":
+        return values[:, :-1]
+    if target == "final_residual":
+        return values[:, -1:]
+    raise ValueError(f"Unsupported gradient.target: {target}")
+
+
 def compute_plain_gradient_penalty(
     model: RKNetwork,
     batch: dict[str, tf.Tensor],
@@ -407,16 +414,16 @@ def compute_plain_gradient_penalty(
     else:
         raise ValueError(f"Unsupported gradient.method: {method}")
     target = str(gradient_cfg.get("target", "final_residual"))
-    if target == "final_residual":
-        residual_x = residual_x[:, -1:]
-    elif target != "all_residuals":
-        raise ValueError(f"Unsupported gradient.target: {target}")
+    residual_x = select_gradient_components(residual_x, target)
     if str(gradient_cfg.get("weighting", "none")) != "none":
         raise ValueError("gradient microbatch currently requires gradient.weighting=none")
     if str(gradient_cfg.get("normalize", "none")) != "none":
         raise ValueError("gradient microbatch currently requires gradient.normalize=none")
     # 与 compute_loss_terms 保持一致：返回**求和**而非均值（见该函数内的归一化口径说明）。
-    return tf.reduce_sum(tf.square(residual_x))
+    component_scale = float(gradient_cfg.get("component_scale", 1.0))
+    if not np.isfinite(component_scale) or component_scale <= 0:
+        raise ValueError("gradient.component_scale must be finite and positive")
+    return component_scale * tf.reduce_sum(tf.square(residual_x))
 
 
 def adam_gradients_with_microbatch(

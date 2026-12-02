@@ -1,0 +1,66 @@
+{
+  "source_dir": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/code/enhance_sr_pinn_rk/outputs/burgers_q50_seed42_n250_unified_baseline",
+  "arm": "gradient_prevent",
+  "start_interval": 7,
+  "interval_count": 1,
+  "gradient_weight": 0.001,
+  "gradient_epsilon": 0.001,
+  "gradient_target": "all_residuals",
+  "component_scale": 1.0,
+  "microbatch_size": 25,
+  "memory_soft_limit_mb": 12000.0,
+  "apply_to_lbfgs": false,
+  "checkpoint_match_max_abs": 0.0,
+  "adam_epochs": 1000,
+  "start_interval_adam_epochs": 1000,
+  "lbfgs_max_iter": 350,
+  "full_original_schedule": true,
+  "intervals": [
+    {
+      "interval": 7,
+      "input_time": 0.8,
+      "output_time": 0.9,
+      "gradient_enabled": true,
+      "adam_epochs": 1000,
+      "metrics": {
+        "all": 0.0035478333532273985,
+        "shock": 0.004247258917000971,
+        "mid": 0.002913631055768084,
+        "far": 0.0039736033255653785,
+        "max_absolute_error": 0.005414031847623013,
+        "zero_crossing": -5.122859923116854e-07,
+        "reference_zero_crossing": 2.566089701838692e-14,
+        "shock_shift": -5.122860179725824e-07
+      },
+      "original_metrics": {
+        "all": 0.0037853530526231536,
+        "shock": 0.00540725350921014,
+        "mid": 0.002888798537958855,
+        "far": 0.004012889994283682,
+        "max_absolute_error": 0.0071438778482944,
+        "zero_crossing": -4.9551621805052e-06,
+        "reference_zero_crossing": 2.566089701838692e-14,
+        "shock_shift": -4.955162206166097e-06
+      },
+      "baseline_reproduction_max_abs": null,
+      "adam_final": {
+        "loss": 0.10964159667491913,
+        "sse_n": 0.026850149035453796,
+        "sse_b": 0.00016031553968787193,
+        "sse_g": 82.63113403320312,
+        "sse_g_loss": 0.08263113349676132
+      },
+      "lbfgs": {
+        "success": false,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "loss": 0.005178343039005995,
+        "nit": 350,
+        "nfev": 370,
+        "grad_inf_norm": 0.015683582052588463,
+        "stopped_by_loss_threshold": false
+      }
+    }
+  ],
+  "peak_memory_mb": 5932.296875,
+  "elapsed_seconds": 12631.505767832976
+}

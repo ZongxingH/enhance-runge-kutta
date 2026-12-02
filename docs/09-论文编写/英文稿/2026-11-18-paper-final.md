@@ -8,13 +8,9 @@
 
 ## Abstract
 
-&nbsp;&nbsp;Runge-Kutta self-regressive physics-informed neural networks (SR-PINN-RK) advance by using each interval's terminal prediction as the next training label. Prediction errors then enter subsequent intervals, even when the current physical residual is small. We examine how error propagates, when intervention helps, and whether a residual-gradient constraint is more useful than additional ordinary optimization.
+&nbsp;&nbsp;SR-PINN-RK uses each interval’s terminal prediction as the next input label, so state errors can persist despite small discrete residuals. We separate next-step error algebraically into the retraining response to a changed input state and the error remaining under an exact input. Matched state-replacement runs examine these terms, and a local response assumption yields a conditional recursion. A steepness indicator computed from available predictions selects an intervention interval. We compare residual-gradient training there with additional ordinary Adam optimization under matched starting conditions.
 
-&nbsp;&nbsp;We split next-step error into the retraining response to a changed input state and the error remaining with an exact input. A local response assumption then yields a conditional recursion. Controlled comparisons examine state replacement, parameter reinitialization, intervention timing, and training effort. During Adam in one selected interval, the gradient constraint covers all discrete Runge-Kutta residual components; predicted-state steepness selects the interval without reference data.
-
-&nbsp;&nbsp;Across five independent runs of Burgers at $\nu=0.01/\pi$, key-interval gradient intervention outperforms earlier and later intervention, reducing mean common-window error-curve area by 59.06% relative to baseline. Additional ordinary optimization in the key interval reduces it by 62.31%, performs better in four of the five runs, and takes less time on average. Gradient intervention helps at lower Burgers viscosity but has no stable advantage at higher viscosity or on Allen-Cahn. The rule triggers in none of three smooth heat-equation runs. State replacement and finite perturbations identify previous-state error as a propagation path without certifying a global error bound. The findings define intervention timing and its limits rather than universal cost-matched gradient superiority.
-
-&nbsp;&nbsp;With Burgers initial condition $u(0,x)=-0.8\sin(\pi x)$, all five runs first triggered at $t=0.5\to0.6$. Gradient intervention reduced the common-window area by only 0.16% on average, whereas extra ordinary optimization reduced it by 15.43%. Constraining stage or endpoint residual gradients alone also yielded slightly lower mean endpoint error than constraining all residual gradients. These results do not show that the complete residual-gradient constraint is necessary or preferable at comparable cost.
+&nbsp;&nbsp;In five confirmation runs of nominal Burgers, key-interval gradient training reduced mean post-intervention error area by 59.06% relative to baseline; extra Adam reduced it by 62.31%, performed better in four runs, and took less time on average. An eight-interval scan ranked the selected interval first on three development seeds, which does not provide independent optimality evidence. With initial condition $u(0,x)=-0.8\sin(\pi x)$, all five runs triggered one interval later; gradient intervention improved two runs and extra Adam improved four. Stage-only and endpoint-only residual-gradient constraints also gave slightly lower mean endpoint error than the full constraint. Gradient gains were unstable at higher Burgers viscosity and on Allen-Cahn, while the smooth heat case never triggered. The indicator identifies an interval to examine, not a preferred treatment. The error recursion remains conditional and does not establish a global bound.
 
 **Keywords**: physics-informed neural network; implicit Runge-Kutta; self-regressive propagation; error propagation; key time interval; residual gradient
 
@@ -40,10 +36,10 @@
 
 ### 1.3 Research questions and contributions
 
-&nbsp;&nbsp;Two connected questions guide the study: how does an error in the previous prediction enter the next training interval, and, during rapid state change, where should a gradient constraint be applied and is it worth its cost? Four comparisons address them:
+&nbsp;&nbsp;The study follows three questions along the rollout: how does a previous prediction error enter the next training interval, how can a candidate interval be chosen from predictions alone, and, once selected, does a gradient constraint justify its cost relative to ordinary optimization? Four comparisons address them:
 
 1. State replacement, parameter reinitialization, and residual-error comparisons identify influential propagation paths. These experiments do not establish a sum of independent causal error terms.
-2. Early, key, and late interventions are compared on nominal Burgers. A predicted-state rule is tested for candidate-interval selection across the viscosities and initial conditions studied here.
+2. Early, key, and late interventions are compared on nominal Burgers, followed by an eight-interval scan on three development seeds. The predicted-state rule is also checked across the tested viscosities and a second initial condition.
 3. Gradient intervention and extra ordinary optimization are compared using common-window error-curve area, endpoint error, and measured time. Complete, stage-only, and endpoint-only residual-gradient components are ablated, while Allen-Cahn and heat-equation cases probe the limits.
 4. Finite perturbations and a local recursion are used to state precisely what the current theoretical evidence can support.
 
@@ -271,6 +267,8 @@ $$
 
 &nbsp;&nbsp;The early, key, and late gradient groups match their baselines before intervention; only the interval in which the constraint is active changes. Key gradient and extra ordinary optimization start from the same interval state and weights: the former adds a loss term, the latter adds Adam steps. The 8000-step limit was chosen from earlier runtime measurements and then held fixed. Because L-BFGS can stop early, “time matched” means approximate elapsed-time matching, not identical update counts or floating-point work.
 
+&nbsp;&nbsp;The eight-interval scan separately uses development seeds 42, 3407, and 2024, testing each interval from 0 to 7 as the sole gradient-intervention location. Interval 0 is trained from the known state; other branches start from the corresponding baseline checkpoints, and all reach $t=0.9$. Reference solutions enter only the post-training calculation of the best tested candidate and selection regret, not the trigger in Eq. (6). These development runs are kept separate from intervention-effect estimates on the five confirmation seeds.
+
 &nbsp;&nbsp;Each new Burgers viscosity uses three independent runs and Eq. (6) to select a candidate interval. Gradient intervention and an 8000-step Adam comparison are evaluated at that same interval. Allen-Cahn uses a predetermined $t=0.5\to0.6$ candidate; extra optimization raises the Adam maximum there to 9000. Heat checks the rule and also forces a negative-control intervention at $t=0.4\to0.5$; extra optimization uses 8000 Adam steps. All extra-optimization groups exclude the gradient term and resume their baseline settings in subsequent intervals. Mechanism analysis and intervention-effect evaluation use different random initializations and are reported separately.
 
 &nbsp;&nbsp;To assess interval selection under a different initial condition, we set $u(0,x)=-0.8\sin(\pi x)$ and generated an independent spectral reference. The maximum spatial- and temporal-refinement differences were $1.81\times10^{-9}$ and $5.21\times10^{-7}$. Five independent runs used the same network, threshold $C_n\ge0.40$, gradient weight $w_G=10^{-3}$, and optimization settings. At the selected interval, we compared the gradient constraint with additional Adam training.
@@ -291,7 +289,7 @@ $$
 A_{[t_a,t_b]}=\int_{t_a}^{t_b}E(t)\,\mathrm dt.
 $$
 
-&nbsp;&nbsp;Endpoint error at $t=0.9$ is also reported. Relative improvement is computed within each paired run as $(A_{\mathrm{base}}-A_{\mathrm{arm}})/A_{\mathrm{base}}$ before aggregation. The main common windows are $t=0.6$ to $0.9$ for reference-viscosity Burgers and Allen-Cahn, $t=0.5$ to $0.9$ for heat, and the first post-intervention time through $t=0.9$ for each new-viscosity Burgers case. Areas from different windows are not compared numerically across tasks.
+&nbsp;&nbsp;Endpoint error at $t=0.9$ is also reported. Relative improvement is computed within each paired run as $(A_{\mathrm{base}}-A_{\mathrm{arm}})/A_{\mathrm{base}}$ before aggregation. The main common windows are $t=0.6$ to $0.9$ for reference-viscosity Burgers and Allen-Cahn, $t=0.5$ to $0.9$ for heat, $t=0.6$ to $0.9$ for the second Burgers initial condition, and the first post-intervention time through $t=0.9$ for each new-viscosity Burgers case. The eight-interval scan uses $t=0.2$ to $0.9$ for every candidate. Areas from different windows are not compared numerically across tasks.
 
 &nbsp;&nbsp;We also report interval-exit error, Burgers shock-location shift, and training time. Improvement rates across independent runs are resampled with replacement 20,000 times to form percentile 95% intervals for the mean. Two-sided exact sign tests describe paired directions. Runs used to choose settings are excluded from intervention-effect evaluation. Groups of three to five runs cannot establish universal effects across tasks.
 
@@ -335,9 +333,11 @@ Figure 2. Discrete residual versus next-step true error under different random i
 
 &nbsp;&nbsp;Applying the same gradient constraint early, at the key interval, or late gives the same ranking in all five runs: the key group has lower common-window area and endpoint error than the other two. The key interval, $t=0.4\to0.5$, coincides with rapid steepening and still leaves several steps to inherit its terminal state. Early local gains do not persist as consistently; by the late interval, part of the displacement has already entered the rollout.
 
+&nbsp;&nbsp;Figure 3 shows the mean nominal Burgers trajectory in the upper-left panel. The other panels preview the viscosity, Allen-Cahn, and heat comparisons detailed in Sections 5.4 and 5.5. These curves average run-wise errors; the paired tables retain their variation.
+
 ![Figure 3: relative-error trajectories across the tested equations and Burgers viscosities](../图表/图1-正式实验误差曲线.png)
 
-Figure 3. Time-resolved relative error across the tested settings: reference-viscosity Burgers (upper left), two other Burgers viscosities, Allen-Cahn, and heat.
+Figure 3. Mean time-resolved relative error across runs on a logarithmic scale: reference-viscosity Burgers (upper left), two other Burgers viscosities, Allen-Cahn, and heat.
 
 **Table 4. Nominal Burgers error-curve area by gradient-intervention interval, $t=0.6$ to $0.9$**
 
@@ -365,6 +365,14 @@ Figure 3. Time-resolved relative error across the tested settings: reference-vis
 
 &nbsp;&nbsp;Both the absolute-gradient threshold and Eq. (6) first select interval 3 in all ten runs (Appendix Table A3). Input-state $C_n$ lies between 0.175 and 0.183 for interval 2, then rises to 0.621–0.649 for interval 3. Thus the two rules agree on these ten Burgers trajectories at the reference viscosity; the check does not extend to other initial conditions or grids.
 
+&nbsp;&nbsp;We also scanned every candidate interval from 0 to 7 on three development seeds, activating the gradient term in only one interval per branch. Interval 0 was trained from the known initial state; the other branches started from their corresponding baseline checkpoints. The prediction-only rule selected interval 3 in all three seeds. Over the common $t=0.2$ to $0.9$ window, interval 3 had both the smallest area and the lowest endpoint error among the eight candidates for each seed, giving zero observed endpoint selection regret relative to the post hoc best candidate. Endpoint errors for seeds 42, 3407, and 2024 at interval 3 were 0.003376, 0.004315, and 0.035095; Appendix Table A7 reports all candidates. These seeds were involved in rule development. This scan describes the tested development trajectories and does not establish optimality on independent seeds, other initial states, or other equations.
+
+&nbsp;&nbsp;Figure 4 divides each candidate's error by the error of rule-selected interval 3 within the same seed, making the timing ranking visible across the three development runs' different error scales. Both metrics are lowest at interval 3; Appendix Table A7 gives the absolute values. These ratios describe development trajectories and are not improvement estimates on independent confirmation runs.
+
+![Figure 4: Eight-interval gradient-intervention timing scan](../图表/图4-八区间梯度时机扫描.png)
+
+Figure 4. Endpoint error and common-window area relative to rule-selected interval 3 across eight intervention times on three development seeds. Blue outlines mark the selected interval.
+
 &nbsp;&nbsp;Interval 3 does not have the largest mean one-step perturbation response. Across three runs and four boundary-preserving perturbations, mean response ratios are about 2.215, 1.671, and 0.790 in the early, key, and late intervals. Key-interval responses, however, range from 0.274 to 4.713 across directions. A single mean amplification ratio therefore does not explain the timing result. Rapid steepening, heterogeneous responses, and several remaining transfer steps may jointly matter. This interpretation combines two experiments; it does not isolate a causal mechanism.
 
 ### 5.3 Time-matched comparison: extra ordinary optimization is often better
@@ -373,11 +381,11 @@ Figure 3. Time-resolved relative error across the tested settings: reference-vis
 
 &nbsp;&nbsp;The two interventions spend their computation differently. Gradient training evaluates spatial derivatives of all 51 residual components; extra optimization repeats base-loss updates. Their elapsed times are about 5.66–6.26 h and 5.54–5.73 h, respectively (Appendix Table A4). Ordinary optimization achieves the preceding result at similar, and on average lower, cost. It is therefore essential to the decision of whether the gradient term is worth enabling.
 
-Figure 4 connects the two interventions in each run, showing both area and endpoint improvement against measured time. Extra ordinary Adam training is both faster and more accurate in four pairs; the remaining pair favors gradient training. Runtime begins at the intervention interval and excludes earlier training common to both groups.
+Figure 5 connects the two interventions in each run, showing both area and endpoint improvement against measured time. Extra ordinary Adam training is both faster and more accurate in four pairs; the remaining pair favors gradient training. Runtime begins at the intervention interval and excludes earlier training common to both groups.
 
-![Figure 4: Paired improvements and runtimes for key-interval interventions](../图表/图5-关键区间成本误差配对.png)
+![Figure 5: Paired improvements and runtimes for key-interval interventions](../图表/图5-关键区间成本误差配对.png)
 
-Figure 4. Paired error improvements and training times for key-gradient and extra-Adam interventions in Burgers at the reference viscosity.
+Figure 5. Paired error improvements and training times for key-gradient and extra-Adam interventions in Burgers at the reference viscosity.
 
 &nbsp;&nbsp;At the key interval's exit, gradient error is below baseline in four of five runs; by $t=0.9$, this holds in all five. Extra optimization improves both times in every run. Both treatments change the ensuing rollout, so these two observations cannot allocate the gain between newly formed interval error and subsequent response.
 
@@ -385,11 +393,11 @@ Figure 4. Paired error improvements and training times for key-gradient and extr
 
 &nbsp;&nbsp;Changing Burgers viscosity moves the interval selected by Eq. (6). All three runs agree within each viscosity, but the gradient intervention does not benefit both settings.
 
-Figure 5 shows $C_n$ along each baseline rollout. Lower and reference Burgers viscosities first cross 0.40 in interval 3; higher viscosity crosses in interval 4. Heat stays well below the threshold. Thin lines are individual runs and thick lines their group means. The plot shows only predicted-state information available before intervention, not post-intervention errors.
+Figure 6 shows $C_n$ along each baseline rollout. Lower and reference Burgers viscosities first cross 0.40 in interval 3; higher viscosity crosses in interval 4. Heat stays well below the threshold. Thin lines are individual runs and thick lines their group means. The plot shows only predicted-state information available before intervention, not post-intervention errors.
 
-![Figure 5: Reference-free indicator across Burgers viscosities and heat](../图表/图6-无参考解指标跨任务触发.png)
+![Figure 6: Reference-free indicator across Burgers viscosities and heat](../图表/图6-无参考解指标跨任务触发.png)
 
-Figure 5. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines mark the frozen threshold and vertical dotted lines the first crossing.
+Figure 6. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines mark the frozen threshold and vertical dotted lines the first crossing.
 
 **Table 6. New-viscosity Burgers trigger times and intervention effects**
 
@@ -424,7 +432,7 @@ Figure 5. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines
 
 &nbsp;&nbsp;When the Burgers initial condition changed from $-\sin(\pi x)$ to $-0.8\sin(\pi x)$, all five runs first crossed $C_n\ge0.40$ in interval 4, $t=0.5\to0.6$. The indicator therefore selected the same candidate interval across these runs, but this result does not establish validity for other initial conditions.
 
-&nbsp;&nbsp;Over the common $t=0.5$ to $0.9$ window, mean error-curve areas were $1.144\times10^{-3}$ for baseline, $1.128\times10^{-3}$ for gradient intervention, and $9.629\times10^{-4}$ for extra ordinary optimization. Improvement was computed within each run before averaging, giving 0.16% and 15.43% for the two interventions; these values need not equal ratios of the mean areas. Gradient improved 2/5 runs and extra optimization 4/5. Mean endpoint improvements were 0.21% and 13.92%, and mean training times were 4.97 h and 4.26 h, respectively. Gradient intervention did not show a stable benefit under this initial condition, whereas extra ordinary optimization performed better.
+&nbsp;&nbsp;Over the common $t=0.6$ to $0.9$ window, mean error-curve areas were $1.144\times10^{-3}$ for baseline, $1.128\times10^{-3}$ for gradient intervention, and $9.629\times10^{-4}$ for extra ordinary optimization. Improvement was computed within each run before averaging, giving 0.16% and 15.43% for the two interventions; these values need not equal ratios of the mean areas. Gradient improved 2/5 runs and extra optimization 4/5. Mean endpoint improvements were 0.21% and 13.92%, and mean training times were 4.97 h and 4.26 h, respectively. Gradient intervention did not show a stable benefit under this initial condition, whereas extra ordinary optimization performed better.
 
 **Table 8. Intervention results for Burgers with a different initial condition**
 
@@ -432,7 +440,7 @@ Figure 5. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines
 
 ![Table 8: three-rule table](../图表/表8-正文三线表-英文.svg)
 
-&nbsp;&nbsp;The area window in Table 8 is $t=0.5$ to $0.9$; the full run-wise results are given in Appendix Table A5. The indicator can identify a candidate interval, but a threshold crossing alone does not determine which intervention to use.
+&nbsp;&nbsp;The area window in Table 8 is $t=0.6$ to $0.9$; the full run-wise results are given in Appendix Table A5. The indicator can identify a candidate interval, but a threshold crossing alone does not determine which intervention to use.
 
 ### 5.7 Residual-gradient component ablation
 
@@ -452,9 +460,9 @@ Figure 5. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines
 
 &nbsp;&nbsp;The ranking of the two dtPINN modes reverses across equations. Full-domain training gives lower area and endpoint error than eight-interval training in all three Burgers runs; eight-interval training is more accurate in all three Allen-Cahn runs. Whether temporal decomposition helps depends on the equation and its implementation.
 
-![Figure 6: dtPINN modes and SR-PINN-RK error trajectories](../图表/图4-dtPINN正式对照误差曲线.png)
+![Figure 7: dtPINN modes and SR-PINN-RK error trajectories](../图表/图4-dtPINN正式对照误差曲线.png)
 
-Figure 6. Error trajectories of two dtPINN training modes and SR-PINN-RK.
+Figure 7. Error trajectories of two dtPINN training modes and SR-PINN-RK.
 
 **Table 10. Run-wise same-task comparison on two equations**
 
@@ -477,9 +485,9 @@ Figure 6. Error trajectories of two dtPINN training modes and SR-PINN-RK.
 
 &nbsp;&nbsp;Across nine observations from three Burgers runs and three intervals, $\|\eta_n\|$ correlates with next-step true error at Spearman 0.917. It is computed by retraining from the reference input state with inherited weights, so it ranks the observed cases well but cannot be used for interval selection during rollout.
 
-![Figure 7: Mixed interval-error proxy versus true next-step error](../图表/图2-局部误差代理散点图.png)
+![Figure 8: Mixed interval-error proxy versus true next-step error](../图表/图2-局部误差代理散点图.png)
 
-Figure 7. Mixed interval-error proxy versus true next-step error.
+Figure 8. Mixed interval-error proxy versus true next-step error.
 
 &nbsp;&nbsp;An earlier additive empirical score covers eight of nine true errors, but its median estimate is about 2.03 times the true value. It also adds a finite-direction parameter response to $\eta_n$, which already reflects inherited weights and may count part of that effect twice. We retain this failed quantitative check without presenting the score as an error bound or transferring its Burgers correlation to Allen-Cahn or heat.
 
@@ -495,15 +503,15 @@ Figure 7. Mixed interval-error proxy versus true next-step error.
 
 ### 6.2 Role and cost of the gradient term
 
-&nbsp;&nbsp;Constraining the complete discrete Runge-Kutta residual in one interval improves the subsequent Burgers trajectory at the reference viscosity. Yet ordinary extra training under the same starting conditions often produces a comparable or larger gain. The practical lesson from these experiments is to identify an interval worth attention, then compare possible treatments there by error and cost; a threshold crossing alone does not justify enabling gradient training.
+&nbsp;&nbsp;Intervention time and treatment need separate decisions. On nominal Burgers, gradient training in interval 3 outperformed the earlier and later choices in five confirmation runs. An eight-interval scan also ranked interval 3 first on three development seeds, although zero observed regret on development seeds is not an independent optimality result. Once an interval is selected, extra ordinary optimization often gives a comparable or larger gain; choosing the time correctly does not establish added value for the gradient term.
 
-&nbsp;&nbsp;Equation (6) moves the candidate interval across Burgers viscosities, indicating when steepness warrants attention. At higher viscosity, however, gradient training improves area in none of three runs. The indicator identifies a time to inspect, not a treatment to prescribe. Its choice of intervention needs a separate check under the target equation and training effort.
+&nbsp;&nbsp;The fixed threshold selects different intervals as viscosity or initial condition changes, suggesting when predicted-state steepness warrants attention. Gradient training improves only two of five runs under the second initial condition and improves area in none of three higher-viscosity runs. The component comparison also finds no stable advantage from constraining all 51 residuals. Equation (6) is therefore a candidate-time signal, not a prescription for the treatment or its components. Its explicit dependence on grid spacing requires a separate check when the spatial grid changes.
 
 &nbsp;&nbsp;This method does not include residual-adaptive point placement. The original gPINN work [3] and residual- or gradient-driven sampling studies [16,17] show that point placement is a separate design variable. Changing spatial sampling together with intervention time and gradient constraints would obscure the source of any benefit in the present experiment.
 
 ### 6.3 Applicability limits
 
-&nbsp;&nbsp;The study covers one-dimensional equations, three Burgers viscosities, one additional Burgers initial condition, and three to five runs per setting. The rule selects the same candidate interval under the additional initial condition, but this does not establish validity for other initial conditions. The Burgers interval and threshold 0.40 were set in earlier runs and checked under other random initializations, but still require fresh validation for new grids or spatial dimensions. Allen-Cahn's fixed-interval negative result and heat's non-triggering behavior define part of this boundary.
+&nbsp;&nbsp;The study covers one-dimensional equations, three Burgers viscosities, one additional Burgers initial condition, and three to five runs per setting. The rule selects interval 4 under the additional initial condition, one interval later than under the original initial state; this does not establish validity for other initial conditions. The Burgers interval and threshold 0.40 were set in earlier runs and checked under other random initializations, but still require fresh validation for new grids or spatial dimensions. Allen-Cahn's fixed-interval negative result and heat's non-triggering behavior define part of this boundary.
 
 &nbsp;&nbsp;As an efficiency reference, an independent Burgers solver with 4,096 internal spatial points and time step $5\times10^{-5}$ takes about 5.04 s. Its terminal state differs from the public reference by about $2.29\times10^{-4}$ in relative norm. Our objective is to examine propagation in a neural solver, not to claim a speed advantage on this one-dimensional forward task.
 
@@ -519,7 +527,7 @@ Figure 7. Mixed interval-error proxy versus true next-step error.
 
 ## Declarations
 
-**Data and code availability**: Training code, configurations, prediction data, and run-wise results are available in the [project repository](https://github.com/ZongxingH/enhance-runge-kutta). Model weights are not included.
+**Data and code availability**: The run-wise errors, areas, runtimes, and trigger decisions needed to check the main comparisons are included in the text and Appendix A. Training code, configurations, reference data, and full prediction arrays are available from the authors. Model weights are not part of the manuscript's supplementary data.
 
 **Funding**: [To be provided by the authors; state "none" if no funding was received.]
 
@@ -577,7 +585,7 @@ Figure 7. Mixed interval-error proxy versus true next-step error.
 | 12007 | 22.74 | 78.95 | 0.180 | 0.626 | 3 / 3 |
 | 65537 | 22.07 | 79.15 | 0.175 | 0.630 | 3 / 3 |
 
-&nbsp;&nbsp;Table A4 gives training times for the two key-interval interventions in Table 5. Each time begins at the intervention interval and ends at $t=0.9$; common earlier training is excluded. Together with Table 5's area and endpoint errors, these values reproduce every pair in Figure 4.
+&nbsp;&nbsp;Table A4 gives training times for the two key-interval interventions in Table 5. Each time begins at the intervention interval and ends at $t=0.9$; common earlier training is excluded. Together with Table 5's area and endpoint errors, these values reproduce every pair in Figure 5.
 
 **Table A4. Run-wise training times for two Burgers key-interval interventions**
 
@@ -589,17 +597,27 @@ Figure 7. Mixed interval-error proxy versus true next-step error.
 | 12007 | 6.177 | 5.652 |
 | 65537 | 5.942 | 5.725 |
 
-&nbsp;&nbsp;Appendix Tables A5 and A6 give run-wise results for the different initial condition and the residual-gradient components, respectively. Table A5 uses the $t=0.5$ to $0.9$ window; Table A6 uses the same evaluation window as the key-interval comparison.
+&nbsp;&nbsp;Appendix Tables A5 and A6 give run-wise results for the different initial condition and the residual-gradient components, respectively. Table A5 uses the $t=0.6$ to $0.9$ window; Table A6 uses the same evaluation window as the key-interval comparison.
 
 **Table A5. Run-wise Burgers results under a different initial condition**
 
 | Run ID | Trigger interval | Baseline endpoint | Gradient endpoint | Extra-training endpoint | Gradient area improvement/% | Extra-training area improvement/% | Gradient time/h | Extra-training time/h |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 101 | 4 | 0.003757 | 0.003893 | 0.003130 | -7.64 | 13.41 | 5.183 | 4.612 |
-| 1009 | 4 | 0.003824 | 0.005575 | 0.003971 | -28.03 | -3.28 | 4.791 | 4.005 |
-| 5003 | 4 | 0.004820 | 0.003011 | 0.003942 | 30.00 | 23.08 | 4.965 | 4.178 |
+| 101 | 4 | 0.003757 | 0.003893 | 0.003130 | -7.65 | 13.23 | 5.183 | 4.612 |
+| 1009 | 4 | 0.003824 | 0.005575 | 0.003971 | -28.05 | -3.28 | 4.791 | 4.005 |
+| 5003 | 4 | 0.004820 | 0.003011 | 0.003942 | 30.06 | 23.12 | 4.965 | 4.178 |
 | 12007 | 4 | 0.004584 | 0.003836 | 0.003647 | 11.57 | 19.13 | 4.919 | 4.147 |
-| 65537 | 4 | 0.003489 | 0.003606 | 0.002857 | -5.12 | 24.95 | 4.978 | 4.349 |
+| 65537 | 4 | 0.003489 | 0.003606 | 0.002857 | -5.11 | 24.95 | 4.978 | 4.349 |
+
+The absolute error areas for Table A5 are given below over the same $t=0.6$ to $0.9$ window. Together with the run-wise improvement rates, they reproduce the three means reported in Section 5.6.
+
+| Run ID | Baseline area | Gradient area | Extra-training area |
+|---:|---:|---:|---:|
+| 101 | 0.001014072 | 0.001091609 | 0.000879860 |
+| 1009 | 0.001079031 | 0.001381705 | 0.001114403 |
+| 5003 | 0.001236831 | 0.000865059 | 0.000950843 |
+| 12007 | 0.001279061 | 0.001131029 | 0.001034319 |
+| 65537 | 0.001112736 | 0.001169643 | 0.000835054 |
 
 **Table A6. Run-wise comparison of residual-gradient components**
 
@@ -607,11 +625,43 @@ Figure 7. Mixed interval-error proxy versus true next-step error.
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 101 | 0.012188 | 0.005491 | 0.005978 | 0.005882 | 0.004431 | 0.001638 | 0.001702 | 0.001784 | 0.001298 |
 | 1009 | 0.024932 | 0.004051 | 0.003056 | 0.003648 | 0.008821 | 0.001261 | 0.001102 | 0.001310 | 0.002736 |
-| 5003 | 0.006354 | 0.005630 | 0.006072 | 0.006087 | 0.004536 | 0.002205 | 0.002268 | 0.002187 | 0.001968 |
+| 5003 | 0.006354 | 0.005630 | 0.006072 | 0.006087 | 0.004536 | 0.002205 | 0.002268 | 0.002186 | 0.001968 |
 | 12007 | 0.019333 | 0.004201 | 0.003566 | 0.003260 | 0.003704 | 0.001535 | 0.001421 | 0.001320 | 0.001078 |
 | 65537 | 0.011562 | 0.004300 | 0.003708 | 0.003582 | 0.002945 | 0.001471 | 0.001461 | 0.001669 | 0.001123 |
 
-&nbsp;&nbsp;Relative error follows Section 4.4 and area is integrated by the trapezoidal rule over the stated window. Improvement is computed within each paired baseline and intervention run before aggregation. Table 10 and Figure 6 use the full $t=0.2$ to $0.9$ rollout window, while Tables 4 and 5 use the post-intervention $t=0.6$ to $0.9$ window. Baseline and intervention predictions agree before intervention. Reference states enter mechanism diagnosis and post-training evaluation, not future training labels.
+**Table A7. Eight single-interval gradient-intervention candidates on three development seeds**
+
+Endpoint relative error at $t=0.9$:
+
+| Seed | Interval 0 | 1 | 2 | 3 (rule) | 4 | 5 | 6 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 42 | 0.003541 | 0.003550 | 0.004154 | **0.003376** | 0.004170 | 0.003959 | 0.003852 | 0.003548 |
+| 3407 | 0.019545 | 0.016876 | 0.018957 | **0.004315** | 0.008267 | 0.011220 | 0.012668 | 0.015861 |
+| 2024 | 0.101646 | 0.095454 | 0.131552 | **0.035095** | 0.111974 | 0.093430 | 0.090059 | 0.089459 |
+
+Common-window error area from $t=0.2$ to $0.9$:
+
+| Seed | Interval 0 | 1 | 2 | 3 (rule) | 4 | 5 | 6 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 42 | 0.002374 | 0.002340 | 0.002547 | **0.002274** | 0.002637 | 0.002496 | 0.002476 | 0.002476 |
+| 3407 | 0.008950 | 0.007608 | 0.008080 | **0.002958** | 0.005268 | 0.006495 | 0.007000 | 0.007371 |
+| 2024 | 0.027247 | 0.026496 | 0.033980 | **0.014584** | 0.029072 | 0.025369 | 0.025108 | 0.025494 |
+
+&nbsp;&nbsp;The post hoc best interval in Table A7 is used only to evaluate the selection rule and did not enter threshold computation. Observed endpoint and area regret are zero for these three development seeds; they are excluded from independent intervention-effect estimates.
+
+&nbsp;&nbsp;Table A8 summarizes the nine Burgers development observations used in Section 5.9. Define $M_{\eta}=\|\eta_n\|$, $M_{\rm state}=M_{\eta}+\bar L_{u,n}\|e_n\|$, and $M_{\rm total}=M_{\rm state}+P_n$. Here $\bar L_{u,n}$ is the mean finite-direction state-response ratio, and $P_n$ is the mean output response to three parameter-perturbation directions at relative scale $10^{-4}$. These are exploratory scores, not neighborhood constants from Eq. (2) or an additive error theorem. Coverage counts cases where a score is at least the observed next-step error.
+
+**Table A8. Summary of nine local empirical scores against observed next-step error**
+
+| Score | Spearman correlation | Mean absolute error | Cases covered | Median score / observed error |
+|---|---:|---:|---:|---:|
+| $M_{\eta}$ | 0.917 | 0.00330 | 2/9 | 0.733 |
+| $M_{\rm state}$ | 0.850 | 0.00718 | 7/9 | 2.013 |
+| $M_{\rm total}$ | 0.783 | 0.00757 | 8/9 | 2.031 |
+
+&nbsp;&nbsp;The nine observations combine intervals 2, 3, and 4 from seeds 42, 3407, and 2024; intervals from the same trajectory are not independent runs. Higher coverage for $M_{\rm total}$ comes with overestimation and weaker ranking correlation, so it is not a validated error bound.
+
+&nbsp;&nbsp;Relative error follows Section 4.4 and area is integrated by the trapezoidal rule over the stated window. Improvement is computed within each paired baseline and intervention run before aggregation. Table 10 and Figure 7 use the full $t=0.2$ to $0.9$ rollout window, while Tables 4 and 5 use the post-intervention $t=0.6$ to $0.9$ window. Baseline and intervention predictions agree before intervention. Reference states enter mechanism diagnosis and post-training evaluation, not future training labels.
 
 ## References
 

@@ -1,0 +1,10 @@
+{
+  "code/enhance_sr_pinn_rk/src/experiments/run_q2_initial_condition.py": "38818142ee6d81d8d77b8a74248b314da58ae631eddaa07a17d4684e3d35e82c",
+  "code/enhance_sr_pinn_rk/configs/formal_gradient/burgers_q50_seed101_n250_formal_baseline.yaml": "c40fb9a2ea34970792658ef7ae355d243f92b1ded9e9f7043d13ecfaeb3de52e",
+  "code/common_tf/data/references/burgers_initial_amplitude_0p8.mat": "a769cc78b749fbf2769f08de1ab956492570d2bae61929e060337eb95e278f90",
+  "code/enhance_sr_pinn_rk/src/experiments/run_train.py": "9d3e793a138faa560b012620bd3682c187d7a5cf7be648a82665bdf3425e0fa8",
+  "code/enhance_sr_pinn_rk/src/diagnostics/select_burgers_parameter_interval.py": "04fdec3342e6d51cb224a0a1151e214e1ebe6778b2e4517b913f3f83e553d2fd",
+  "code/enhance_sr_pinn_rk/src/experiments/run_gradient_chain_validation.py": "8944f9bdfa8a573731cd3b46f2a509e056bbd982ee9f079b423293cd8f80e8d0",
+  "code/common_tf/src/experiments/run_enhanced_sr_train.py": "fb8ab4ec6036a05ffc3b743991828356bfb7e30f8b12d5f3f5cdfc3b6b2a6072",
+  "code/common_tf/src/data/problems.py": "61bc71198f4ce5f051835627eac801ed9deef2dbf8bc5a008513d3ad5e6d6d25"
+}

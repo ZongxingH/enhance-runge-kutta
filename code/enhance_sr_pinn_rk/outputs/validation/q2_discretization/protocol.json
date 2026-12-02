@@ -1,0 +1,16 @@
+{
+  "code/common_tf/data/references/burgers_shock_grid512.mat": "24af4f71438ef940cc60c24ec044af0d461b35df88aa58339841ffd3e103f32f",
+  "code/common_tf/src/data/problems.py": "61bc71198f4ce5f051835627eac801ed9deef2dbf8bc5a008513d3ad5e6d6d25",
+  "code/common_tf/src/experiments/run_enhanced_sr_train.py": "3cac8ad45553608ba229c1152ab97125d2fb660019fe2f6a535014cce3f269f4",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/dt005_seed1009_baseline.yaml": "56f5b26fbe5cc217be63e3ca58331aae75318d3830aec4a914b671ecb693ead2",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/dt005_seed101_baseline.yaml": "5c9c1d721be7efad31e15bebff6cea8a30347a39cf9b4a66b96ba26408076ec6",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/dt005_seed5003_baseline.yaml": "c3a54156ee279b084d3d1cbc63930d283e044a4a90b3eabbac4b2593a1252e9b",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/grid512_seed1009_baseline.yaml": "d902b4163aed1a581fdb1fa612babff69116fd975509025443ef085d6566863f",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/grid512_seed101_baseline.yaml": "17853806a79563972c54429a1181eda9fe5e6d04c3378b89646fc0b0dbd0f74a",
+  "code/enhance_sr_pinn_rk/configs/formal_q2/discretization/grid512_seed5003_baseline.yaml": "718fb47c3eb63b6e714ba7322fa79dcaab3435e8c828e1c2fbc89606c7f385b3",
+  "code/enhance_sr_pinn_rk/outputs/validation/q2_discretization/grid_indicator_audit.json": "ec9c7e4c2d186296f42800d88615e301064e60f97b8d1de10490a9609ceaf42c",
+  "code/enhance_sr_pinn_rk/src/diagnostics/select_burgers_parameter_interval.py": "04fdec3342e6d51cb224a0a1151e214e1ebe6778b2e4517b913f3f83e553d2fd",
+  "code/enhance_sr_pinn_rk/src/experiments/run_gradient_chain_validation.py": "ca8e9f523afa11aa8464c885558c12ee4fc97f32ed16531d87567dfdaa1d5672",
+  "code/enhance_sr_pinn_rk/src/experiments/run_q2_discretization.py": "24ee68166aa056b1a9d4aabdf8a4485a06e7ad803cb4a52bc1d53f16015969b0",
+  "code/enhance_sr_pinn_rk/src/experiments/run_train.py": "9d3e793a138faa560b012620bd3682c187d7a5cf7be648a82665bdf3425e0fa8"
+}

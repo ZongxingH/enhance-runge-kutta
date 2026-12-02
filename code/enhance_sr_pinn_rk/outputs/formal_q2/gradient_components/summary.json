@@ -1,0 +1,167 @@
+[
+  {
+    "seed": 101,
+    "baseline_endpoint_relative_l2": 0.01218772803661941,
+    "baseline_common_window_auc": 0.004346417433442475,
+    "all_residuals": {
+      "endpoint_relative_l2": 0.005490583481831573,
+      "common_window_auc": 0.0016381626355173673,
+      "elapsed_seconds": 22525.13481420884,
+      "peak_memory_mb": 5733.59375,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/timing/seed101/key/gradient_prevent/result.json"
+    },
+    "stage_residuals": {
+      "endpoint_relative_l2": 0.005978014156858032,
+      "common_window_auc": 0.0017015624099863025,
+      "elapsed_seconds": 20554.119259625033,
+      "peak_memory_mb": 6117.453125,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed101/stage_residuals/gradient_prevent/result.json"
+    },
+    "final_residual": {
+      "endpoint_relative_l2": 0.005881559574486926,
+      "common_window_auc": 0.0017838531130957575,
+      "elapsed_seconds": 20684.35961049999,
+      "peak_memory_mb": 6074.359375,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed101/final_residual/gradient_prevent/result.json"
+    },
+    "a_time": {
+      "endpoint_relative_l2": 0.004431480856042124,
+      "common_window_auc": 0.0012982365252733653,
+      "elapsed_seconds": 20225.058936957736,
+      "peak_memory_mb": 5869.65625,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/time_matched/seed101/adam8000/baseline/result.json"
+    }
+  },
+  {
+    "seed": 1009,
+    "baseline_endpoint_relative_l2": 0.024931930879270814,
+    "baseline_common_window_auc": 0.008384553975385756,
+    "all_residuals": {
+      "endpoint_relative_l2": 0.004050955595713273,
+      "common_window_auc": 0.0012614955277525117,
+      "elapsed_seconds": 20367.131171332905,
+      "peak_memory_mb": 6032.46875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/timing/seed1009/key/gradient_prevent/result.json"
+    },
+    "stage_residuals": {
+      "endpoint_relative_l2": 0.0030557003303470897,
+      "common_window_auc": 0.0011024369615403487,
+      "elapsed_seconds": 20582.520218749996,
+      "peak_memory_mb": 5845.921875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed1009/stage_residuals/gradient_prevent/result.json"
+    },
+    "final_residual": {
+      "endpoint_relative_l2": 0.0036475328028064764,
+      "common_window_auc": 0.0013104966977944437,
+      "elapsed_seconds": 20223.40203025,
+      "peak_memory_mb": 6140.9375,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed1009/final_residual/gradient_prevent/result.json"
+    },
+    "a_time": {
+      "endpoint_relative_l2": 0.008821012021789906,
+      "common_window_auc": 0.002736355716655807,
+      "elapsed_seconds": 20424.917364249937,
+      "peak_memory_mb": 5632.34375,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/time_matched/seed1009/adam8000/baseline/result.json"
+    }
+  },
+  {
+    "seed": 5003,
+    "baseline_endpoint_relative_l2": 0.006353675705044689,
+    "baseline_common_window_auc": 0.002361897916997181,
+    "all_residuals": {
+      "endpoint_relative_l2": 0.005630328985457625,
+      "common_window_auc": 0.0022048433408020157,
+      "elapsed_seconds": 21967.96015495807,
+      "peak_memory_mb": 5523.078125,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/timing/seed5003/key/gradient_prevent/result.json"
+    },
+    "stage_residuals": {
+      "endpoint_relative_l2": 0.006071534362925747,
+      "common_window_auc": 0.002267983658423257,
+      "elapsed_seconds": 22228.627372459043,
+      "peak_memory_mb": 6250.71875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed5003/stage_residuals/gradient_prevent/result.json"
+    },
+    "final_residual": {
+      "endpoint_relative_l2": 0.006086958234197533,
+      "common_window_auc": 0.002186067330700138,
+      "elapsed_seconds": 20632.22973545897,
+      "peak_memory_mb": 5969.90625,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed5003/final_residual/gradient_prevent/result.json"
+    },
+    "a_time": {
+      "endpoint_relative_l2": 0.0045358188976786975,
+      "common_window_auc": 0.0019677002444057844,
+      "elapsed_seconds": 19959.40283225011,
+      "peak_memory_mb": 5889.3125,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/time_matched/seed5003/adam8000/baseline/result.json"
+    }
+  },
+  {
+    "seed": 12007,
+    "baseline_endpoint_relative_l2": 0.019332795928675053,
+    "baseline_common_window_auc": 0.0061417814845107265,
+    "all_residuals": {
+      "endpoint_relative_l2": 0.004201313598624184,
+      "common_window_auc": 0.0015347997875574228,
+      "elapsed_seconds": 22236.35576179088,
+      "peak_memory_mb": 5880.21875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/timing/seed12007/key/gradient_prevent/result.json"
+    },
+    "stage_residuals": {
+      "endpoint_relative_l2": 0.003566037584326566,
+      "common_window_auc": 0.0014209609409247034,
+      "elapsed_seconds": 20368.036671875045,
+      "peak_memory_mb": 5754.453125,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed12007/stage_residuals/gradient_prevent/result.json"
+    },
+    "final_residual": {
+      "endpoint_relative_l2": 0.0032604312188353386,
+      "common_window_auc": 0.0013200835236755384,
+      "elapsed_seconds": 20061.50304266601,
+      "peak_memory_mb": 5993.59375,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed12007/final_residual/gradient_prevent/result.json"
+    },
+    "a_time": {
+      "endpoint_relative_l2": 0.0037039546600333064,
+      "common_window_auc": 0.0010782054877470479,
+      "elapsed_seconds": 20345.759308374953,
+      "peak_memory_mb": 5680.640625,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/time_matched/seed12007/adam8000/baseline/result.json"
+    }
+  },
+  {
+    "seed": 65537,
+    "baseline_endpoint_relative_l2": 0.01156215657125722,
+    "baseline_common_window_auc": 0.0038150391155156857,
+    "all_residuals": {
+      "endpoint_relative_l2": 0.004300128314811319,
+      "common_window_auc": 0.00147062943056263,
+      "elapsed_seconds": 21392.37531145895,
+      "peak_memory_mb": 5963.40625,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/timing/seed65537/key/gradient_prevent/result.json"
+    },
+    "stage_residuals": {
+      "endpoint_relative_l2": 0.0037082975657342764,
+      "common_window_auc": 0.0014606566070446028,
+      "elapsed_seconds": 20052.55481987499,
+      "peak_memory_mb": 6261.171875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed65537/stage_residuals/gradient_prevent/result.json"
+    },
+    "final_residual": {
+      "endpoint_relative_l2": 0.003581593013443893,
+      "common_window_auc": 0.0016690017044252241,
+      "elapsed_seconds": 20748.61486179201,
+      "peak_memory_mb": 5975.1875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/formal_q2/gradient_components/seed65537/final_residual/gradient_prevent/result.json"
+    },
+    "a_time": {
+      "endpoint_relative_l2": 0.002944906085617789,
+      "common_window_auc": 0.0011230743705998,
+      "elapsed_seconds": 20610.90142054204,
+      "peak_memory_mb": 5722.1875,
+      "source_result": "code/enhance_sr_pinn_rk/outputs/validation/time_matched/seed65537/adam8000/baseline/result.json"
+    }
+  }
+]

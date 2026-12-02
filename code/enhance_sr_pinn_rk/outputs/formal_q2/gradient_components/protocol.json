@@ -1,0 +1,6 @@
+{
+  "code/enhance_sr_pinn_rk/src/experiments/run_q2_gradient_components.py": "dde67562045dc7b9b7e5782b2e5bc169dcf91d75346fe46b59fd9a43da386d02",
+  "code/enhance_sr_pinn_rk/src/experiments/run_gradient_chain_validation.py": "ca8e9f523afa11aa8464c885558c12ee4fc97f32ed16531d87567dfdaa1d5672",
+  "code/common_tf/src/experiments/run_enhanced_sr_train.py": "3cac8ad45553608ba229c1152ab97125d2fb660019fe2f6a535014cce3f269f4",
+  "code/common_tf/src/data/problems.py": "61bc71198f4ce5f051835627eac801ed9deef2dbf8bc5a008513d3ad5e6d6d25"
+}

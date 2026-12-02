@@ -36,6 +36,14 @@ class BurgersParameterReferenceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             problem_from_config({"equation": {"name": "viscous_burgers_1d", "viscosity": -1}})
 
+    def test_unseen_initial_amplitude_changes_only_initial_condition(self) -> None:
+        problem = problem_from_config({"equation": {"name": "viscous_burgers_1d", "initial_amplitude": 0.8}})
+        x = np.array([-0.5, 0.0, 0.5])
+        np.testing.assert_allclose(problem.initial_condition(x), [0.8, 0.0, -0.8])
+        self.assertAlmostEqual(problem.viscosity, 0.01 / np.pi)
+        with self.assertRaises(ValueError):
+            problem_from_config({"equation": {"name": "viscous_burgers_1d", "initial_amplitude": -0.8}})
+
     def test_reference_matches_published_benchmark_at_legacy_viscosity(self) -> None:
         benchmark = loadmat(reference_module.BENCHMARK)
         x = benchmark["x"].reshape(-1)

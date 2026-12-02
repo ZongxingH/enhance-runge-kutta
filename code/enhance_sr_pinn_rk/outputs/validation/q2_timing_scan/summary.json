@@ -1,0 +1,137 @@
+[
+  {
+    "seed": 42,
+    "rule_selected_interval": 3,
+    "rule_endpoint_relative_l2": 0.0033756170293207668,
+    "best_endpoint_interval": 3,
+    "best_endpoint_relative_l2": 0.0033756170293207668,
+    "endpoint_regret": 0.0,
+    "best_auc_interval": 3,
+    "best_window_auc": 0.002273579956299352,
+    "rule_window_auc": 0.002273579956299352,
+    "candidates": {
+      "0": {
+        "endpoint_relative_l2": 0.003540835615998116,
+        "window_auc": 0.002374389273611123
+      },
+      "1": {
+        "endpoint_relative_l2": 0.003550354564854504,
+        "window_auc": 0.0023398418047414146
+      },
+      "2": {
+        "endpoint_relative_l2": 0.0041544577282132825,
+        "window_auc": 0.002546589341677481
+      },
+      "3": {
+        "endpoint_relative_l2": 0.0033756170293207668,
+        "window_auc": 0.002273579956299352
+      },
+      "4": {
+        "endpoint_relative_l2": 0.004170454706039479,
+        "window_auc": 0.0026372336732871844
+      },
+      "5": {
+        "endpoint_relative_l2": 0.003959218459175514,
+        "window_auc": 0.002496461233412024
+      },
+      "6": {
+        "endpoint_relative_l2": 0.003852028070936482,
+        "window_auc": 0.002476067167287842
+      },
+      "7": {
+        "endpoint_relative_l2": 0.0035478333532273985,
+        "window_auc": 0.0024763835892506396
+      }
+    }
+  },
+  {
+    "seed": 3407,
+    "rule_selected_interval": 3,
+    "rule_endpoint_relative_l2": 0.004315000781512726,
+    "best_endpoint_interval": 3,
+    "best_endpoint_relative_l2": 0.004315000781512726,
+    "endpoint_regret": 0.0,
+    "best_auc_interval": 3,
+    "best_window_auc": 0.0029578141665396736,
+    "rule_window_auc": 0.0029578141665396736,
+    "candidates": {
+      "0": {
+        "endpoint_relative_l2": 0.019544509705473456,
+        "window_auc": 0.008950212855129445
+      },
+      "1": {
+        "endpoint_relative_l2": 0.016875789848125877,
+        "window_auc": 0.0076078432709504405
+      },
+      "2": {
+        "endpoint_relative_l2": 0.01895655481685802,
+        "window_auc": 0.008080393326936807
+      },
+      "3": {
+        "endpoint_relative_l2": 0.004315000781512726,
+        "window_auc": 0.0029578141665396736
+      },
+      "4": {
+        "endpoint_relative_l2": 0.008267043321571375,
+        "window_auc": 0.005267884490450435
+      },
+      "5": {
+        "endpoint_relative_l2": 0.011220203793828272,
+        "window_auc": 0.006494693932071797
+      },
+      "6": {
+        "endpoint_relative_l2": 0.012668302979040593,
+        "window_auc": 0.006999651591040832
+      },
+      "7": {
+        "endpoint_relative_l2": 0.01586101902145347,
+        "window_auc": 0.0073710486511732
+      }
+    }
+  },
+  {
+    "seed": 2024,
+    "rule_selected_interval": 3,
+    "rule_endpoint_relative_l2": 0.03509518929443501,
+    "best_endpoint_interval": 3,
+    "best_endpoint_relative_l2": 0.03509518929443501,
+    "endpoint_regret": 0.0,
+    "best_auc_interval": 3,
+    "best_window_auc": 0.014583853231530549,
+    "rule_window_auc": 0.014583853231530549,
+    "candidates": {
+      "0": {
+        "endpoint_relative_l2": 0.10164613690395996,
+        "window_auc": 0.027247120497069253
+      },
+      "1": {
+        "endpoint_relative_l2": 0.09545363428581922,
+        "window_auc": 0.026495515018466906
+      },
+      "2": {
+        "endpoint_relative_l2": 0.13155170132984523,
+        "window_auc": 0.033979647380934654
+      },
+      "3": {
+        "endpoint_relative_l2": 0.03509518929443501,
+        "window_auc": 0.014583853231530549
+      },
+      "4": {
+        "endpoint_relative_l2": 0.11197363155178676,
+        "window_auc": 0.029071736345509518
+      },
+      "5": {
+        "endpoint_relative_l2": 0.09343005531951261,
+        "window_auc": 0.025369082174590756
+      },
+      "6": {
+        "endpoint_relative_l2": 0.0900591282757894,
+        "window_auc": 0.0251078044335293
+      },
+      "7": {
+        "endpoint_relative_l2": 0.08945900336572779,
+        "window_auc": 0.025493901379337075
+      }
+    }
+  }
+]

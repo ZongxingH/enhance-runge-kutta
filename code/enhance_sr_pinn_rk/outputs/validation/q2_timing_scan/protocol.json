@@ -1,0 +1,8 @@
+{
+  "code/enhance_sr_pinn_rk/src/experiments/run_q2_timing_scan.py": "c8d1ce1131647cd8fe9ea5b27b93839fc5bf1c48dd633d5ea614c663396b94ec",
+  "code/enhance_sr_pinn_rk/src/experiments/run_gradient_chain_validation.py": "ca8e9f523afa11aa8464c885558c12ee4fc97f32ed16531d87567dfdaa1d5672",
+  "code/enhance_sr_pinn_rk/src/experiments/run_train.py": "9d3e793a138faa560b012620bd3682c187d7a5cf7be648a82665bdf3425e0fa8",
+  "code/enhance_sr_pinn_rk/src/diagnostics/select_burgers_parameter_interval.py": "04fdec3342e6d51cb224a0a1151e214e1ebe6778b2e4517b913f3f83e553d2fd",
+  "code/common_tf/src/experiments/run_enhanced_sr_train.py": "3cac8ad45553608ba229c1152ab97125d2fb660019fe2f6a535014cce3f269f4",
+  "code/common_tf/src/data/problems.py": "61bc71198f4ce5f051835627eac801ed9deef2dbf8bc5a008513d3ad5e6d6d25"
+}

@@ -1,0 +1,10 @@
+{
+  "equation": "u_t + u*u_x = nu*u_xx",
+  "viscosity": 0.003183098861837907,
+  "initial_condition": "-0.8*sin(pi*x)",
+  "solver": "Strang Fourier diffusion + dealiased spectral RK4 advection",
+  "fine_nx": 4096,
+  "fine_dt": 5e-05,
+  "max_spatial_check_relative_l2": 1.8086484479991885e-09,
+  "max_temporal_check_relative_l2": 5.211295118984222e-07
+}

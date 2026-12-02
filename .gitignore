@@ -29,6 +29,7 @@ env/
 *.weights.h5
 checkpoints/
 *.log
+runner.lock
 *_lbfgs_status.json
 
 # --- 大体积训练日志（保留 eval_metrics.json 等结果摘要）---
@@ -37,6 +38,7 @@ train_history_latest.json
 
 # --- 绘图产物（可由 prediction/reference 重新生成）---
 *.png
+!docs/09-论文编写/图表/图4-八区间梯度时机扫描.png
 !docs/09-论文编写/图表/图5-关键区间成本误差配对.png
 !docs/09-论文编写/图表/图6-无参考解指标跨任务触发.png
 !docs/09-论文编写/图表/图0-SR-PINN-RK训练流程图-英文标注版.png

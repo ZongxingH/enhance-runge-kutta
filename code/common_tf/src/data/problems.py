@@ -73,17 +73,20 @@ def get_problem(name: str) -> Problem:
 def problem_from_config(config: dict) -> Problem:
     equation = config["equation"]
     problem = get_problem(str(equation["name"]))
-    if "viscosity" not in equation:
+    if "viscosity" not in equation and "initial_amplitude" not in equation:
         return problem
     if problem.name != "viscous_burgers_1d":
-        raise ValueError("equation.viscosity is only supported for viscous_burgers_1d")
-    viscosity = float(equation["viscosity"])
+        raise ValueError("Burgers equation overrides require viscous_burgers_1d")
+    viscosity = float(equation.get("viscosity", problem.viscosity))
     if not np.isfinite(viscosity) or viscosity <= 0:
         raise ValueError("equation.viscosity must be finite and positive")
+    amplitude = float(equation.get("initial_amplitude", 1.0))
+    if not np.isfinite(amplitude) or amplitude <= 0:
+        raise ValueError("equation.initial_amplitude must be finite and positive")
     return Problem(
         name=problem.name,
         domain=problem.domain,
-        initial_condition=problem.initial_condition,
+        initial_condition=lambda x: -amplitude * np.sin(np.pi * x),
         boundary_type=problem.boundary_type,
         viscosity=viscosity,
     )

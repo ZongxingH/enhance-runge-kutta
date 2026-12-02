@@ -133,13 +133,16 @@ def gradient_enhancement(
     epsilon: float,
     microbatch_size: int,
     apply_to_lbfgs: bool,
+    target: str = "all_residuals",
+    component_scale: float = 1.0,
 ) -> dict:
     return {
         "gradient": {
             "enabled": enabled,
             "method": "finite_difference",
             "epsilon": epsilon,
-            "target": "all_residuals",
+            "target": target,
+            "component_scale": component_scale,
             "weighting": "none",
             "normalize": "none",
             "weight": weight,
@@ -193,6 +196,8 @@ def run_arm(
     dry_run: bool,
     overwrite: bool,
     reuse_existing: bool,
+    gradient_target: str = "all_residuals",
+    component_scale: float = 1.0,
 ) -> dict:
     import tensorflow as tf
 
@@ -303,6 +308,8 @@ def run_arm(
             epsilon=gradient_epsilon,
             microbatch_size=microbatch_size,
             apply_to_lbfgs=apply_to_lbfgs,
+            target=gradient_target,
+            component_scale=component_scale,
         )
         adam = tf.keras.optimizers.Adam(learning_rate=float(config["optimizer"].get("lr", 1.0e-3)))
         if hasattr(adam, "build"):
@@ -400,6 +407,8 @@ def run_arm(
         "interval_count": interval_count,
         "gradient_weight": gradient_weight,
         "gradient_epsilon": gradient_epsilon,
+        "gradient_target": gradient_target,
+        "component_scale": component_scale,
         "microbatch_size": microbatch_size,
         "memory_soft_limit_mb": memory_soft_limit_mb,
         "apply_to_lbfgs": apply_to_lbfgs,
@@ -424,6 +433,8 @@ def main() -> None:
     parser.add_argument("--start-interval", type=int, default=3, help="3 means t=0.4 -> 0.5")
     parser.add_argument("--interval-count", type=int, default=2)
     parser.add_argument("--gradient-weight", type=float, default=1.0e-3)
+    parser.add_argument("--gradient-target", choices=("all_residuals", "stage_residuals", "final_residual"), default="all_residuals")
+    parser.add_argument("--component-scale", type=float, default=1.0)
     parser.add_argument("--gradient-epsilon", type=float, default=1.0e-3)
     parser.add_argument("--microbatch-size", type=int, default=25)
     parser.add_argument("--apply-to-lbfgs", action="store_true")
@@ -449,6 +460,8 @@ def main() -> None:
         raise ValueError("start-interval-adam-epochs must be positive")
     if args.gradient_weight <= 0.0 or args.gradient_epsilon <= 0.0 or args.microbatch_size <= 0:
         raise ValueError("gradient weight, epsilon, and microbatch size must be positive")
+    if not np.isfinite(args.component_scale) or args.component_scale <= 0:
+        raise ValueError("component-scale must be finite and positive")
     if args.memory_soft_limit_mb is not None and args.memory_soft_limit_mb <= 0.0:
         raise ValueError("memory-soft-limit-mb must be positive")
 
@@ -489,6 +502,8 @@ def main() -> None:
             dry_run=args.dry_run,
             overwrite=args.overwrite,
             reuse_existing=args.reuse_existing,
+            gradient_target=args.gradient_target,
+            component_scale=args.component_scale,
         )
         gc.collect()
 

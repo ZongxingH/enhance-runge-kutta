@@ -1,0 +1,23 @@
+{
+  "development_seed": 42,
+  "checkpoint_interval": 2,
+  "sample_points": 25,
+  "residual_components": 51,
+  "stage_components": 50,
+  "final_components": 1,
+  "scales": {
+    "all_residuals": 1.0,
+    "stage_residuals": 1.02,
+    "final_residual": 51.0
+  },
+  "raw_gradient_sse": {
+    "all_residuals": 48.509979248046875,
+    "stage_residuals": 47.38447189331055,
+    "final_residual": 1.1255090236663818
+  },
+  "scaled_gradient_sse": {
+    "all_residuals": 48.509979248046875,
+    "stage_residuals": 48.332161331176756,
+    "final_residual": 57.400960206985474
+  }
+}

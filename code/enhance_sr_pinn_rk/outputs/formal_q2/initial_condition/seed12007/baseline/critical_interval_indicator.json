@@ -1,0 +1,16 @@
+{
+  "rule": "first input interval with dx * max|u_x| / max|u| >= 0.40",
+  "threshold": 0.4,
+  "uses_reference_solution": false,
+  "indicators": [
+    0.0328174999738683,
+    0.048454146934706704,
+    0.0859292484299894,
+    0.22447593616341807,
+    0.5447119826519633,
+    0.6601885167354383,
+    0.674472389356285,
+    0.6655630558394685
+  ],
+  "selected_interval": 4
+}

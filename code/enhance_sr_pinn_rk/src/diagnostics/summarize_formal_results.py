@@ -119,9 +119,17 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    fig, axes = plt.subplots(3, 2, figsize=(10, 10), constrained_layout=True)
+    fig = plt.figure(figsize=(13, 7.5), constrained_layout=True)
+    grid = fig.add_gridspec(2, 6)
+    axes = [
+        fig.add_subplot(grid[0, 0:2]),
+        fig.add_subplot(grid[0, 2:4]),
+        fig.add_subplot(grid[0, 4:6]),
+        fig.add_subplot(grid[1, 1:3]),
+        fig.add_subplot(grid[1, 3:5]),
+    ]
     palette = {"original": "#292d32", "early": "#8f7a70", "key": "#bd423c", "late": "#69918b", "gradient": "#bd423c", "extra_adam": "#286a9b"}
-    for ax, (equation, arms) in zip(axes.flat, curves.items()):
+    for ax, (equation, arms) in zip(axes, curves.items()):
         for arm, values in arms.items():
             matrix = np.stack(values)
             ax.plot(times, matrix.mean(axis=0), label=arm.replace("_", " "), color=palette[arm], linewidth=2)
@@ -131,7 +139,6 @@ def main() -> None:
         ax.set_yscale("log")
         ax.grid(alpha=0.2)
         ax.legend(fontsize=8)
-    axes.flat[-1].set_visible(False)
     fig.savefig(DEST / "error_curves.png", dpi=180)
     plt.close(fig)
 

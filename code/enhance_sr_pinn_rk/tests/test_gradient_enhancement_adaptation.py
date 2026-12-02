@@ -122,6 +122,30 @@ class GradientEnhancementAdaptationTest(unittest.TestCase):
         for micro, full in zip(gradients_micro, gradients_full):
             np.testing.assert_allclose(micro.numpy(), full.numpy(), rtol=1.0e-8, atol=1.0e-8)
 
+    def test_component_targets_match_full_batch_and_microbatch(self) -> None:
+        full = compute_loss_terms(self.model, "viscous_burgers_1d", self.batch, self.enhancement)
+        component_risks = {}
+        for target, scale in (("stage_residuals", 1.5), ("final_residual", 3.0)):
+            enhancement = gradient_enhancement(
+                enabled=True, weight=1.0e-3, epsilon=1.0e-4,
+                microbatch_size=2, apply_to_lbfgs=False,
+                target=target, component_scale=scale,
+            )
+            micro, micro_grads = adam_gradients_with_microbatch(
+                self.model, "viscous_burgers_1d", self.batch, enhancement, 2
+            )
+            with tf.GradientTape() as tape:
+                whole = compute_loss_terms(self.model, "viscous_burgers_1d", self.batch, enhancement)
+            whole_grads = tape.gradient(whole["loss"], self.model.trainable_variables)
+            self.assertAlmostEqual(float(micro["sse_g"].numpy()), float(whole["sse_g"].numpy()), places=8)
+            component_risks[target] = float(whole["sse_g"].numpy()) / scale
+            for left, right in zip(micro_grads, whole_grads):
+                np.testing.assert_allclose(left.numpy(), right.numpy(), rtol=1.0e-8, atol=1.0e-8)
+        self.assertAlmostEqual(
+            component_risks["stage_residuals"] + component_risks["final_residual"],
+            float(full["sse_g"].numpy()), places=8,
+        )
+
     def test_zero_weight_recovers_base_loss(self) -> None:
         disabled = gradient_enhancement(
             enabled=False,
