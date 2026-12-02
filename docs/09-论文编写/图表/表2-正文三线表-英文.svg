@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="296" viewBox="0 0 880 296" role="img" aria-labelledby="title">
+<title id="title">Table 2. Key-interval comparison groups for Burgers at the reference viscosity</title>
+<rect width="880" height="296" fill="#fff"/>
+<line x1="0" y1="10" x2="880" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="60" x2="880" y2="60" stroke="#222" stroke-width="1.4"/>
+<line x1="0" y1="285" x2="880" y2="285" stroke="#222" stroke-width="2.5"/>
+<text x="117.5" y="35" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Comparison group</text>
+<text x="337.5" y="35" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Intervention interval</text>
+<text x="660" y="35" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Change from baseline</text>
+<text x="12" y="80.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Original baseline</text>
+<text x="247" y="80.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">None</text>
+<text x="452" y="80.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Keep the baseline training settings</text>
+<text x="12" y="122.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Early gradient</text>
+<text x="428" y="122.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">2, 0.3→0.4</text>
+<text x="452" y="122.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Add the gradient term during Adam in this interval only</text>
+<text x="12" y="164.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Key gradient</text>
+<text x="428" y="164.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">3, 0.4→0.5</text>
+<text x="452" y="164.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Add the gradient term during Adam in this interval only</text>
+<text x="12" y="206.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Late gradient</text>
+<text x="428" y="206.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">4, 0.5→0.6</text>
+<text x="452" y="206.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Add the gradient term during Adam in this interval only</text>
+<text x="12" y="255.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Extra ordinary optimization</text>
+<text x="428" y="255.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">3, 0.4→0.5</text>
+<text x="452" y="245" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">No gradient term; increase this interval's Adam maximum</text>
+<text x="452" y="266" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">to 8000</text>
+</svg>

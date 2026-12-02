@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="222" viewBox="0 0 1090 222" role="img" aria-labelledby="title">
+<title id="title">Table 7. Intervention results for Allen-Cahn and the heat equation</title>
+<rect width="1090" height="222" fill="#fff"/>
+<line x1="0" y1="10" x2="1090" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="70" x2="1090" y2="70" stroke="#222" stroke-width="1.4"/>
+<line x1="0" y1="211" x2="1090" y2="211" stroke="#222" stroke-width="2.5"/>
+<text x="72.5" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Equation</text>
+<text x="247.5" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Intervention</text>
+<text x="455" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Area-improvement</text>
+<text x="455" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">directions</text>
+<text x="675" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Endpoint-improvement</text>
+<text x="675" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">directions</text>
+<text x="940" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Supported conclusion</text>
+<text x="12" y="97.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="157" y="87" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Gradient / extra</text>
+<text x="157" y="108" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">optimization</text>
+<text x="362" y="97.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Both 3/5</text>
+<text x="572" y="97.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Both 3/5</text>
+<text x="802" y="97.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">No stable winner at the fixed interval</text>
+<text x="12" y="146.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Heat</text>
+<text x="157" y="146.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Forced gradient</text>
+<text x="362" y="146.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">2/3; mean about 0.06%</text>
+<text x="572" y="146.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">2/3; mean about 1.30%</text>
+<text x="802" y="146.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Near-zero, unstable benefit</text>
+<text x="12" y="188.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Heat</text>
+<text x="157" y="188.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Forced extra optimization</text>
+<text x="362" y="188.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">2/3; mean -5.36%</text>
+<text x="572" y="188.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1/3; mean -2.74%</text>
+<text x="802" y="188.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">No stable benefit</text>
+</svg>

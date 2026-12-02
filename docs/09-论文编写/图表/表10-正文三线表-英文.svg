@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1165" height="334" viewBox="0 0 1165 334" role="img" aria-labelledby="title">
+<title id="title">Table 10. Run-wise same-task comparison on two equations</title>
+<rect width="1165" height="334" fill="#fff"/>
+<line x1="0" y1="10" x2="1165" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="70" x2="1165" y2="70" stroke="#222" stroke-width="1.4"/>
+<line x1="0" y1="323" x2="1165" y2="323" stroke="#222" stroke-width="2.5"/>
+<text x="72.5" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Equation</text>
+<text x="190" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Run ID</text>
+<text x="327.5" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">SR-PINN-RK</text>
+<text x="327.5" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">endpoint</text>
+<text x="515" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">dtPINN sequential</text>
+<text x="515" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">endpoint</text>
+<text x="707.5" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">dtPINN full-domain</text>
+<text x="707.5" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">endpoint</text>
+<text x="892.5" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">dtPINN sequential</text>
+<text x="892.5" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">area</text>
+<text x="1072.5" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">dtPINN full-domain</text>
+<text x="1072.5" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">area</text>
+<text x="12" y="90.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Burgers</text>
+<text x="223" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">101</text>
+<text x="408" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.01219</text>
+<text x="598" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.19609</text>
+<text x="793" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01934</text>
+<text x="968" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.07005</text>
+<text x="1153" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.00783</text>
+<text x="12" y="132.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Burgers</text>
+<text x="223" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1009</text>
+<text x="408" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.02493</text>
+<text x="598" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.04665</text>
+<text x="793" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.00554</text>
+<text x="968" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01011</text>
+<text x="1153" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.00342</text>
+<text x="12" y="174.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Burgers</text>
+<text x="223" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">5003</text>
+<text x="408" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.00635</text>
+<text x="598" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.08658</text>
+<text x="793" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.02719</text>
+<text x="968" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.02818</text>
+<text x="1153" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01053</text>
+<text x="12" y="216.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="223" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">101</text>
+<text x="408" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.00401</text>
+<text x="598" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.03216</text>
+<text x="793" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.61606</text>
+<text x="968" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01136</text>
+<text x="1153" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.28073</text>
+<text x="12" y="258.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="223" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1009</text>
+<text x="408" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.01805</text>
+<text x="598" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.03799</text>
+<text x="793" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.62877</text>
+<text x="968" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01565</text>
+<text x="1153" y="258.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.28075</text>
+<text x="12" y="300.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="223" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">5003</text>
+<text x="408" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">0.01592</text>
+<text x="598" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.03219</text>
+<text x="793" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.07444</text>
+<text x="968" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.01053</text>
+<text x="1153" y="300.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.02644</text>
+</svg>

@@ -39,7 +39,7 @@ def main() -> None:
     for ax, panel, (_, title) in zip(axes, panels, fields):
         image = ax.imshow(panel, cmap="YlOrRd", norm=color, aspect="auto")
         ax.set(title=title, xlabel="Intervention interval", xticks=range(8),
-               yticks=range(3), yticklabels=[f"Seed {row['seed']}" for row in rows])
+               yticks=range(3), yticklabels=[f"Run {i + 1}" for i in range(len(rows))])
         for y in range(3):
             for x in range(8):
                 ax.text(x, y, f"{panel[y, x]:.2f}", ha="center", va="center",

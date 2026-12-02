@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1085" height="250" viewBox="0 0 1085 250" role="img" aria-labelledby="title">
+<title id="title">Table 1. SR-PINN-RK training settings</title>
+<rect width="1085" height="250" fill="#fff"/>
+<line x1="0" y1="10" x2="1085" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="70" x2="1085" y2="70" stroke="#222" stroke-width="1.4"/>
+<line x1="0" y1="239" x2="1085" y2="239" stroke="#222" stroke-width="2.5"/>
+<text x="150" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Equation and setting</text>
+<text x="385" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Points per interval</text>
+<text x="600" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">First interval Adam / L-BFGS</text>
+<text x="600" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">maxima</text>
+<text x="860" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Later interval Adam / L-BFGS</text>
+<text x="860" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">maxima</text>
+<text x="1037.5" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Runs</text>
+<text x="12" y="90.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Burgers at the reference viscosity</text>
+<text x="458" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">250</text>
+<text x="718" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="978" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1073" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">5</text>
+<text x="12" y="132.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Burgers at two other viscosities</text>
+<text x="458" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">250</text>
+<text x="718" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="978" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1002" y="132.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">3 each</text>
+<text x="12" y="174.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Allen-Cahn</text>
+<text x="458" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">200</text>
+<text x="718" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">5000 / 5000</text>
+<text x="978" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="1073" y="174.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">5</text>
+<text x="12" y="216.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">Heat</text>
+<text x="458" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">250</text>
+<text x="718" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 1700</text>
+<text x="978" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">1000 / 350</text>
+<text x="1073" y="216.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">3</text>
+</svg>

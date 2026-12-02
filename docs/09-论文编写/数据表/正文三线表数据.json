@@ -41,7 +41,47 @@
           "3"
         ]
       ],
-      "bold": []
+      "bold": [],
+      "english": {
+        "headers": [
+          "Equation and setting",
+          "Points per interval",
+          "First interval Adam / L-BFGS maxima",
+          "Later interval Adam / L-BFGS maxima",
+          "Runs"
+        ],
+        "rows": [
+          [
+            "Burgers at the reference viscosity",
+            "250",
+            "1000 / 1700",
+            "1000 / 350",
+            "5"
+          ],
+          [
+            "Burgers at two other viscosities",
+            "250",
+            "1000 / 1700",
+            "1000 / 350",
+            "3 each"
+          ],
+          [
+            "Allen-Cahn",
+            "200",
+            "5000 / 5000",
+            "1000 / 1700",
+            "5"
+          ],
+          [
+            "Heat",
+            "250",
+            "1000 / 1700",
+            "1000 / 350",
+            "3"
+          ]
+        ],
+        "caption": "SR-PINN-RK training settings"
+      }
     },
     {
       "number": 2,
@@ -87,7 +127,42 @@
           4,
           0
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Comparison group",
+          "Intervention interval",
+          "Change from baseline"
+        ],
+        "rows": [
+          [
+            "Original baseline",
+            "None",
+            "Keep the baseline training settings"
+          ],
+          [
+            "Early gradient",
+            "2, $0.3\\to0.4$",
+            "Add the gradient term during Adam in this interval only"
+          ],
+          [
+            "Key gradient",
+            "3, $0.4\\to0.5$",
+            "Add the gradient term during Adam in this interval only"
+          ],
+          [
+            "Late gradient",
+            "4, $0.5\\to0.6$",
+            "Add the gradient term during Adam in this interval only"
+          ],
+          [
+            "Extra ordinary optimization",
+            "3, $0.4\\to0.5$",
+            "No gradient term; increase this interval's Adam maximum to 8000"
+          ]
+        ],
+        "caption": "Key-interval comparison groups for Burgers at the reference viscosity"
+      }
     },
     {
       "number": 3,
@@ -157,7 +232,54 @@
           4,
           4
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Run ID",
+          "Predicted state + inherited weights",
+          "Predicted state + reinitialized weights",
+          "Reference state + inherited weights",
+          "Reference state + reinitialized weights"
+        ],
+        "rows": [
+          [
+            "42",
+            "0.003287",
+            "0.007149",
+            "0.002058",
+            "0.007290"
+          ],
+          [
+            "3407",
+            "0.013881",
+            "0.009673",
+            "0.007352",
+            "0.006416"
+          ],
+          [
+            "10086",
+            "0.006104",
+            "0.005817",
+            "0.002081",
+            "0.005769"
+          ],
+          [
+            "7",
+            "0.008916",
+            "0.007113",
+            "0.003317",
+            "0.008557"
+          ],
+          [
+            "2024",
+            "0.038831",
+            "0.021660",
+            "0.025577",
+            "0.003013"
+          ]
+        ],
+        "caption": "State-by-parameter interval-exit relative errors for Burgers, $t=0.5\\to0.6$"
+      }
     },
     {
       "number": 4,
@@ -221,7 +343,48 @@
           4,
           2
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Run ID",
+          "Early",
+          "Key",
+          "Late"
+        ],
+        "rows": [
+          [
+            "101",
+            "0.005342",
+            "0.001311",
+            "0.003503"
+          ],
+          [
+            "1009",
+            "0.005973",
+            "0.001018",
+            "0.004274"
+          ],
+          [
+            "5003",
+            "0.001812",
+            "0.001674",
+            "0.001851"
+          ],
+          [
+            "12007",
+            "0.005524",
+            "0.001174",
+            "0.004356"
+          ],
+          [
+            "65537",
+            "0.005265",
+            "0.001118",
+            "0.002094"
+          ]
+        ],
+        "caption": "Burgers error-curve area by intervention interval at the reference viscosity, $t=0.6$ to $0.9$"
+      }
     },
     {
       "number": 5,
@@ -323,7 +486,66 @@
           4,
           6
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Run ID",
+          "Baseline area",
+          "Key-gradient area",
+          "Extra-optimization area",
+          "Baseline endpoint",
+          "Key-gradient endpoint",
+          "Extra-optimization endpoint"
+        ],
+        "rows": [
+          [
+            "101",
+            "0.003429",
+            "0.001311",
+            "0.001060",
+            "0.012188",
+            "0.005491",
+            "0.004431"
+          ],
+          [
+            "1009",
+            "0.006846",
+            "0.001018",
+            "0.002232",
+            "0.024932",
+            "0.004051",
+            "0.008821"
+          ],
+          [
+            "5003",
+            "0.001822",
+            "0.001674",
+            "0.001459",
+            "0.006354",
+            "0.005630",
+            "0.004536"
+          ],
+          [
+            "12007",
+            "0.004991",
+            "0.001174",
+            "0.000860",
+            "0.019333",
+            "0.004201",
+            "0.003704"
+          ],
+          [
+            "65537",
+            "0.003090",
+            "0.001118",
+            "0.000854",
+            "0.011562",
+            "0.004300",
+            "0.002945"
+          ]
+        ],
+        "caption": "Paired Burgers baseline and key-interval interventions at the reference viscosity"
+      }
     },
     {
       "number": 6,
@@ -360,7 +582,33 @@
           1,
           3
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Viscosity",
+          "Trigger interval in all three runs",
+          "Mean gradient area improvement",
+          "Mean extra-optimization area improvement",
+          "Runs improved by gradient"
+        ],
+        "rows": [
+          [
+            "$0.005/\\pi$",
+            "$t=0.4\\to0.5$",
+            "19.97%",
+            "51.87%",
+            "3/3"
+          ],
+          [
+            "$0.02/\\pi$",
+            "$t=0.5\\to0.6$",
+            "-2.53%",
+            "8.48%",
+            "0/3"
+          ]
+        ],
+        "caption": "Trigger times and intervention effects at two other Burgers viscosities"
+      }
     },
     {
       "number": 7,
@@ -395,7 +643,40 @@
           "额外训练无稳定收益"
         ]
       ],
-      "bold": []
+      "bold": [],
+      "english": {
+        "headers": [
+          "Equation",
+          "Intervention",
+          "Area-improvement directions",
+          "Endpoint-improvement directions",
+          "Supported conclusion"
+        ],
+        "rows": [
+          [
+            "Allen-Cahn",
+            "Gradient / extra optimization",
+            "Both 3/5",
+            "Both 3/5",
+            "No stable winner at the fixed interval"
+          ],
+          [
+            "Heat",
+            "Forced gradient",
+            "2/3; mean about 0.06%",
+            "2/3; mean about 1.30%",
+            "Near-zero, unstable benefit"
+          ],
+          [
+            "Heat",
+            "Forced extra optimization",
+            "2/3; mean -5.36%",
+            "1/3; mean -2.74%",
+            "No stable benefit"
+          ]
+        ],
+        "caption": "Intervention results for Allen-Cahn and the heat equation"
+      }
     },
     {
       "number": 8,
@@ -687,7 +968,75 @@
           5,
           2
         ]
-      ]
+      ],
+      "english": {
+        "headers": [
+          "Equation",
+          "Run ID",
+          "SR-PINN-RK endpoint",
+          "dtPINN sequential endpoint",
+          "dtPINN full-domain endpoint",
+          "dtPINN sequential area",
+          "dtPINN full-domain area"
+        ],
+        "rows": [
+          [
+            "Burgers",
+            "101",
+            "0.01219",
+            "0.19609",
+            "0.01934",
+            "0.07005",
+            "0.00783"
+          ],
+          [
+            "Burgers",
+            "1009",
+            "0.02493",
+            "0.04665",
+            "0.00554",
+            "0.01011",
+            "0.00342"
+          ],
+          [
+            "Burgers",
+            "5003",
+            "0.00635",
+            "0.08658",
+            "0.02719",
+            "0.02818",
+            "0.01053"
+          ],
+          [
+            "Allen-Cahn",
+            "101",
+            "0.00401",
+            "0.03216",
+            "0.61606",
+            "0.01136",
+            "0.28073"
+          ],
+          [
+            "Allen-Cahn",
+            "1009",
+            "0.01805",
+            "0.03799",
+            "0.62877",
+            "0.01565",
+            "0.28075"
+          ],
+          [
+            "Allen-Cahn",
+            "5003",
+            "0.01592",
+            "0.03219",
+            "0.07444",
+            "0.01053",
+            "0.02644"
+          ]
+        ],
+        "caption": "Run-wise same-task comparison on two equations"
+      }
     }
   ]
 }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="166" viewBox="0 0 985 166" role="img" aria-labelledby="title">
+<title id="title">Table 6. Trigger times and intervention effects at two other Burgers viscosities</title>
+<rect width="985" height="166" fill="#fff"/>
+<line x1="0" y1="10" x2="985" y2="10" stroke="#222" stroke-width="2.5"/>
+<line x1="0" y1="70" x2="985" y2="70" stroke="#222" stroke-width="1.4"/>
+<line x1="0" y1="155" x2="985" y2="155" stroke="#222" stroke-width="2.5"/>
+<text x="70" y="40" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Viscosity</text>
+<text x="255" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Trigger interval in all three</text>
+<text x="255" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">runs</text>
+<text x="475" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Mean gradient area</text>
+<text x="475" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">improvement</text>
+<text x="697.5" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Mean extra-optimization</text>
+<text x="697.5" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">area improvement</text>
+<text x="900" y="29" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">Runs improved by</text>
+<text x="900" y="51" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">gradient</text>
+<text x="12" y="90.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.005/π</text>
+<text x="152" y="90.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">t=0.4→0.5</text>
+<text x="568" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">19.97%</text>
+<text x="803" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">51.87%</text>
+<text x="973" y="90.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">3/3</text>
+<text x="12" y="132.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0.02/π</text>
+<text x="152" y="132.5" dominant-baseline="middle" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">t=0.5→0.6</text>
+<text x="568" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">-2.53%</text>
+<text x="803" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#222">8.48%</text>
+<text x="973" y="132.5" dominant-baseline="middle" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#222">0/3</text>
+</svg>
