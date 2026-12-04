@@ -496,11 +496,13 @@ Figure 8. Mixed interval-error proxy versus true next-step error.
 
 ## Declarations
 
-**Data and code availability**: The run-wise errors, areas, runtimes, and trigger decisions needed to check the main comparisons are included in the text and Appendix A. Training code, configurations, reference data, and full prediction arrays are available from the authors. Model weights are not part of the manuscript's supplementary data.
+**Data and code availability**: Run-wise errors, areas, runtimes, and trigger decisions for the main comparisons are included in the text and Appendix A. Training code, configurations, reference data, and prediction arrays are in the [project repository](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c) (revision `5eb2f6c`). Model weights are not archived.
 
 **Funding**: [To be provided by the authors; state "none" if no funding was received.]
 
-**Author contributions and competing interests**: [To be completed after confirmation by all authors.]
+**Author contributions**: [To be confirmed by all authors.]
+
+**Competing interests**: [To be confirmed by all authors; state “none” if applicable.]
 
 ## Appendix A. Supplementary Results and Recalculation Rules
 
@@ -627,6 +629,20 @@ Common-window error area from $t=0.2$ to $0.9$:
 | $M_{\eta}$ | 0.917 | 0.00330 | 2/9 | 0.733 |
 | $M_{\rm state}$ | 0.850 | 0.00718 | 7/9 | 2.013 |
 | $M_{\rm total}$ | 0.783 | 0.00757 | 8/9 | 2.031 |
+
+The nine relative $L_2$ values used to recompute the correlations, coverage rates, and median ratios are below. $M_{\rm state}$ uses state-response ratios rounded to three decimals, so its last digits may differ slightly from calculations using unrounded ratios.
+
+| Seed | Interval | Observed next-step error | $M_{\eta}$ | $M_{\rm state}$ | $M_{\rm total}$ |
+|---:|---:|---:|---:|---:|---:|
+| 42 | 2 | 0.003754068 | 0.002753013 | 0.013614915 | 0.014389274 |
+| 42 | 3 | 0.002967930 | 0.002653431 | 0.007976700 | 0.008536924 |
+| 42 | 4 | 0.003286712 | 0.002058387 | 0.005275623 | 0.005806626 |
+| 3407 | 2 | 0.004469413 | 0.003095893 | 0.014062104 | 0.014548650 |
+| 3407 | 3 | 0.010115357 | 0.009159048 | 0.017047562 | 0.017633329 |
+| 3407 | 4 | 0.013880774 | 0.007352354 | 0.013755374 | 0.014057935 |
+| 2024 | 2 | 0.009272005 | 0.011522995 | 0.020092004 | 0.020590765 |
+| 2024 | 3 | 0.019488251 | 0.022257238 | 0.039225007 | 0.039581973 |
+| 2024 | 4 | 0.038830918 | 0.025576540 | 0.038302368 | 0.038638794 |
 
 &nbsp;&nbsp;The nine observations combine intervals 2, 3, and 4 from three trajectories; intervals from the same trajectory are not independent runs. Higher coverage for $M_{\rm total}$ comes with overestimation and weaker ranking correlation, so it is not a validated error bound.
 
