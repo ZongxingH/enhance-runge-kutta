@@ -1,10 +1,10 @@
 # Error Propagation and Key-Interval Intervention in Runge-Kutta Self-Regressive Physics-Informed Neural Networks
 
-**Authors**: [to be supplied]
+**Author**: Zongxing Huang
 
-**Affiliations**: [to be supplied]
+**Affiliation**: School of Mathematics, Hefei University of Technology, Feicuihu Campus, 485 Danxia Road, Hefei, Anhui 230000, China
 
-**Corresponding author and email**: [to be supplied]
+**Corresponding author**: Zongxing Huang; **email**: zongxingh@163.com
 
 ## Abstract
 
@@ -322,9 +322,9 @@ Bold marks the lowest interval-exit error among the four diagnostic conditions w
 
 ![Table 3: three-rule table](../../图表/表3-正文三线表-英文.svg)
 
-&nbsp;&nbsp;Residuals provide only limited information about next-step true error. Figure 2 shows different scatter patterns across intervals: a run with a smaller residual need not have a smaller next-step error. Two runs illustrate the discrepancy: one has only 0.78 times the other's interval residual, yet 11.8 times its true error at that time and 16.5 times its error one step later. The training residual does not directly measure the changed-input response in Eq. (1), which helps explain this pattern.
+&nbsp;&nbsp;Residuals provide only limited information about next-step true error. Figure 2 shows different scatter patterns across intervals: a run with a smaller residual need not have a smaller next-step error. Two runs illustrate the discrepancy: one has only 0.78 times the other's interval residual, yet 11.8 times its true error at that time and 16.5 times its error one step later. The training residual does not directly measure the changed-input response in Eq. (1), which helps explain this pattern. Supplementary Data S1 contains the 40 scatter coordinates.
 
-![Figure 2: Discrete residual versus next-step true error](../../图表/图3-残差与下一步误差散点图.png)
+![Figure 2: Discrete residual versus next-step true error](submission/figures/Figure_2.png)
 
 Figure 2. Discrete residual versus next-step true error under different random initializations. These scatter patterns describe the available Burgers runs and do not prove the local Lipschitz condition.
 
@@ -334,7 +334,7 @@ Figure 2. Discrete residual versus next-step true error under different random i
 
 &nbsp;&nbsp;Figure 3 shows the mean Burgers trajectory at the reference viscosity in the upper-left panel. The other panels preview the viscosity, Allen-Cahn, and heat comparisons detailed in Sections 5.4 and 5.5. These curves average run-wise errors; the paired tables retain their variation.
 
-![Figure 3: relative-error trajectories across the tested equations and Burgers viscosities](../../图表/图1-正式实验误差曲线.png)
+![Figure 3: relative-error trajectories across the tested equations and Burgers viscosities](submission/figures/Figure_3.png)
 
 Figure 3. Mean time-resolved relative error across runs on a logarithmic scale: reference-viscosity Burgers (upper left), two other Burgers viscosities, Allen-Cahn, and heat.
 
@@ -360,7 +360,7 @@ Bold marks the lower area or endpoint error of the two interventions within each
 
 &nbsp;&nbsp;Figure 4 divides each candidate interval’s error by that of interval 3 in the same run, making the timing ranking comparable across the three runs. Both metrics are lowest at interval 3; Supplementary Table S7 gives the absolute values. These within-run ratios are not improvements relative to baseline.
 
-![Figure 4: Eight-interval gradient-intervention timing scan](../../图表/图4-八区间梯度时机扫描.png)
+![Figure 4: Eight-interval gradient-intervention timing scan](submission/figures/Figure_4.png)
 
 Figure 4. Endpoint error and common-window area relative to interval 3 across eight intervention times in three runs used to set the selection rule. Runs 1–3 follow the row order in Supplementary Table S7.
 
@@ -374,7 +374,7 @@ Figure 4. Endpoint error and common-window area relative to interval 3 across ei
 
 Figure 5 connects the two interventions in each run, showing both area and endpoint improvement against measured time. Extra ordinary Adam training is both faster and more accurate in four pairs; the remaining pair favors gradient training. Runtime begins at the intervention interval and excludes earlier training common to both groups.
 
-![Figure 5: Paired improvements and runtimes for key-interval interventions](../../图表/图5-关键区间成本误差配对.png)
+![Figure 5: Paired improvements and runtimes for key-interval interventions](submission/figures/Figure_5.png)
 
 Figure 5. Paired error improvements and training times for key-gradient and extra-Adam interventions in Burgers at the reference viscosity.
 
@@ -386,7 +386,7 @@ Figure 5. Paired error improvements and training times for key-gradient and extr
 
 Figure 6 shows $C_n$ along each baseline rollout. Lower and reference Burgers viscosities first cross 0.40 in interval 3; higher viscosity crosses in interval 4. Heat stays well below the threshold. Thin lines are individual runs and thick lines their group means. The plot shows only predicted-state information available before intervention, not post-intervention errors.
 
-![Figure 6: Reference-free indicator across Burgers viscosities and heat](../../图表/图6-无参考解指标跨任务触发.png)
+![Figure 6: Reference-free indicator across Burgers viscosities and heat](submission/figures/Figure_6.png)
 
 Figure 6. Interval-wise predicted-state indicator $C_n$; horizontal dashed lines mark the fixed threshold and vertical dotted lines the first crossing.
 
@@ -446,7 +446,7 @@ Bold marks the higher mean area improvement between the two interventions at eac
 
 &nbsp;&nbsp;The ranking of the two dtPINN modes reverses across equations. Full-domain training gives lower area and endpoint error than eight-interval training in all three Burgers runs; eight-interval training is more accurate in all three Allen-Cahn runs. Whether temporal decomposition helps depends on the equation and its implementation.
 
-![Figure 7: dtPINN modes and SR-PINN-RK error trajectories](../../图表/图4-dtPINN正式对照误差曲线.png)
+![Figure 7: dtPINN modes and SR-PINN-RK error trajectories](submission/figures/Figure_7.png)
 
 Figure 7. Error trajectories of two dtPINN training modes and SR-PINN-RK.
 
@@ -508,15 +508,17 @@ Figure 8. Mixed interval-error proxy versus true next-step error.
 
 ## Declarations
 
-**Data and code availability**: Run-wise errors, areas, runtimes, and trigger decisions for the main comparisons are included in the text and Supplementary Material. Training code, configurations, reference data, and prediction arrays are in the [project repository](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c) (revision `5eb2f6c`). Model weights are not archived.
+**Data and code availability**: Run-wise errors, areas, runtimes, and trigger decisions for the main comparisons are included in the text and Supplementary Material. The source [code](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c/code/enhance_sr_pinn_rk/src), [configurations](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c/code/enhance_sr_pinn_rk/configs), [reference data](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c/code/common_tf/data/references), and [saved predictions and results](https://github.com/ZongxingH/enhance-runge-kutta/tree/5eb2f6c/code/enhance_sr_pinn_rk/outputs) are available in the project repository at revision `5eb2f6c`. The coordinates for Figure 2 are supplied as Supplementary Data S1. Model weights are not archived.
 
-**Funding**: [To be provided by the authors; state "none" if no funding was received.]
+**Funding**: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-**CRediT author contributions**: [To be completed by the authors using the journal's CRediT roles.]
+**CRediT author contributions**: Zongxing Huang: Conceptualization, methodology, software, investigation, data curation, formal analysis, validation, visualization, writing – original draft, writing – review and editing.
 
-**Competing interests**: [To be confirmed by all authors; state “none” if applicable.]
+**Competing interests**: The author declares no competing interests.
 
-**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process**: [Authors to confirm and edit: OpenAI Codex was used to assist with manuscript organization, language editing, and formatting. The authors reviewed and edited the content and take full responsibility for the published article.]
+## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During the preparation of this work, the author used OpenAI Codex for manuscript editing, formatting, and code used to prepare Figures 1–8. The author reviewed the output and takes full responsibility for the article.
 
 ## References
 

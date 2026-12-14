@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-24T06:33:14.169Z",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+    "sha256": "ee912f24b4dcbaaa8af9226ab97e57ac9d095419376b74355bd0fc3b84696206",
+    "bytes": 4621
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+    "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+    "bytes": 844915
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/zongxinghuang/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "ee912f24b4dcbaaa8af9226ab97e57ac9d095419376b74355bd0fc3b84696206",
+          "bytes": 4621
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 364,
+      "command": [
+        "/Users/zongxinghuang/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "fd664966-d519-4826-8de6-e6c8c28dc208",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+        "output": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "specification": {
+          "sha256": "ee912f24b4dcbaaa8af9226ab97e57ac9d095419376b74355bd0fc3b84696206",
+          "bytes": 4621
+        },
+        "artifact": {
+          "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+          "bytes": 844915
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/ZongxingH/enhance-runge-kutta",
+          "revision": "aa7ef79098281f57ec5e23162cba83f6e604f86a",
+          "references": 12
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 249,
+      "command": [
+        "/Users/zongxinghuang/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "artifact": {
+          "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+          "bytes": 844915
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 1,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 30.5,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1.245,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 10.5,
+            "minInteriorSegmentPx": 217,
+            "shortSegmentCount": 1,
+            "shortEndpointSegmentCount": 1,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "intervention-training",
+                  "from": "intervention",
+                  "to": "training",
+                  "label": "gradient term",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "outputs-next",
+                  "from": "rk_outputs",
+                  "to": "next_interval",
+                  "label": "U51 as start label",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "point": [
+                  895,
+                  280.5
+                ]
+              }
+            ],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 40,
+            "emptyTopRatio": 0.059,
+            "occupiedTop": 40,
+            "viewBoxTop": 0,
+            "canvasHeight": 678,
+            "typicalNodeHeight": 95,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1185.9375,
+            "actualBudgetPx": 1185.9375,
+            "actualReaderWidth": 1215.9375,
+            "desiredReaderWidth": 1215.9375,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "coordinate-network",
+              "from": "coordinate",
+              "to": "network"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 25
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "fd664966-d519-4826-8de6-e6c8c28dc208"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 4861,
+      "command": [
+        "/Users/zongxinghuang/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "fd664966-d519-4826-8de6-e6c8c28dc208",
+        "artifact": {
+          "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+          "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+          "bytes": 844915
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.20.0, libuv 1.52.1, darwin; pid=12136, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "sr-pinn-rk-english.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.20.0, libuv 1.52.1, darwin; pid=12136, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.20.0, libuv 1.52.1, darwin; pid=12136, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.finalize-summary.json",
+    "browserCheckReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-24T06:33:19.766Z",
+  "durationMs": 5596,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

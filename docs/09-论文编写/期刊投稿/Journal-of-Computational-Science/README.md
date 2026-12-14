@@ -9,23 +9,21 @@
 | [Manuscript.docx](submission/Manuscript.docx) | 单栏、可编辑正文；10 张正文表为 Word 表格，公式为 Word 数学对象 |
 | [Supplementary_material.docx](submission/Supplementary_material.docx) | 附表 S1–S8，作为独立补充材料上传 |
 | [Highlights.docx](submission/Highlights.docx) | 独立的 5 条 Highlights，每条不超过 85 个字符 |
-| [figures/](submission/figures/) | Figure 1–8 的独立图件；Figure 1 为新绘流程示意，Figure 8 从附表 S8 的九组数值重新绘制 |
+| [Author_biography.docx](submission/Author_biography.docx) | 唯一作者的英文简介，少于 100 词 |
+| [figures/](submission/figures/) | Figure 1–8 的独立矢量 PDF 图件和用于 Word 审阅的高清 PNG |
+| [Supplementary_data_S1.csv](submission/Supplementary_data_S1.csv) | 图 2 的 40 组离散残差与误差坐标 |
 
-Markdown 文件是编辑源稿，由 [build_submission.py](build_submission.py) 生成上述 Word 文件。修改源稿后重新运行脚本并检查生成文件。PDF 指南是参考文件，无须上传到期刊系统。
+Markdown 文件是编辑源稿；[render_submission_figures.py](render_submission_figures.py) 从实验数据重绘八幅图，[build_submission.py](build_submission.py) 将高清 PNG 插入 Word 主稿。图件的矢量 PDF 可单独用于投稿。PDF 指南是参考文件。
 
 ## 已按指南核对
 
 - 英文摘要约 **238 词**，低于 250 词上限；6 个英文关键词位于要求的 1–7 个范围内。
-- 正文为单栏 Word；表格与公式可编辑；8 幅图另存为独立文件并在正文引用。
+- 正文为单栏 Word；表格与公式可编辑；8 幅图均以代码重绘为矢量 PDF 和 600 dpi PNG，并在正文引用。
 - 参考文献按文内首次出现顺序编号，正文使用方括号，文末已改为期刊示例的基本著录格式。
-- 补充材料在正文中逐表引用，文档内保留表题和解释；代码、参考数据和预测数组的仓库版本固定为 `5eb2f6c`。
+- 补充材料在正文中逐表引用，文档内保留表题和解释；正文直接链接到 GitHub 固定版本 `5eb2f6c` 中的代码、配置、参考数据和结果。
 
-## 投稿前仍需作者填写和确认
+## 作者已提供的信息与待核对处
 
-1. 首页作者英文姓名、顺序、完整单位邮址和通讯作者邮箱；每位作者**不超过 100 词**的英文简介，以可编辑文件提交。
-2. 基金与资助方作用、CRediT 作者贡献、利益冲突声明。期刊指南要求在投稿系统完成利益冲突声明工具并上传生成的 `.doc/.docx`；真实内容须由作者确认。
-3. 核对文末生成式 AI 使用声明的具体工具、用途和作者审核情况；作者确认后移除方括号提示。
-4. 在投稿系统提供研究数据链接，并确认 GitHub 固定版本中的数据满足期刊 Option C 的存储要求。若有不能分享的数据，按系统要求解释原因。
-5. 检查独立图件的清晰度、颜色与版权。Figure 2、3、5、6、7 是现有栅格图件；若编辑部按线图分辨率严格要求，应从原始绘图代码重新导出。Graphical abstract 为鼓励提交项，本包未制作。
+通讯作者为黄宗兴（`zongxingh@163.com`）；单位采用数学学院英文网页的丹霞路 485 号、邮编 230000。作者已说明本人独立完成研究与写作、无基金、无利益冲突；主稿据此填写了单一作者的 CRediT、无资助及无利益冲突声明。指导老师邢燕未列为作者或致谢。
 
-当前文件仍是**待填作者信息的投稿工作稿**，提交前须由全体作者核对科学内容和所有声明。
+正式提交前由作者核对科学内容、作者简介和声明。稿末保留一段生成式 AI 使用说明；当前图注没有逐图说明 AI 辅助绘图，而 Guide for Authors 对此有额外要求。

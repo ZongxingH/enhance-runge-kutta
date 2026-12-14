@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SR-PINN-RK Network and Autoregressive Propagation",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "docs/09-论文编写/图表/SR-PINN-RK网络与自回归流程-英文.html",
+    "repository": {
+      "url": "https://github.com/ZongxingH/enhance-runge-kutta.git",
+      "revision": "aa7ef79098281f57ec5e23162cba83f6e604f86a"
+    },
+    "legend": { "mode": "hidden" }
+  },
+  "components": [
+    {
+      "id": "coordinate",
+      "type": "external",
+      "label": "Spatial coordinate",
+      "sublabel": "x",
+      "pos": [40, 190],
+      "size": [165, 72],
+      "sources": [{ "path": "code/common_tf/src/models/rk.py", "line": 79, "end_line": 84 }]
+    },
+    {
+      "id": "start_label",
+      "type": "external",
+      "label": "Start-state label",
+      "sublabel": "v_n(x)",
+      "pos": [40, 390],
+      "size": [170, 80],
+      "sources": [{ "path": "code/common_tf/src/experiments/run_sr_train.py", "line": 155, "end_line": 157 }]
+    },
+    {
+      "id": "network",
+      "type": "backend",
+      "label": "Shared MLP",
+      "sublabel": "1 → 50 → 50 → 50 → 51",
+      "pos": [285, 245],
+      "size": [190, 95],
+      "sources": [
+        { "path": "code/common_tf/src/models/rk.py", "line": 69, "end_line": 84 },
+        { "path": "code/enhance_sr_pinn_rk/configs/formal_gradient/burgers_q50_seed101_n250_formal_gradient.yaml", "line": 4 }
+      ]
+    },
+    {
+      "id": "rk_outputs",
+      "type": "backend",
+      "label": "RK state outputs",
+      "sublabel": "U1–U50 stages · U51 endpoint",
+      "pos": [550, 170],
+      "size": [200, 100],
+      "sources": [
+        { "path": "code/common_tf/src/models/rk.py", "line": 82, "end_line": 95 },
+        { "path": "code/enhance_sr_pinn_rk/configs/formal_gradient/burgers_q50_seed101_n250_formal_gradient.yaml", "line": 4 }
+      ]
+    },
+    {
+      "id": "rk_residual",
+      "type": "backend",
+      "label": "Discrete RK residual",
+      "sublabel": "51 stage and endpoint terms",
+      "pos": [550, 390],
+      "size": [200, 95],
+      "sources": [{ "path": "code/common_tf/src/models/rk.py", "line": 122, "end_line": 133 }]
+    },
+    {
+      "id": "intervention",
+      "type": "backend",
+      "label": "Selected interval",
+      "sublabel": "residual-gradient term in Adam",
+      "pos": [800, 500],
+      "size": [190, 85],
+      "sources": [{ "path": "code/enhance_sr_pinn_rk/configs/formal_gradient/burgers_q50_seed101_n250_formal_gradient.yaml", "line": 6 }]
+    },
+    {
+      "id": "training",
+      "type": "backend",
+      "label": "Interval training",
+      "sublabel": "Adam → L-BFGS · update MLP",
+      "pos": [800, 390],
+      "size": [190, 95],
+      "sources": [
+        { "path": "code/common_tf/src/experiments/run_sr_train.py", "line": 215, "end_line": 224 },
+        { "path": "code/common_tf/src/experiments/run_sr_train.py", "line": 272, "end_line": 282 }
+      ]
+    },
+    {
+      "id": "next_interval",
+      "type": "backend",
+      "label": "Next interval",
+      "sublabel": "terminal label + inherited weights",
+      "pos": [1040, 240],
+      "size": [185, 95],
+      "sources": [
+        { "path": "code/common_tf/src/experiments/run_sr_train.py", "line": 205, "end_line": 214 },
+        { "path": "code/common_tf/src/experiments/run_sr_train.py", "line": 325, "end_line": 326 }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "coordinate-network", "from": "coordinate", "to": "network", "label": "network input", "variant": "emphasis" },
+    { "id": "network-outputs", "from": "network", "to": "rk_outputs", "label": "forward pass", "variant": "emphasis" },
+    { "id": "start-residual", "from": "start_label", "to": "rk_residual", "label": "interval label", "variant": "emphasis" },
+    { "id": "outputs-residual", "from": "rk_outputs", "to": "rk_residual", "label": "all 51 outputs" },
+    { "id": "residual-training", "from": "rk_residual", "to": "training", "label": "residual loss" },
+    { "id": "intervention-training", "from": "intervention", "to": "training", "label": "gradient term", "variant": "emphasis" },
+    { "id": "outputs-next", "from": "rk_outputs", "to": "next_interval", "label": "U51 as start label", "variant": "emphasis" },
+    { "id": "training-next", "from": "training", "to": "next_interval", "label": "trained weights", "variant": "dashed" },
+    { "id": "next-start", "from": "next_interval", "to": "start_label", "label": "autoregressive feedback", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom", "via": [[1132.5, 610], [125, 610]] }
+  ]
+}

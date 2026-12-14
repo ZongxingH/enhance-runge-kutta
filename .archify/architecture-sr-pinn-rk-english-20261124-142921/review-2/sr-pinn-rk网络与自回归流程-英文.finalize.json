@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-24T08:45:27.058Z",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+    "sha256": "13bdf1d34b535669dc4daa4aaa8de6b18b6b24a7de5df7465c778fd2f23c481f",
+    "bytes": 4616
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络与自回归流程-英文.html",
+    "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+    "bytes": 844915
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/zongxinghuang/.nvm/versions/node/v24.20.0/bin/node",
+        "/Users/zongxinghuang/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络与自回归流程-英文.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "fed3956f-7278-4181-bdfe-0827a70c07fd",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+        "output": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络与自回归流程-英文.html",
+        "error": "Architecture layout validation failed:\n- [clean-flow/edge-through-node] architecture connections[8] id \"next-start\" \"next_interval\" -> \"start_label\" crosses component \"intervention\" (unrelated to this relationship) on segment 1 [1133, 610] -> [125, 610] (2px clearance) — if the authored via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the component.",
+        "diagnostics": [
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] architecture connections[8] id \"next-start\" \"next_interval\" -> \"start_label\" crosses component \"intervention\" (unrelated to this relationship) on segment 1 [1133, 610] -> [125, 610] (2px clearance) — if the authored via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the component.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 8,
+              "id": "next-start",
+              "from": "next_interval",
+              "to": "start_label"
+            },
+            "evidence": {
+              "obstacleKind": "component",
+              "obstacleId": "intervention",
+              "segmentIndex": 1,
+              "from": [
+                1132.5,
+                610
+              ],
+              "to": [
+                125,
+                610
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the component"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] architecture connections[8] id \"next-start\" \"next_interval\" -> \"start_label\" crosses component \"intervention\" (unrelated to this relationship) on segment 1 [1133, 610] -> [125, 610] (2px clearance) — if the authored via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the component.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 8,
+        "id": "next-start",
+        "from": "next_interval",
+        "to": "start_label"
+      },
+      "evidence": {
+        "obstacleKind": "component",
+        "obstacleId": "intervention",
+        "segmentIndex": 1,
+        "from": [
+          1132.5,
+          610
+        ],
+        "to": [
+          125,
+          610
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored via/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the component"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/review-2/sr-pinn-rk网络与自回归流程-英文.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/review-2/sr-pinn-rk网络与自回归流程-英文.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-11-24T08:45:27.340Z",
+  "durationMs": 282,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.0",
+    "severity": "normal",
+    "summary": "Adds Code Analysis & Architecture Diagnosis, Story walkthroughs and 1080p video, PR walkthroughs, automatic architecture placement, and lighter installs.",
+    "checkedAt": "2026-11-24T08:38:27.724Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.0. A previous check at 2026-11-24T08:38:27.724Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:00e4ff53267aee7dabf22ed333360cd3e380db20271a50264ae146ee25cf2538"
+  }
+}

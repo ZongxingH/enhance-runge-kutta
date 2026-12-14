@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+    "sha256": "05a41bd045bc5e48922319fd2bc64884256c91be9a369aafbada5bd56cc6d3a1",
+    "bytes": 4616
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/docs/09-论文编写/图表/SR-PINN-RK网络与自回归流程-英文.html",
+    "sha256": "082cfb7c11f9b720ace25bc0b5ce10a6112db197f5ad100271c2ea407289e36d",
+    "bytes": 845081
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/review-3/sr-pinn-rk网络与自回归流程-英文.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/review-3/sr-pinn-rk网络与自回归流程-英文.finalize-summary.json",
+    "browserCheckReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/review-3/sr-pinn-rk网络与自回归流程-英文.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.0",
+    "severity": "normal",
+    "summary": "Adds Code Analysis & Architecture Diagnosis, Story walkthroughs and 1080p video, PR walkthroughs, automatic architecture placement, and lighter installs.",
+    "checkedAt": "2026-11-24T08:38:27.724Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.0. A previous check at 2026-11-24T08:38:27.724Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:00e4ff53267aee7dabf22ed333360cd3e380db20271a50264ae146ee25cf2538"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2453,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "intervention-training",
+            "from": "intervention",
+            "to": "training",
+            "label": "gradient term",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 2,
+          "stretch": 1.527
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "intervention → training needs 2 bends: move node intervention or training so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

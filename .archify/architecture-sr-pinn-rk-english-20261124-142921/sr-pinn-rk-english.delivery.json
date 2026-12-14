@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fd664966-d519-4826-8de6-e6c8c28dc208",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+  "output": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+  "specification": {
+    "sha256": "ee912f24b4dcbaaa8af9226ab97e57ac9d095419376b74355bd0fc3b84696206",
+    "bytes": 4621
+  },
+  "artifact": {
+    "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+    "bytes": 844915
+  }
+}

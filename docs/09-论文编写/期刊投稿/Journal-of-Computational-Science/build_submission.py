@@ -5,18 +5,19 @@ from __future__ import annotations
 import difflib
 import html
 import re
-import shutil
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 from docx import Document
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Inches, Pt, RGBColor
 from lxml import etree
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 
 HERE = Path(__file__).resolve().parent
@@ -105,6 +106,50 @@ SIMPLE_MATH = {
 }
 
 INLINE = re.compile(r"(\$[^$\n]+\$|\*\*[^*]+\*\*|\*[^*]+\*|\[[^]]+\]\([^)]+\))")
+SUBSCRIPT_CHARS = {"₂": "2", "₃": "3", "ₖ": "k", "ₙ": "n", "ₓ": "x", "ᵤ": "u"}
+SUPERSCRIPT_CHARS = {"⁻": "−", "⁴": "4", "⁵": "5", "ᵀ": "T"}
+
+
+def add_simple_math(paragraph, value: str):
+    """Use Word character formatting instead of font-dependent Unicode scripts."""
+    parts = []
+    i = 0
+    while i < len(value):
+        char = value[i]
+        if char == "_" and i + 1 < len(value) and re.match(r"[A-Za-zη]", value[i + 1]):
+            match = re.match(r"[A-Za-zη]+", value[i + 1:])
+            parts.append((match.group(), "subscript"))
+            i += len(match.group()) + 1
+        elif char in SUBSCRIPT_CHARS:
+            parts.append((SUBSCRIPT_CHARS[char], "subscript"))
+            i += 1
+        elif char in SUPERSCRIPT_CHARS:
+            parts.append((SUPERSCRIPT_CHARS[char], "superscript"))
+            i += 1
+        else:
+            parts.append((char, "normal"))
+            i += 1
+    for piece, position in parts:
+        if paragraph.runs and position == "normal" and not paragraph.runs[-1].font.subscript and not paragraph.runs[-1].font.superscript:
+            paragraph.runs[-1].text += piece
+        else:
+            run = paragraph.add_run(piece)
+            if position == "subscript":
+                run.font.subscript = True
+            elif position == "superscript":
+                run.font.superscript = True
+
+
+def add_hyperlink(paragraph, label: str, url: str):
+    relation = paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), relation)
+    run = OxmlElement("w:r")
+    text = OxmlElement("w:t")
+    text.text = label
+    run.append(text)
+    link.append(run)
+    paragraph._p.append(link)
 
 
 def add_inline(paragraph, source: str):
@@ -118,7 +163,7 @@ def add_inline(paragraph, source: str):
         if part.startswith("$") and part.endswith("$"):
             value = part[1:-1]
             if value in SIMPLE_MATH:
-                paragraph.add_run(SIMPLE_MATH[value])
+                add_simple_math(paragraph, SIMPLE_MATH[value])
             elif value in MATHML:
                 paragraph._p.append(math_xml(value))
             else:
@@ -129,7 +174,10 @@ def add_inline(paragraph, source: str):
             paragraph.add_run(part[1:-1]).italic = True
         elif part.startswith("[") and "](" in part:
             label, url = part[1:-1].split("](", 1)
-            paragraph.add_run(f"{label} ({url})").bold = whole_bold
+            if url.startswith(("https://", "http://")):
+                add_hyperlink(paragraph, label, url)
+            else:
+                paragraph.add_run(f"{label} ({url})").bold = whole_bold
         else:
             paragraph.add_run(part).bold = whole_bold
 
@@ -220,105 +268,14 @@ def svg_rows(number: int, path: Path):
     return rows
 
 
-def draw_flowchart(path: Path):
-    image = Image.new("RGB", (4200, 1900), "white")
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 78)
-    bold = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 82)
-    small = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 66)
-    blue, orange, gray = "#184A75", "#B7651A", "#404040"
-    boxes = [
-        ((130, 270, 920, 690), ["Input state", "v_n"]),
-        ((1140, 270, 1930, 690), ["RK residual", "+ boundary loss"]),
-        ((2150, 270, 2940, 690), ["Adam training", "gradient if selected"]),
-        ((3160, 270, 4040, 690), ["L-BFGS", "base loss"]),
-    ]
-    for rect, lines in boxes:
-        draw.rounded_rectangle(rect, radius=30, fill="#F5F8FB", outline=blue, width=9)
-        for j, line in enumerate(lines):
-            f = bold if j == 0 else font
-            box = draw.textbbox((0, 0), line, font=f)
-            draw.text(((rect[0] + rect[2] - (box[2] - box[0])) / 2, rect[1] + 90 + j * 120), line, font=f, fill=gray)
-    for x0, x1 in [(920, 1140), (1930, 2150), (2940, 3160)]:
-        draw.line((x0 + 16, 480, x1 - 35, 480), fill=blue, width=16)
-        draw.polygon([(x1 - 35, 442), (x1 + 5, 480), (x1 - 35, 518)], fill=blue)
-    draw.rounded_rectangle((1240, 1050, 3080, 1450), radius=34, fill="#FFF9F2", outline=orange, width=9)
-    for j, line in enumerate(["Terminal prediction u_(n+1)", "and inherited network weights"]):
-        box = draw.textbbox((0, 0), line, font=bold if j == 0 else font)
-        draw.text((2160 - (box[2] - box[0]) / 2, 1145 + j * 115), line, font=bold if j == 0 else font, fill=gray)
-    draw.line((3600, 690, 3600, 1240, 3090, 1240), fill=orange, width=15, joint="curve")
-    draw.polygon([(3090, 1200), (3045, 1240), (3090, 1280)], fill=orange)
-    draw.line((1240, 1240, 520, 1240, 520, 710), fill=orange, width=15, joint="curve")
-    draw.polygon([(480, 720), (520, 675), (560, 720)], fill=orange)
-    draw.text((190, 1580), "The next interval uses the preceding terminal prediction as its input label.", font=small, fill=gray)
-    image.save(path, dpi=(600, 600))
-
-
-def draw_proxy(path: Path):
-    source = (HERE / "Journal-of-Computational-Science-supplementary.md").read_text()
-    matches = re.findall(r"^\| (42|3407|2024) \| ([234]) \| ([0-9.]+) \| ([0-9.]+) \|", source, re.M)
-    if len(matches) != 9:
-        raise ValueError("Expected nine proxy observations in Supplementary Table S8")
-    image = Image.new("RGB", (4200, 3450), "white")
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 96)
-    bold = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 118)
-    small = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 80)
-    left, top, right, bottom = 650, 420, 3750, 2840
-    low, high = 0.0, 0.045
-    sx = lambda value: left + (value - low) / (high - low) * (right - left)
-    sy = lambda value: bottom - (value - low) / (high - low) * (bottom - top)
-    for index in range(0, 10):
-        value = index * 0.005
-        x, y = sx(value), sy(value)
-        draw.line((x, top, x, bottom), fill="#E5E5E5", width=4)
-        draw.line((left, y, right, y), fill="#E5E5E5", width=4)
-        if index % 2 == 0:
-            label = f"{value:.3f}"
-            draw.text((x - 90, bottom + 45), label, font=small, fill="#303030")
-            draw.text((left - 260, y - 42), label, font=small, fill="#303030")
-    draw.rectangle((left, top, right, bottom), outline="#202020", width=8)
-    step = 34
-    for x in range(left, right - step, step * 2):
-        draw.line((x, sy((x - left) / (right - left) * high), x + step, sy((x + step - left) / (right - left) * high)), fill="#777777", width=6)
-    colors = {2: "#806D63", 3: "#C2423B", 4: "#2875A4"}
-    def marker(x, y, interval, radius=45):
-        if interval == 2:
-            draw.rectangle((x - radius, y - radius, x + radius, y + radius), fill=colors[interval], outline="white", width=7)
-        elif interval == 3:
-            draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=colors[interval], outline="white", width=7)
-        else:
-            draw.polygon([(x, y - radius), (x - radius, y + radius), (x + radius, y + radius)], fill=colors[interval])
-    for _, interval, observed, proxy in matches:
-        x, y = sx(float(proxy)), sy(float(observed))
-        marker(x, y, int(interval))
-    title = "Burgers local error proxy (n = 9, Spearman rho = 0.917)"
-    bbox = draw.textbbox((0, 0), title, font=bold)
-    draw.text(((4200 - bbox[2]) / 2, 110), title, font=bold, fill="#202020")
-    x_label = "Exact-input output error"
-    bbox = draw.textbbox((0, 0), x_label, font=font)
-    draw.text(((4200 - bbox[2]) / 2, 3170), x_label, font=font, fill="#202020")
-    y_text = Image.new("RGBA", (2600, 140), (255, 255, 255, 0))
-    ImageDraw.Draw(y_text).text((0, 0), "Autoregressive next-step error", font=font, fill="#202020")
-    y_text = y_text.rotate(90, expand=True)
-    image.paste(y_text.convert("RGB"), (60, 420), y_text.getchannel("A"))
-    for index, (label, interval) in enumerate([("early", 2), ("key", 3), ("late", 4)]):
-        y = 560 + index * 125
-        marker(860, y + 37, interval, 38)
-        draw.text((930, y - 12), label, font=font, fill="#202020")
-    image.save(path, dpi=(600, 600))
-
-
 def figures_from_source(source: str):
-    FIGURES.mkdir(parents=True, exist_ok=True)
-    draw_flowchart(FIGURES / "Figure_1.png")
-    draw_proxy(FIGURES / "Figure_8.png")
     found = {}
     for match in re.finditer(r"!\[Figure (\d+)[^]]*\]\(([^)]+)\)", source):
         number = int(match.group(1))
         target = FIGURES / f"Figure_{number}.png"
-        if number not in {1, 8}:
-            shutil.copy2((HERE / match.group(2)).resolve(), target)
+        vector = FIGURES / f"Figure_{number}.pdf"
+        if not target.is_file() or not vector.is_file():
+            raise FileNotFoundError(f"Missing rendered submission figure {number}; run render_submission_figures.py")
         found[number] = target
     if sorted(found) != list(range(1, 9)):
         raise ValueError(f"Expected Figures 1-8, found {sorted(found)}")
@@ -447,13 +404,39 @@ def build_highlights():
     doc = base_document()
     doc.add_paragraph("Highlights", "Title")
     for item in bullets:
-        doc.add_paragraph(item, "List Bullet")
+        doc.add_paragraph(f"•  {item}")
     output = OUT / "Highlights.docx"
     doc.save(output)
     return output
 
 
+def build_author_biography():
+    source = (HERE / "Author-biography.md").read_text().splitlines()
+    biography = " ".join(line.strip() for line in source if line.strip() and not line.startswith("#"))
+    if not biography or len(biography.split()) > 100:
+        raise ValueError("Author biography must be between 1 and 100 words")
+    doc = base_document()
+    doc.add_paragraph("Author biography", "Title")
+    doc.add_paragraph(biography)
+    output = OUT / "Author_biography.docx"
+    doc.save(output)
+    return output
+
+
+def check_plain_text_glyphs(path: Path):
+    with ZipFile(path) as archive:
+        root = etree.fromstring(archive.read("word/document.xml"))
+    unsafe = []
+    for node in root.xpath('//*[local-name()="t"]'):
+        if any(ancestor.tag.endswith("}oMath") for ancestor in node.iterancestors()):
+            continue
+        unsafe.extend(char for char in node.text or "" if 0x2070 <= ord(char) <= 0x209F or char in "ᵀᵤ")
+    if unsafe:
+        raise ValueError(f"Unsupported plain-text script glyphs in {path.name}: {sorted(set(unsafe))}")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for file in [build_main(), build_supplement(), build_highlights()]:
+    for file in [build_main(), build_supplement(), build_highlights(), build_author_biography()]:
+        check_plain_text_glyphs(file)
         print(file)

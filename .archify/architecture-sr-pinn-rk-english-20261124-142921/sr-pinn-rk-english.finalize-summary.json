@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/candidate.json",
+    "sha256": "ee912f24b4dcbaaa8af9226ab97e57ac9d095419376b74355bd0fc3b84696206",
+    "bytes": 4621
+  },
+  "artifact": {
+    "path": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html",
+    "sha256": "39eb0a0a6c035c69e86678e63efa792620b26d44a1695d9c80cc5aedf5e63400",
+    "bytes": 844915
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.20.0, libuv 1.52.1, darwin; pid=12136, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.finalize.json",
+    "summaryReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.finalize-summary.json",
+    "browserCheckReceipt": "/Users/zongxinghuang/MyWorks/hfut/enhance-runge-kutta/.archify/architecture-sr-pinn-rk-english-20261124-142921/sr-pinn-rk-english.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5596,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

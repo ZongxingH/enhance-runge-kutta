@@ -85,6 +85,18 @@ $$
 
 &nbsp;&nbsp;The boundary term $L_{b,n}$ depends on the equation. Burgers and heat impose zero values at both endpoints; Allen-Cahn imposes periodic values and first spatial derivatives. The residual loss is a sum of squares, and the gradient loss defined below is likewise summed over training points and residual components.
 
+&nbsp;&nbsp;For each stage and terminal output $U_i(x)$, $i=1,\ldots,q+1$, the implemented boundary loss is
+
+$$
+L_{b,n}=\begin{cases}
+\displaystyle\sum_{i=1}^{q+1}\left[U_i(-1)^2+U_i(1)^2\right],
+&\text{Burgers and heat (zero Dirichlet)},\\[6pt]
+\displaystyle\sum_{i=1}^{q+1}\left[\bigl(U_i(-1)-U_i(1)\bigr)^2
++\bigl(\partial_xU_i(-1)-\partial_xU_i(1)\bigr)^2\right],
+&\text{Allen-Cahn (periodic)}.
+\end{cases}
+$$
+
 ### 2.3 Interval training and state transfer
 
 &nbsp;&nbsp;The computation starts from the known state at $t=0.1$. At the end of interval $n$, the terminal output $U_{q+1}$ is saved as $\hat u_{n+1}$ and enters the next interval's residual as its input-state label. The network weights are passed forward as well; the optimizer state is recreated. State and parameter initialization are thus both inherited, but enter the next training problem differently.
