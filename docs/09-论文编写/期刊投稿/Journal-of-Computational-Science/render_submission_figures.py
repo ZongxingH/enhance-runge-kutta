@@ -19,7 +19,7 @@ from scipy.stats import spearmanr
 REPO = Path(__file__).resolve().parents[4]
 OUTPUTS = REPO / "code/enhance_sr_pinn_rk/outputs"
 FIGURES = Path(__file__).resolve().parent / "submission/figures"
-SUPPLEMENTARY_DATA = FIGURES.parent / "Supplementary_data_S1.csv"
+SUPPLEMENTARY_DATA = FIGURES.parent / "Supplementary_data.csv"
 FORMAL = OUTPUTS / "validation/reproducibility/formal_summary/paired_results.csv"
 TIMING_SCAN = OUTPUTS / "validation/q2_timing_scan/summary.json"
 DEV_SEEDS = (42, 3407, 10086, 7, 2024)

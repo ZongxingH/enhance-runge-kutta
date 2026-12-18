@@ -11,7 +11,7 @@
 | [Highlights.docx](submission/Highlights.docx) | 独立的 5 条 Highlights，每条不超过 85 个字符 |
 | [Author_biography.docx](submission/Author_biography.docx) | 唯一作者的英文简介，少于 100 词 |
 | [figures/](submission/figures/) | Figure 1–8 的独立矢量 PDF 图件和用于 Word 审阅的高清 PNG |
-| [Supplementary_data_S1.csv](submission/Supplementary_data_S1.csv) | 图 2 的 40 组离散残差与误差坐标 |
+| [Supplementary_data.csv](submission/Supplementary_data.csv) | 图 2 的 40 组离散残差与误差坐标（Supplementary Data S1） |
 
 Markdown 文件是编辑源稿；[render_submission_figures.py](render_submission_figures.py) 从实验数据重绘八幅图，[build_submission.py](build_submission.py) 将高清 PNG 插入 Word 主稿。图件的矢量 PDF 可单独用于投稿。PDF 指南是参考文件。
 
@@ -26,4 +26,6 @@ Markdown 文件是编辑源稿；[render_submission_figures.py](render_submissio
 
 通讯作者为黄宗兴（`zongxingh@163.com`）；单位采用数学学院英文网页的丹霞路 485 号、邮编 230000。作者已说明本人独立完成研究与写作、无基金、无利益冲突；主稿据此填写了单一作者的 CRediT、无资助及无利益冲突声明。指导老师邢燕未列为作者或致谢。
 
-正式提交前由作者核对科学内容、作者简介和声明。稿末保留一段生成式 AI 使用说明；当前图注没有逐图说明 AI 辅助绘图，而 Guide for Authors 对此有额外要求。
+投稿系统的文件上传页提供两种利益冲突处理方式：上传声明文件，或勾选“无利益冲突”确认。作者已勾选后页面显示 **Confirmed**，该项无需再上传 `declarationStatement.docx`；此文件可留作记录。
+
+正式提交前由作者核对科学内容、作者简介和声明。稿末的生成式 AI 使用说明披露 Codex 对稿件和绘图代码的辅助；八幅图由代码依据实验记录绘制，图注无需重复这段说明。

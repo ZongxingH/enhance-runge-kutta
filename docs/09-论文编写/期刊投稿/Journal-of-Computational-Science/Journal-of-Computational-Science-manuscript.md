@@ -518,7 +518,7 @@ Figure 8. Mixed interval-error proxy versus true next-step error.
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
-During the preparation of this work, the author used OpenAI Codex for manuscript editing, formatting, and code used to prepare Figures 1–8. The author reviewed the output and takes full responsibility for the article.
+During the preparation of this work, the author used OpenAI Codex to assist with manuscript editing, formatting, and plotting code. The figures were rendered from recorded experimental results using reproducible code. The author reviewed the output and takes full responsibility for the article.
 
 ## References
 
